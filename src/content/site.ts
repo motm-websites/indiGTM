@@ -9,7 +9,7 @@ export const siteConfig = {
 
 export const contactInfo = {
   email: "hello@motm.tech",
-  phones: ["+91 99091 79802", "+91 77981 11017"],
+  phones: ["+91 8885831688"],
   address:
     "Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune – 412207",
 };
