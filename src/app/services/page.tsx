@@ -3,10 +3,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   Compass,
-  FileCheck,
-  Route,
-  Handshake,
   TrendingUp,
+  Target,
+  Users,
+  Handshake,
+  MapPinned,
   type LucideIcon,
 } from "lucide-react";
 import { servicePageList, servicesHubMeta, servicesHubIntro } from "@/content/services";
@@ -22,10 +23,11 @@ export const metadata: Metadata = {
 
 const iconMap: Record<string, LucideIcon> = {
   "market-entry-strategy": Compass,
-  "entity-setup": FileCheck,
-  "sales-models": Route,
-  "distributor-development": Handshake,
   "market-research": TrendingUp,
+  "india-gtm-strategy": Target,
+  "india-customer-acquisition": Users,
+  "distributor-development": Handshake,
+  "india-sales-representation": MapPinned,
 };
 
 const collectionSchema = {

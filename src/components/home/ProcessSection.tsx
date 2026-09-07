@@ -12,7 +12,7 @@ export function ProcessSection() {
             text={processSection.heading}
             as="h2"
             className="mb-2 text-3xl font-bold sm:text-4xl"
-            gradientWords={["Hope"]}
+            gradientWords={["Revenue"]}
           />
         </div>
 

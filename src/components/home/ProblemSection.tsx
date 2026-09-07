@@ -12,7 +12,7 @@ export function ProblemSection() {
             text={problemSection.heading}
             as="h2"
             className="mb-6 text-3xl font-bold sm:text-4xl"
-            gradientWords={["Alone"]}
+            gradientWords={["Winning"]}
           />
           <p className="text-lg leading-relaxed text-[var(--color-body)]">{problemSection.body}</p>
         </div>

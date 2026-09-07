@@ -50,6 +50,7 @@ export default function EntitySetupPage() {
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
+        image={page.heroImage}
       />
       {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="alt" />}
       {page.coverage && <CoverageGrid {...page.coverage} />}

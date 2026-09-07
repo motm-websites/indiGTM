@@ -31,8 +31,7 @@ export function Footer() {
             </div>
             <p className="mb-2 max-w-sm text-sm text-white/60">{siteConfig.tagline}</p>
             <p className="mb-6 max-w-sm text-sm text-white/50">
-              We help foreign brands enter India through the right sales model and a vetted, managed distributor
-              network.
+              Market clarity. Right buyers. Right channel. Local execution. Measurable India growth.
             </p>
             <button onClick={openLeadForm} className="btn-primary">
               {siteConfig.ctaLabel}
@@ -90,7 +89,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/40">
-          © {year} IndiGTM. Helping foreign distributors enter and scale in India.
+          © {year} IndiGTM. Helping international companies enter and grow in India.
         </div>
       </div>
     </footer>

@@ -1,44 +1,54 @@
 export const homepageMeta = {
-  title: "Full-Service India Market Entry for Foreign Brands | IndiGTM",
+  title: "India Market Entry & Sales Execution | IndiGTM",
   description:
-    "IndiGTM helps foreign companies enter India end to end — entity setup, regulatory compliance, market strategy, sales-model design, and distributor development, from one coordinated team.",
-  heroImageAlt: "Mapping India market entry routes for foreign brands — Homepage Hero — IndiGTM",
+    "IndiGTM helps international B2B companies enter and grow in India by identifying the right market, buyers, partners, channels, and sales opportunities — with strategy and on-the-ground execution.",
+  heroImageAlt: "International business executive reviewing an India market-entry and sales roadmap",
 };
 
 export const hero = {
-  eyebrow: "For foreign companies entering India",
-  heading: "India Is a Big Opportunity and a Bigger Maze — One Team Gets You Through It",
+  eyebrow: "For international B2B, engineering, industrial & manufacturing companies",
+  heading: "Enter India With a Clear Market, Clear Buyers, and a Clear Path to Revenue.",
   subhead:
-    "Entity setup, compliance, market strategy, and the distributor network that actually sells — coordinated by one team instead of five vendors who've never spoken to each other.",
-  primaryCta: "Book a Market Entry Consultation",
-  secondaryCta: "Explore Our Services",
+    "IndiGTM helps international B2B, engineering, industrial, and manufacturing companies enter India, identify the right opportunities, reach qualified buyers and partners, and build a real sales pipeline. From market intelligence and GTM strategy to customer acquisition, partner development, and local sales execution, we help you move from “Should we enter India?” to “We have a business in India.”",
+  primaryCta: "Build My India GTM",
+  secondaryCta: "Talk to an India Market Expert",
+};
+
+export const whoWeHelp = {
+  eyebrow: "Who we help",
+  heading: "Built for International Companies Ready to Build Business in India",
+  intro:
+    "India can be a major growth market, but the route to revenue is rarely straightforward. Different industries, regions, buyers, channels, procurement processes, and competitive dynamics can make an otherwise strong product difficult to scale. IndiGTM works primarily with international B2B, engineering, industrial, and manufacturing companies that want to:",
+  items: [
+    { title: "Assess whether India is the right market and where the opportunity is strongest." },
+    { title: "Identify the industries, regions, accounts, and buyers worth pursuing." },
+    { title: "Build an India-specific go-to-market strategy." },
+    { title: "Find qualified customers, distributors, channel partners, or strategic partners." },
+    { title: "Develop an India sales pipeline without relying on guesswork." },
+    { title: "Create local execution capability while maintaining commercial accountability." },
+  ],
 };
 
 export const trustStatements = [
-  {
-    title: "One coordinated team",
-    description: "Entity, compliance, tax, strategy, and distribution, not five disconnected vendors.",
-  },
-  {
-    title: "Built for foreign entrants",
-    description: "From “should we enter India?” to a distributor network that performs.",
-  },
-  {
-    title: "India, translated",
-    description: "We explain how India actually works, legally and commercially, before you commit.",
-  },
+  { title: "Market Clarity", description: "Understand the market before you commit significant resources." },
+  { title: "Right Buyers", description: "Define exactly who you should target and why." },
+  { title: "Right Channel", description: "Build the right route-to-market for your business." },
+  { title: "Local Execution", description: "Create access to relevant customers and partners." },
+  { title: "Measurable India Growth", description: "Execute locally and turn opportunities into a measurable pipeline." },
 ];
 
 export const proofPointsNote =
   "Proof points coming soon — client logos, review counts, and case study metrics will be published here once verified. Nothing ships here until it's real and client-approved.";
 
 export const marqueeChips = [
-  "Automotive & Auto Components",
-  "Industrial Engineering & Machinery",
-  "Industrial Automation, Robotics & Electronics",
-  "Electrical, Power & Renewable Energy",
-  "Metal, Plastic, Chemical & Material Manufacturing",
-  "Industrial Equipment, Process & Infrastructure",
+  "B2B",
+  "Engineering",
+  "Industrial",
+  "Manufacturing",
+  "North America",
+  "Europe",
+  "Asia Pacific",
+  "Middle East",
   "Maharashtra",
   "Tamil Nadu",
   "Delhi NCR",
@@ -50,91 +60,155 @@ export const marqueeChips = [
 
 export const problemSection = {
   eyebrow: "The real problem",
-  heading: "Why India Is Hard to Enter Alone",
-  body: "India isn't one market — it's roughly thirty of them stitched together, governed by a regulatory system that varies by category and by state. Most foreign brands don't fail because the demand wasn't there. They fail because they ran entity setup, compliance, and go-to-market as three disconnected projects, handled by three vendors who never talked to each other — and the gaps between those projects are where plans quietly break.",
+  heading: "Entering India Is Not the Same as Winning in India.",
+  body: "Setting up an entity, hiring a local person, or appointing a distributor may give you a presence in India. It does not automatically create customers or revenue. Without the right answers, companies can spend months pursuing the wrong markets, accounts, partners, or channels. IndiGTM helps reduce that uncertainty and focus your India investment on the opportunities most likely to produce commercial results.",
+};
+
+export const problemQuestions = {
+  heading: "The Harder Questions",
+  intro: "",
+  items: [
+    { title: "Which market should we enter first?" },
+    { title: "Which industries and accounts are the best fit?" },
+    { title: "Who are the real decision-makers and influencers?" },
+    { title: "What route to market will work for our product?" },
+    { title: "Should we sell directly, through partners, or through a combination?" },
+    { title: "How do we build qualified meetings and a repeatable pipeline?" },
+    { title: "How do we execute locally without losing control of the business?" },
+  ],
 };
 
 export const pillarsOverview = {
   eyebrow: "What we do",
-  heading: "Three Pillars, One Coordinated Team",
-  intro: "Enter, sell, and operate — run as one sequenced plan instead of three disconnected projects.",
-  pillars: [
+  heading: "Everything You Need to Build Your India Business",
+  intro:
+    "We combine market intelligence, GTM strategy, customer and partner acquisition, and local sales execution under one India-focused approach. Market clarity. Right buyers. Right channel. Local execution. Measurable India growth.",
+  items: [
     {
-      name: "Enter",
-      description: "The legal and regulatory foundation.",
-      items: [
-        { label: "Market entry strategy", href: "/services/market-entry-strategy" },
-        { label: "Entity setup and incorporation" },
-        { label: "Regulatory compliance advisory" },
-      ],
+      title: "India Market Intelligence",
+      description:
+        "Understand where the opportunity is before investing heavily. We assess market potential, segments, industries, competitors, customer dynamics, and commercial opportunities.",
     },
     {
-      name: "Sell",
-      description: "The commercial engine.",
-      items: [
-        { label: "Sales-model design", href: "/services/sales-models" },
-        { label: "Distributor development", href: "/services/distributor-development" },
-        { label: "Market research" },
-      ],
+      title: "India GTM Strategy",
+      description:
+        "Turn market understanding into a practical plan. We define your ideal customer profile, buyer personas, positioning, pricing considerations, route-to-market, and channel strategy for India.",
     },
     {
-      name: "Operate",
-      description: "So the business keeps running compliantly after launch.",
-      items: [
-        { label: "Ongoing tax and accounting" },
-        { label: "Payroll" },
-        { label: "Legal and contract support" },
-      ],
+      title: "Customer & Partner Acquisition",
+      description:
+        "Find the organizations that matter. We identify target accounts, prospective distributors and partners, and create focused outreach designed to generate relevant conversations and meetings.",
+    },
+    {
+      title: "India Sales Execution",
+      description:
+        "Move from strategy to market activity. We support local representation, pipeline development, account engagement, opportunity management, and reporting so your India plan is executed on the ground.",
     },
   ],
 };
 
 export const processSection = {
-  eyebrow: "How we work",
-  heading: "A Structured Path Into India — Not a Single Relationship and Hope",
+  eyebrow: "How it works",
+  heading: "A Practical Path From Market Uncertainty to India Revenue",
   steps: [
+    { title: "Discover", description: "Understand your business, product, goals, existing capabilities, and India ambitions." },
     {
-      title: "Discovery Call",
-      description: "Your product, target regions, and where your India journey stands today.",
+      title: "Diagnose",
+      description: "Assess market attractiveness, customer fit, competitive conditions, target segments, and route-to-market options.",
     },
     {
-      title: "Market & Regulatory Assessment",
-      description: "Demand signals plus the entity route and regulatory pathway for your category.",
+      title: "Design",
+      description: "Build the India GTM plan around your ideal customers, positioning, channels, partners, and commercial priorities.",
     },
     {
-      title: "Entity & Compliance Setup",
-      description: "The right legal structure, incorporated and FEMA/FDI-compliant, sequenced with your launch timeline.",
+      title: "Activate",
+      description: "Identify and approach target customers and partners, create meetings, develop opportunities, and execute locally.",
     },
     {
-      title: "Sales-Model Design & Distributor Sourcing",
-      description: "The right commercial model, and the distributors to execute it.",
+      title: "Scale",
+      description: "Measure what is working, strengthen the pipeline, expand successful channels, and build a repeatable India growth engine.",
     },
+  ],
+};
+
+export const engagementOptions = {
+  eyebrow: "Solutions",
+  heading: "Start Where You Are. Build From There.",
+  intro:
+    "Not every international company needs the same India solution. Your starting point may be market validation, customer discovery, partner search, or full sales execution.",
+  items: [
+    { title: "Market Opportunity Assessment", description: "Determine where your business can realistically win." },
+    { title: "India GTM Strategy", description: "Define the market, ICP, buyers, positioning, and route to market." },
+    { title: "Target Account & Customer Acquisition", description: "Build and engage a focused list of qualified accounts." },
+    { title: "Distributor & Partner Search", description: "Identify and develop the right local commercial relationships." },
     {
-      title: "Ongoing Operations",
-      description: "Compliance calendar, tax filings, and distributor performance management, so nothing slips after launch.",
+      title: "Sales Representation",
+      description: "Extend your India presence with practical local execution and pipeline development.",
     },
   ],
 };
 
 export const industriesSection = {
   eyebrow: "Industries",
-  heading: "India Doesn't Work the Same Way for Every Sector",
+  heading: "India Expertise for Complex B2B Markets",
   intro:
-    "Consumer electronics, industrial equipment, FMCG, healthcare, building materials, and specialty chemicals — each with its own certification, duty, and distribution realities. See how we approach your category on the Industries page.",
+    "We work primarily with B2B, engineering, industrial, and manufacturing companies where products are technical, buying decisions involve multiple stakeholders, sales cycles are longer, and the right channel can make a major difference. Our approach is not based on a generic India playbook. We build the market, buyer, channel, and execution strategy around your specific business.",
+};
+
+export const internationalReach = {
+  eyebrow: "International reach",
+  heading: "Your Company Can Be Global. Your India Strategy Needs to Be Local.",
+  intro:
+    "We work with companies from North America, Europe, Asia Pacific, and the Middle East that want to build or expand their India business. Wherever your company is based, the objective is the same: understand India, reach the right market, and execute locally.",
 };
 
 export const whyIndiGTM = {
-  eyebrow: "Why us",
-  statement:
-    "“Just find a distributor” isn't a strategy — and neither is “just incorporate and figure out sales later.”",
+  eyebrow: "Differentiation",
+  statement: "Not Just Advice. Not Just a Distributor. Not Just Lead Generation.",
   supporting:
-    "Most foreign brands run these as separate projects. We run them as one: entity structure, compliance calendar, market strategy, sales model, and distributor network, sequenced into one coordinated plan, built by a team that talks to itself.",
+    "India growth often breaks down when market research, strategy, partner development, and sales execution sit with different providers — or when a company is left to execute the plan alone. IndiGTM brings these capabilities together so your India strategy connects directly to market activity and commercial outcomes.",
+  bullets: [
+    "Market intelligence connected to action.",
+    "GTM strategy connected to real buyers.",
+    "Partner search connected to commercial development.",
+    "Sales execution connected to measurable pipeline.",
+    "One India-focused partner across the journey.",
+  ],
+};
+
+export const proofSection = {
+  eyebrow: "Proof",
+  heading: "Measure Progress by Commercial Outcomes",
+  intro: "India expansion should be measured by business progress, not activity for activity's sake.",
+  items: [
+    { title: "Target accounts identified" },
+    { title: "Qualified conversations created" },
+    { title: "Customer meetings secured" },
+    { title: "Partners identified and onboarded" },
+    { title: "Opportunities developed" },
+    { title: "Pipeline generated" },
+  ],
+  proof: {
+    title: "Client outcomes coming soon",
+    description: "Real case results will be published here once available — no placeholder figures.",
+  },
+};
+
+export const assessment = {
+  eyebrow: "Assessment",
+  heading: "How Ready Is Your Company for India?",
+  intro:
+    "Before you invest more time or money, understand how prepared your business is for the Indian market. Take the India GTM Assessment and receive a readiness score across:",
+  categories: ["Market Fit", "Market Readiness", "Channel Readiness", "Sales Readiness"],
+  note: "You'll also receive a recommended next step based on your results.",
+  cta: "Start the India GTM Assessment",
 };
 
 export const resourcesTeaser = {
-  eyebrow: "Resources",
-  heading: "Start With the Homework, Not the Sales Call",
-  intro: "Practical, evergreen tools for foreign teams still researching India — no email wall to browse, positioned as a knowledgeable guide.",
+  eyebrow: "Resource Hub",
+  heading: "Practical India GTM Insights",
+  intro:
+    "Explore guides, reports, market research, and go-to-market insights designed to help international companies make better decisions at every stage of their India journey.",
   resources: [
     {
       title: "India Market Entry Readiness Checklist",
@@ -152,9 +226,9 @@ export const resourcesTeaser = {
 };
 
 export const closingCta = {
-  heading: "Ready to Find Out What India Entry Actually Looks Like for You?",
+  heading: "Ready to Build Your India Market?",
   supporting:
-    "One call. A clear view of the entity route, the regulatory pathway, and the commercial model that fits your category — no five-vendor runaround.",
-  primaryCta: "Book a Market Entry Consultation",
-  secondaryCta: "Talk to Our Team",
+    "You do not need another strategy deck sitting on a shelf. You need to know where the opportunity is, who to target, how to reach them, and how to execute in the market. IndiGTM helps you turn India from a market opportunity into a focused, executable path to customers and revenue.",
+  primaryCta: "Build My India GTM",
+  secondaryCta: "Talk to an India Market Expert",
 };

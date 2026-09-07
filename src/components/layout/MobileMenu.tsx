@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { navLinks, secondaryNavLinks, featuredIndustries, siteConfig } from "@/content/site";
+import { navLinks, secondaryNavLinks, featuredIndustries, featuredRegions, siteConfig } from "@/content/site";
 import { useLeadForm } from "@/components/lead-form/LeadFormContext";
 import { EASE_PREMIUM } from "@/lib/motion";
 
@@ -14,6 +14,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
+  const [regionsOpen, setRegionsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { openLeadForm } = useLeadForm();
 
@@ -139,12 +140,55 @@ export function MobileMenu() {
                 </AnimatePresence>
               </motion.div>
 
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE_PREMIUM }}
+              >
+                <button
+                  onClick={() => setRegionsOpen((v) => !v)}
+                  className="flex w-full items-center justify-between py-3 text-2xl font-medium text-[var(--color-heading)]"
+                >
+                  Regions
+                  <ChevronDown className={`h-5 w-5 transition-transform ${regionsOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {regionsOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE_PREMIUM }}
+                      className="overflow-hidden pl-4"
+                    >
+                      {featuredRegions.map((region) => (
+                        <Link
+                          key={region.slug}
+                          href={`/countries/${region.slug}`}
+                          onClick={close}
+                          className="block py-2 text-base text-[var(--color-body)]"
+                        >
+                          {region.name}
+                        </Link>
+                      ))}
+                      <Link
+                        href="/countries"
+                        onClick={close}
+                        className="block py-2 text-base font-medium text-[var(--color-accent-solid)]"
+                      >
+                        View all regions →
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
               {secondaryNavLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.05 * (2 + i), ease: EASE_PREMIUM }}
+                  transition={{ duration: 0.5, delay: 0.05 * (3 + i), ease: EASE_PREMIUM }}
                 >
                   <Link
                     href={link.href}

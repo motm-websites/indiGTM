@@ -4,18 +4,19 @@ import type { ServiceCard } from "@/content/services";
 
 type CoverageGridProps = {
   heading: string;
-  intro: string;
+  intro?: string;
   items: ServiceCard[];
   background?: "bg" | "alt";
+  id?: string;
 };
 
-export function CoverageGrid({ heading, intro, items, background = "bg" }: CoverageGridProps) {
+export function CoverageGrid({ heading, intro, items, background = "bg", id }: CoverageGridProps) {
   return (
-    <section className={`px-6 py-24 ${background === "alt" ? "section-alt" : ""}`}>
+    <section id={id} className={`px-6 py-24 ${background === "alt" ? "section-alt" : ""}`}>
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <MaskedHeading text={heading} as="h2" className="mb-4 text-2xl font-bold sm:text-3xl" />
-          <p className="text-[var(--color-body)]">{intro}</p>
+          {intro && <p className="text-[var(--color-body)]">{intro}</p>}
         </div>
 
         <StaggerReveal
@@ -28,7 +29,7 @@ export function CoverageGrid({ heading, intro, items, background = "bg" }: Cover
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mb-2 text-lg font-semibold text-[var(--color-heading)]">{item.title}</h3>
-                <p className="text-sm text-[var(--color-body)]">{item.description}</p>
+                {item.description && <p className="text-sm text-[var(--color-body)]">{item.description}</p>}
               </div>
             </StaggerItem>
           ))}

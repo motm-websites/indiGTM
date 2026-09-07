@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "IndiGTM",
-  tagline: "India market entry through the right distributor network.",
+  tagline: "India Market Entry & Sales Execution",
   description:
-    "IndiGTM helps foreign brands enter and scale in India through the distributor and channel route — market entry strategy, sales models, and vetted distributor development.",
+    "IndiGTM helps international B2B companies enter and grow in India by identifying the right market, buyers, partners, channels, and sales opportunities — with strategy and on-the-ground execution.",
   ctaLabel: "Talk to Our Team",
   ctaHref: "/contact",
 };
@@ -27,11 +27,12 @@ export type NavLink = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Market Entry Strategy", href: "/services/market-entry-strategy" },
-  { label: "Entity Setup & Incorporation", href: "/services/entity-setup" },
-  { label: "Sales Models", href: "/services/sales-models" },
-  { label: "Distributor Development", href: "/services/distributor-development" },
-  { label: "Market Research & Demand Validation", href: "/services/market-research" },
+  { label: "India Market Entry", href: "/services/market-entry-strategy" },
+  { label: "India Market Research", href: "/services/market-research" },
+  { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
+  { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
+  { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
+  { label: "India Sales Representation", href: "/services/india-sales-representation" },
 ];
 
 export const secondaryNavLinks: NavLink[] = [
@@ -49,49 +50,77 @@ export type Industry = {
 
 export const industries: Industry[] = [
   {
-    slug: "automotive-auto-components",
-    name: "Automotive & Auto Components",
-    note: "Vendor qualification and localization expectations shape the entry timeline as much as demand does.",
+    slug: "b2b",
+    name: "B2B",
+    note: "B2B buying can involve multiple decision-makers, longer procurement cycles, detailed commercial negotiations, and a strong need for local trust and support.",
   },
   {
-    slug: "industrial-equipment",
-    name: "Industrial Engineering & Machinery",
-    note: "Long sales cycles and after-sale service expectations decide who earns repeat business.",
+    slug: "engineering",
+    name: "Engineering",
+    note: "India's infrastructure development, energy investment, industrial projects and manufacturing expansion are creating opportunities for engineering companies with specialized capabilities.",
   },
   {
-    slug: "fmcg",
-    name: "Industrial Automation, Robotics & Electronics",
-    note: "Pilot projects and systems-integrator relationships decide who gets the scaled rollout.",
+    slug: "industrial",
+    name: "Industrial",
+    note: "India's industrial base spans process industries, heavy engineering, energy, infrastructure, equipment, components, systems and technical services.",
   },
   {
-    slug: "healthcare-medical-devices",
-    name: "Electrical, Power & Renewable Energy",
-    note: "Certification and tender eligibility decide who gets to compete for institutional buyers.",
-  },
-  {
-    slug: "building-materials",
-    name: "Metal, Plastic, Chemical & Material Manufacturing",
-    note: "Buyers qualify materials, not companies — sample testing and trial batches come before volume orders.",
-  },
-  {
-    slug: "specialty-chemicals",
-    name: "Industrial Equipment, Process & Infrastructure",
-    note: "Project-linked buying means EPC contractors and local track record decide who gets in.",
+    slug: "manufacturing",
+    name: "Manufacturing",
+    note: "India's manufacturing sector is expanding across automotive, engineering, electronics and industrial goods, creating opportunities for foreign equipment, components and technical solutions.",
   },
 ];
 
 export const featuredIndustries = industries;
 
+export type Region = {
+  slug: string;
+  name: string;
+  note: string;
+  countries: string[];
+};
+
+export const regions: Region[] = [
+  {
+    slug: "north-america",
+    name: "North America",
+    note: "The United States and Canada bring strong credibility to India across manufacturing, engineering, industrial equipment, and specialized B2B categories. But a strong home-market reputation does not automatically create India revenue.",
+    countries: ["USA", "Canada"],
+  },
+  {
+    slug: "europe",
+    name: "Europe",
+    note: "Europe's industrial and engineering ties with India give many European companies a strong starting point. But credibility opens doors; it does not close deals.",
+    countries: ["Germany", "UK", "France", "Italy", "and other European markets"],
+  },
+  {
+    slug: "asia-pacific",
+    name: "Asia Pacific",
+    note: "India is a natural expansion market for many companies from Japan, South Korea, Australia, and Singapore. Geographic proximity does not remove the need for an India-specific commercial strategy.",
+    countries: ["Japan", "South Korea", "Australia", "Singapore", "and other APAC markets"],
+  },
+  {
+    slug: "middle-east",
+    name: "Middle East",
+    note: "Middle East → India expansion is not one single market-entry story. UAE and Saudi Arabian companies and investors are active across manufacturing, energy, engineering and automotive.",
+    countries: ["UAE", "Saudi Arabia", "and other Middle Eastern markets"],
+  },
+];
+
+export const featuredRegions = regions;
+
 export const footerColumns = {
   services: [
-    { label: "Market Entry Strategy", href: "/services/market-entry-strategy" },
-    { label: "Entity Setup & Incorporation", href: "/services/entity-setup" },
-    { label: "Sales Models", href: "/services/sales-models" },
-    { label: "Distributor Development", href: "/services/distributor-development" },
-    { label: "Market Research & Demand Validation", href: "/services/market-research" },
+    { label: "India Market Entry", href: "/services/market-entry-strategy" },
+    { label: "India Market Research", href: "/services/market-research" },
+    { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
+    { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
+    { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
+    { label: "India Sales Representation", href: "/services/india-sales-representation" },
   ],
   explore: [
     { label: "Industries", href: "/industries" },
+    { label: "Regions", href: "/countries" },
     { label: "Resources", href: "/resources" },
     { label: "Blog", href: "/blog" },
     { label: "About Us", href: "/about" },

@@ -14,7 +14,7 @@ export function ResourcesTeaserSection() {
             text={resourcesTeaser.heading}
             as="h2"
             className="mb-6 text-3xl font-bold sm:text-4xl"
-            gradientWords={["Homework"]}
+            gradientWords={["Insights"]}
           />
           <p className="text-lg text-[var(--color-body)]">{resourcesTeaser.intro}</p>
         </div>

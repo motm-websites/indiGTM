@@ -4,8 +4,8 @@ import { industries } from "@/content/site";
 import { industryPages } from "@/content/industries";
 import { IndustryHero } from "@/components/industries/IndustryHero";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
-import { RegulatoryWarning } from "@/components/ui/RegulatoryWarning";
-import { HowWeHelp } from "@/components/industries/HowWeHelp";
+import { CoverageGrid } from "@/components/services/CoverageGrid";
+import { ServiceProof } from "@/components/services/ServiceProof";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -54,7 +54,7 @@ export default async function IndustryPage({ params }: PageProps) {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: `${full.h1}`,
+    serviceType: full.h1,
     name: full.h1,
     description: full.meta.description,
     provider: { "@type": "Organization", name: "IndiGTM" },
@@ -82,34 +82,35 @@ export default async function IndustryPage({ params }: PageProps) {
         gradientWords={full.gradientWords}
         intro={full.intro}
         ctaLabel={full.ctaLabel}
+        image={full.heroImage}
       />
 
-      <DecisionBlock heading={full.regulatory.heading} body={full.regulatory.body} background="alt" />
+      {full.proof && <ServiceProof {...full.proof} />}
 
-      {full.warningNote && (
-        <div className="section-alt px-6 pb-16">
-          <div className="mx-auto max-w-3xl">
-            <RegulatoryWarning text={full.warningNote} />
-          </div>
-        </div>
-      )}
-
-      <DecisionBlock heading={full.distribution.heading} body={full.distribution.body} background="bg" />
-
-      <DecisionBlock heading={full.commonMistakes.heading} body={full.commonMistakes.body} background="alt" />
-
-      <HowWeHelp heading={full.howWeHelpHeading} text={full.howWeHelp} />
+      {full.blocks.map((block, i) => {
+        const background = i % 2 === 0 ? "alt" : "bg";
+        if (block.type === "prose") {
+          return <DecisionBlock key={block.heading} heading={block.heading} body={block.body} background={background} />;
+        }
+        return (
+          <CoverageGrid
+            key={block.heading}
+            heading={block.heading}
+            intro={block.intro}
+            items={block.items}
+            background={background}
+          />
+        );
+      })}
 
       <FaqSection faqs={full.faqs} intro={full.faqIntro} />
 
       <RelatedLinks links={full.related} />
 
       <ServiceClosingCta
-        heading="Ready to Talk Through Your Category?"
-        supporting={`Tell us about your product and target regions. We'll map what ${
-          /^[aeiou]/i.test(industry.name) ? "an" : "a"
-        } ${industry.name.toLowerCase()} entry into India would actually take.`}
-        label={full.ctaLabel}
+        heading={full.finalCta.heading}
+        supporting={full.finalCta.supporting}
+        label={full.finalCta.label}
         closingNote={full.closingNote}
       />
     </>

@@ -43,7 +43,7 @@ export function HeroSection() {
             text={hero.heading}
             as="h1"
             className="mb-6 text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.1]"
-            gradientWords={["Bigger", "Maze"]}
+            gradientWords={["Clear", "Revenue"]}
           />
           <p className="mx-auto mb-9 max-w-xl text-lg text-[var(--color-body)] lg:mx-0">{hero.subhead}</p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">

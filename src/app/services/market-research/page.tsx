@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
 import { ServiceHero } from "@/components/services/ServiceHero";
-import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
+import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceProof } from "@/components/services/ServiceProof";
@@ -48,12 +48,14 @@ export default function MarketResearchPage() {
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
+        image={page.heroImage}
       />
-      {page.decision && <DecisionBlock {...page.decision} background="alt" />}
-      {page.coverage && <CoverageGrid {...page.coverage} />}
+      {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
+      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
       {page.process && (
         <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
       )}
+      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
       <ServiceProof {...page.proof} />

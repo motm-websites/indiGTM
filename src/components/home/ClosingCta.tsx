@@ -20,7 +20,7 @@ export function ClosingCtaSection() {
           text={closingCta.heading}
           as="h2"
           className="mb-6 text-3xl font-bold sm:text-4xl"
-          gradientWords={["Indian", "Market"]}
+          gradientWords={["India", "Market"]}
         />
         <p className="mx-auto mb-10 max-w-xl text-lg text-[var(--color-body)]">{closingCta.supporting}</p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">

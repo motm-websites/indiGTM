@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Car,
+  Handshake,
+  Ruler,
   Factory,
-  Bot,
-  Zap,
-  Layers,
-  HardHat,
+  Cog,
   type LucideIcon,
 } from "lucide-react";
 import { industries } from "@/content/site";
@@ -24,12 +22,10 @@ export const metadata: Metadata = {
 };
 
 const iconMap: Record<string, LucideIcon> = {
-  "automotive-auto-components": Car,
-  "industrial-equipment": Factory,
-  fmcg: Bot,
-  "healthcare-medical-devices": Zap,
-  "building-materials": Layers,
-  "specialty-chemicals": HardHat,
+  b2b: Handshake,
+  engineering: Ruler,
+  industrial: Factory,
+  manufacturing: Cog,
 };
 
 const collectionSchema = {
@@ -61,7 +57,7 @@ export default function IndustriesPage() {
 
           <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry, i) => {
-              const Icon = iconMap[industry.slug] ?? Car;
+              const Icon = iconMap[industry.slug] ?? Handshake;
               const isFull = fullIndustrySlugs.includes(industry.slug);
               return (
                 <StaggerItem key={industry.slug} index={i}>

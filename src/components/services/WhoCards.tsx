@@ -5,7 +5,7 @@ import type { ServiceCard } from "@/content/services";
 
 type WhoCardsProps = {
   heading: string;
-  intro: string;
+  intro?: string;
   items: ServiceCard[];
   variant: "for" | "not-for";
   background?: "bg" | "alt";
@@ -19,7 +19,7 @@ export function WhoCards({ heading, intro, items, variant, background = "bg" }: 
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <MaskedHeading text={heading} as="h2" className="mb-4 text-2xl font-bold sm:text-3xl" />
-          <p className="text-[var(--color-body)]">{intro}</p>
+          {intro && <p className="text-[var(--color-body)]">{intro}</p>}
         </div>
 
         <StaggerReveal

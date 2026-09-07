@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
 import { ServiceHero } from "@/components/services/ServiceHero";
-import { WhoCards } from "@/components/services/WhoCards";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
+import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { EngagementTimeline } from "@/components/services/EngagementTimeline";
+import { ComparisonTable } from "@/components/services/ComparisonTable";
+import { EditorialSplit } from "@/components/services/EditorialSplit";
+import { WhoCards } from "@/components/services/WhoCards";
+import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceProof } from "@/components/services/ServiceProof";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
@@ -48,13 +52,23 @@ export default function MarketEntryStrategyPage() {
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
+        image={page.heroImage}
       />
-      {page.whoFor && <WhoCards {...page.whoFor} variant="for" background="alt" />}
-      {page.whoNotFor && <WhoCards {...page.whoNotFor} variant="not-for" />}
       {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
-      {page.timeline && <EngagementTimeline {...page.timeline} background="bg" />}
+      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
+      {page.timeline && <EngagementTimeline {...page.timeline} background="alt" />}
+      {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="bg" />}
+      {page.editorial && (
+        <EditorialSplit {...page.editorial} visualAriaLabel="Visualising India market entry strategy — IndiGTM" />
+      )}
+      {page.whoFor && <WhoCards {...page.whoFor} variant="for" background="alt" />}
+      {page.process && <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="bg" />}
+      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="alt" />}
+      {page.evidence && <CoverageGrid {...page.evidence} background="bg" />}
+
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
       <ServiceProof {...page.proof} />
+      {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} closingNote={page.closingNote} />
     </>
   );

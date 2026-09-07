@@ -47,6 +47,7 @@ export default function SalesModelsPage() {
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
+        image={page.heroImage}
       />
       {page.models && <ModelsGrid {...page.models} />}
       {page.decision && <DecisionBlock {...page.decision} />}

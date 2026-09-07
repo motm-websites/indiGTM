@@ -1,12 +1,10 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Car,
+  Handshake,
+  Ruler,
   Factory,
-  Bot,
-  Zap,
-  Layers,
-  HardHat,
+  Cog,
   LayoutGrid,
   type LucideIcon,
 } from "lucide-react";
@@ -16,12 +14,10 @@ import { industries } from "@/content/site";
 import { industriesSection } from "@/content/homepage";
 
 const iconMap: Record<string, LucideIcon> = {
-  "automotive-auto-components": Car,
-  "industrial-equipment": Factory,
-  fmcg: Bot,
-  "healthcare-medical-devices": Zap,
-  "building-materials": Layers,
-  "specialty-chemicals": HardHat,
+  b2b: Handshake,
+  engineering: Ruler,
+  industrial: Factory,
+  manufacturing: Cog,
 };
 
 export function IndustriesSection() {
@@ -34,7 +30,7 @@ export function IndustriesSection() {
             text={industriesSection.heading}
             as="h2"
             className="mb-6 text-3xl font-bold sm:text-4xl"
-            gradientWords={["Sector"]}
+            gradientWords={["Markets"]}
           />
           <p className="text-lg text-[var(--color-body)]">{industriesSection.intro}</p>
         </div>
