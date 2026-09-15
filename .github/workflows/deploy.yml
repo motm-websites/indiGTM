@@ -1,0 +1,67 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+# Prevent two deploys from racing each other if pushes land close together.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy indiGTM to VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.VPS_SSH_PORT }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+
+            APP_DIR="/var/www/indiGTM"
+            PM2_NAME="indigtm"
+
+            cd "$APP_DIR"
+
+            PREV_COMMIT="$(git rev-parse HEAD)"
+            echo "Current commit before deploy: $PREV_COMMIT"
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            # Back up the currently-serving build so we can restore it if the new build fails.
+            rm -rf .next.rollback
+            if [ -d .next ]; then
+              cp -r .next .next.rollback
+            fi
+
+            DEPLOY_OK=1
+            npm ci || DEPLOY_OK=0
+            if [ "$DEPLOY_OK" -eq 1 ]; then
+              npm run build || DEPLOY_OK=0
+            fi
+
+            if [ "$DEPLOY_OK" -eq 0 ]; then
+              echo "Build failed. Rolling back source to $PREV_COMMIT and restoring previous .next build."
+              git reset --hard "$PREV_COMMIT"
+              rm -rf .next
+              if [ -d .next.rollback ]; then
+                mv .next.rollback .next
+              fi
+              echo "Rollback complete. PM2 process was NOT restarted; the previous build keeps serving traffic."
+              exit 1
+            fi
+
+            rm -rf .next.rollback
+            pm2 restart "$PM2_NAME" --update-env
+            pm2 save
+
+            echo "Deploy complete: $PM2_NAME restarted on commit $(git rev-parse HEAD)"
