@@ -21,6 +21,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          protocol: tcp4
           port: ${{ secrets.VPS_SSH_PORT }}
           script: |
             set -euo pipefail
