@@ -11,6 +11,7 @@ type FormState = {
   company: string;
   country: string;
   email: string;
+  phone: string;
   industry: string;
   intent: string;
 };
@@ -20,6 +21,7 @@ const initialState: FormState = {
   company: "",
   country: "",
   email: "",
+  phone: "",
   industry: "",
   intent: "",
 };
@@ -27,6 +29,7 @@ const initialState: FormState = {
 type Status = "idle" | "loading" | "success" | "error";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/;
 
 export function LeadForm({ onSuccess }: { onSuccess?: () => void }) {
   const [form, setForm] = useState<FormState>(initialState);
@@ -50,6 +53,11 @@ export function LeadForm({ onSuccess }: { onSuccess?: () => void }) {
       nextErrors.email = "Please enter your email.";
     } else if (!EMAIL_REGEX.test(form.email)) {
       nextErrors.email = "Please enter a valid email.";
+    }
+    if (!form.phone.trim()) {
+      nextErrors.phone = "Please enter your phone number.";
+    } else if (!PHONE_REGEX.test(form.phone.trim())) {
+      nextErrors.phone = "Please enter a valid phone number.";
     }
     if (!form.industry) nextErrors.industry = "Please select an industry.";
     if (!form.intent) nextErrors.intent = "Please select an option.";
@@ -142,6 +150,20 @@ export function LeadForm({ onSuccess }: { onSuccess?: () => void }) {
           />
         </Field>
       </div>
+
+      <Field label="Phone Number" error={errors.phone}>
+        <input
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          aria-required="true"
+          value={form.phone}
+          onChange={update("phone")}
+          className="form-input"
+          placeholder="+1 555 123 4567"
+        />
+      </Field>
 
       <Field label="Industry" error={errors.industry}>
         <select value={form.industry} onChange={update("industry")} className="form-input">

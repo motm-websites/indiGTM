@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/;
 
 type ContactPayload = {
   name: string;
   company: string;
   country: string;
   email: string;
+  phone: string;
   industry: string;
   intent: string;
 };
@@ -29,13 +31,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const { name, company, country, email, industry, intent } = body;
+  const { name, company, country, email, phone, industry, intent } = body;
 
   if (!name?.trim() || !company?.trim() || !country?.trim() || !industry?.trim() || !intent?.trim()) {
     return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
   }
   if (!email || !EMAIL_REGEX.test(email)) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
+  }
+  if (!phone?.trim() || !PHONE_REGEX.test(phone.trim())) {
+    return NextResponse.json({ error: "A valid phone number is required." }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -54,6 +59,7 @@ export async function POST(request: Request) {
     ["Company", company],
     ["Country", country],
     ["Email", email],
+    ["Phone", phone.trim()],
     ["Industry", industry],
     ["Looking to do", intent],
   ];
