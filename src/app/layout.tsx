@@ -9,6 +9,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 const SITE_URL = "https://www.indigtm.com";
+const CANONICAL_BASE_URL = "https://indigtm.com";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -44,7 +45,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(CANONICAL_BASE_URL),
   title: {
     default: `${siteConfig.name} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
