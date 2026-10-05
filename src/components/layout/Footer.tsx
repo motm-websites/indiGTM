@@ -3,16 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { siteConfig, contactInfo, socialLinks, footerColumns } from "@/content/site";
+import { siteConfig, contactInfo, footerColumns } from "@/content/site";
 import { useLeadForm } from "@/components/lead-form/LeadFormContext";
-import { LinkedInIcon, XIcon, FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
-
-const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  LinkedIn: LinkedInIcon,
-  X: XIcon,
-  Facebook: FacebookIcon,
-  Instagram: InstagramIcon,
-};
 
 export function Footer() {
   const { openLeadForm } = useLeadForm();
@@ -68,23 +60,6 @@ export function Footer() {
 
           <div className="flex flex-col items-start gap-4 md:items-end">
             <FooterColumn title="Get Started" links={footerColumns.getStarted} align="right" />
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = socialIcons[social.label];
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-[var(--color-accent-solid)] hover:text-white"
-                  >
-                    {Icon ? <Icon className="h-4 w-4" /> : null}
-                  </a>
-                );
-              })}
-            </div>
           </div>
         </div>
 

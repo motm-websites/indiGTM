@@ -1,7 +1,6 @@
-import { Clock } from "lucide-react";
 import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
 import { Marquee } from "@/components/ui/Marquee";
-import { trustStatements, proofPointsNote, marqueeChips } from "@/content/homepage";
+import { trustStatements, marqueeChips } from "@/content/homepage";
 
 export function TrustStrip() {
   return (
@@ -18,11 +17,6 @@ export function TrustStrip() {
             </StaggerItem>
           ))}
         </StaggerReveal>
-
-        <div className="mx-auto mt-8 flex max-w-2xl items-center justify-center gap-3 rounded-full border border-dashed border-black/12 bg-white/60 px-5 py-3 text-center text-sm text-[var(--color-body)]">
-          <Clock className="h-4 w-4 shrink-0 text-[var(--color-accent-solid)]" />
-          {proofPointsNote}
-        </div>
       </div>
 
       <div className="mt-14 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">

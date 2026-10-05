@@ -120,7 +120,7 @@ export const footerColumns = {
   ],
   explore: [
     { label: "Industries", href: "/industries" },
-    { label: "Regions", href: "/countries" },
+    { label: "Regions", href: "/regions" },
     { label: "Resources", href: "/resources" },
     { label: "Blog", href: "/blog" },
     { label: "About Us", href: "/about" },

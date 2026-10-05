@@ -1,24 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Handshake,
-  Ruler,
-  Factory,
-  Cog,
-  LayoutGrid,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
+import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { industries } from "@/content/site";
 import { industriesSection } from "@/content/homepage";
-
-const iconMap: Record<string, LucideIcon> = {
-  b2b: Handshake,
-  engineering: Ruler,
-  industrial: Factory,
-  manufacturing: Cog,
-};
+import { industryPages } from "@/content/industries";
 
 export function IndustriesSection() {
   return (
@@ -35,35 +23,39 @@ export function IndustriesSection() {
           <p className="text-lg text-[var(--color-body)]">{industriesSection.intro}</p>
         </div>
 
-        <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((industry, i) => {
-            const Icon = iconMap[industry.slug] ?? LayoutGrid;
+            const image = industryPages[industry.slug]?.heroImage;
             return (
               <StaggerItem key={industry.slug} index={i}>
-                <Link href={`/industries/${industry.slug}`} className="premium-card group flex h-full flex-col p-7">
-                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)]">
-                    <Icon className="h-5 w-5 text-[var(--color-accent-solid)]" strokeWidth={1.75} />
-                  </span>
-                  <h3 className="mb-2 text-lg font-semibold text-[var(--color-heading)]">{industry.name}</h3>
-                  <p className="text-sm text-[var(--color-body)]">{industry.note}</p>
+                <Link href={`/industries/${industry.slug}`} className="premium-card group flex h-full flex-col">
+                  {image && (
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-t-[calc(1.25rem-1px)]">
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 272px, (min-width: 640px) 50vw, 100vw"
+                        className="premium-card-image object-cover object-center"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="mb-2 text-lg font-semibold text-[var(--color-heading)]">{industry.name}</h3>
+                    <p className="text-sm text-[var(--color-body)]">{industry.note}</p>
+                  </div>
                 </Link>
               </StaggerItem>
             );
           })}
-
-          <StaggerItem index={industries.length}>
-            <Link
-              href="/industries"
-              className="premium-card group flex h-full flex-col items-start justify-center gap-3 border-dashed p-7"
-              style={{ borderStyle: "dashed" }}
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)]">
-                <ArrowRight className="h-5 w-5 text-[var(--color-accent-solid)] transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="text-lg font-semibold text-[var(--color-heading)]">View all industries</span>
-            </Link>
-          </StaggerItem>
         </StaggerReveal>
+
+        <div className="mt-10 flex justify-center">
+          <SecondaryButton href="/industries">
+            View all industries
+            <ArrowRight className="h-4 w-4" />
+          </SecondaryButton>
+        </div>
       </div>
     </section>
   );

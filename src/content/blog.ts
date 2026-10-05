@@ -36,6 +36,8 @@ export type BlogPost = {
   reviewer: string;
   metaDescription: string;
   thumbnail: ThumbnailVariant;
+  /** Optional photo shown on the blog card in place of the illustrated thumbnail. */
+  image?: { src: string; alt: string };
   body: ArticleBlock[];
   related: RelatedLink[];
 };
@@ -64,6 +66,10 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Why one India distributor almost never means pan-India coverage, and how foreign brands should build a region-by-region distributor strategy instead.",
     thumbnail: "routes",
+    image: {
+      src: "/images/blog/region-by-region-highway-interchange.jpg",
+      alt: "Aerial view of a multi-directional highway interchange in Mumbai, India",
+    },
     body: [
       {
         type: "p",
@@ -149,6 +155,10 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Five practical questions foreign brands should ask before signing any India distributor agreement, covering reach, financial standing, conflicts, logistics, and performance.",
     thumbnail: "checklist",
+    image: {
+      src: "/images/blog/distributor-agreement-signing.jpg",
+      alt: "Business partners shaking hands over a signed distribution agreement",
+    },
     body: [
       {
         type: "p",
@@ -229,6 +239,10 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "A practical guide for foreign brands choosing between distributor-led, direct, hybrid, and marketplace-first sales models when entering India.",
     thumbnail: "fork",
+    image: {
+      src: "/images/blog/distribution-warehouse.jpg",
+      alt: "Industrial distribution warehouse with stocked pallet racking",
+    },
     body: [
       {
         type: "p",

@@ -5,7 +5,6 @@ import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
-import { ServiceProof } from "@/components/services/ServiceProof";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
 const page = servicePages["india-gtm-strategy"];
@@ -58,9 +57,8 @@ export default function IndiaGtmStrategyPage() {
       {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
-      <ServiceProof {...page.proof} />
       {page.related && <RelatedLinks links={page.related} />}
-      <ServiceClosingCta {...page.cta} closingNote={page.closingNote} />
+      <ServiceClosingCta {...page.cta} />
     </>
   );
 }

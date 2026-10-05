@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Compass, ShieldCheck, Network, Newspaper, BarChart3 } from "lucide-react";
 import { ArticleThumbnail } from "./ArticleThumbnail";
@@ -21,7 +22,19 @@ export function BlogCard({ post }: { post: BlogPost }) {
 
   return (
     <Link href={`/blog/${post.slug}`} className="premium-card group flex h-full flex-col overflow-hidden">
-      <ArticleThumbnail variant={post.thumbnail} className="premium-card-image" />
+      {post.image ? (
+        <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <Image
+            src={post.image.src}
+            alt={post.image.alt}
+            fill
+            sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
+            className="premium-card-image object-cover object-center"
+          />
+        </div>
+      ) : (
+        <ArticleThumbnail variant={post.thumbnail} className="premium-card-image" />
+      )}
 
       <div className="flex flex-1 flex-col p-7">
         <div className="mb-3 flex items-center gap-3">

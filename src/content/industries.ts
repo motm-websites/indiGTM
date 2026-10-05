@@ -21,7 +21,6 @@ export type IndustryPageContent = {
   ctaLabel: string;
   /** Hero image shown beside the intro on the industry subpage. Drop the file at the given path. */
   heroImage?: { src: string; alt: string };
-  proof?: { title: string; description: string };
   blocks: IndustryBlock[];
   faqIntro?: string;
   faqs: IndustryFaq[];
@@ -60,10 +59,6 @@ export const industryPages: Record<string, IndustryPageContent> = {
       "B2B buying can involve multiple decision-makers, longer procurement cycles, detailed commercial negotiations, and a strong need for local trust and support. IndiGTM helps international B2B companies understand where the opportunity is, identify the buyers worth pursuing, choose the right route to market, and build a practical path to customers and revenue.",
     ],
     ctaLabel: CTA_LABEL,
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     blocks: [
       {
         type: "prose",

@@ -37,7 +37,7 @@ export function RegionsDropdown() {
                 {featuredRegions.map((region) => (
                   <li key={region.slug}>
                     <Link
-                      href={`/countries/${region.slug}`}
+                      href={`/regions/${region.slug}`}
                       className="block rounded-lg px-3 py-2 text-sm text-[var(--color-body)] transition-colors hover:bg-[var(--color-bg)] hover:text-[var(--color-accent-solid)]"
                     >
                       {region.name}
@@ -46,7 +46,7 @@ export function RegionsDropdown() {
                 ))}
               </ul>
               <Link
-                href="/countries"
+                href="/regions"
                 className="mt-1 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--color-accent-solid)] transition-colors hover:bg-[var(--color-bg)]"
               >
                 View all regions

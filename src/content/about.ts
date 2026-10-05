@@ -43,12 +43,6 @@ export const whatWeWontDo = {
   body: "We won't tell you distribution is simple when it isn't, and we won't hand you a compliance checklist without sequencing it against your actual launch timeline. If your category shows weak demand in our research, we'll tell you before you spend on entity setup — not after.",
 };
 
-export const proofNote = {
-  title: "Team bios & track record — coming soon",
-  description:
-    "Team bios, client logos, and case study metrics will be added once real, client-approved content is available. No placeholder testimonials will be published.",
-};
-
 export const aboutClosingCta = {
   heading: "Ready to Talk About Your India Plans?",
   supporting: "Tell us where you're starting from. We'll tell you honestly what a real path into India would look like.",

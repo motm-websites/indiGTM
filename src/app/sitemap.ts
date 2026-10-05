@@ -18,7 +18,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${SITE_URL}/services/entity-setup`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${SITE_URL}/services/sales-models`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${SITE_URL}/industries`, changeFrequency: "monthly", priority: 0.8 },
-  { url: `${SITE_URL}/countries`, changeFrequency: "monthly", priority: 0.8 },
+  { url: `${SITE_URL}/regions`, changeFrequency: "monthly", priority: 0.8 },
   { url: `${SITE_URL}/resources`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.7 },
   { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const countryRoutes: MetadataRoute.Sitemap = regions.map((region) => ({
-    url: `${SITE_URL}/countries/${region.slug}`,
+    url: `${SITE_URL}/regions/${region.slug}`,
     changeFrequency: "monthly",
     priority: 0.6,
   }));

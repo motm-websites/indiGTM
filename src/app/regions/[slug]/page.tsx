@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: full.meta.title },
     description: full.meta.description,
-    alternates: { canonical: `/countries/${slug}` },
+    alternates: { canonical: `/regions/${slug}` },
   };
 }
 
@@ -93,7 +93,6 @@ export default async function RegionPage({ params }: PageProps) {
         heading={full.finalCta.heading}
         supporting={full.finalCta.supporting}
         label={full.finalCta.label}
-        closingNote={full.closingNote}
       />
     </>
   );

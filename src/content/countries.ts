@@ -207,7 +207,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "B2B", href: "/industries/b2b" },
       { label: "Industrial", href: "/industries/industrial" },
-      { label: "Europe", href: "/countries/europe" },
+      { label: "Europe", href: "/regions/europe" },
     ],
     closingNote:
       "A North American company should leave the page understanding that India can be a strong growth market, but success depends on adapting the commercial model — particularly pricing, buyer targeting, local support, and sales execution — rather than simply exporting the North American playbook.",
@@ -703,7 +703,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       { label: "India Market Entry", href: "/services/market-entry-strategy" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
-      { label: "Asia Pacific", href: "/countries/asia-pacific" },
+      { label: "Asia Pacific", href: "/regions/asia-pacific" },
     ],
     closingNote:
       "The visitor should understand that Middle East → India expansion is opportunity-rich but structurally diverse. UAE and Saudi opportunities can involve investment, infrastructure, energy, logistics, and trade, while Israeli opportunities can be technology and partnership-led. The right India strategy therefore starts with the company's role, target opportunity, counterparties, and required structure — then moves into GTM and local execution.",

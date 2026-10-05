@@ -164,7 +164,7 @@ export function MobileMenu() {
                       {featuredRegions.map((region) => (
                         <Link
                           key={region.slug}
-                          href={`/countries/${region.slug}`}
+                          href={`/regions/${region.slug}`}
                           onClick={close}
                           className="block py-2 text-base text-[var(--color-body)]"
                         >
@@ -172,7 +172,7 @@ export function MobileMenu() {
                         </Link>
                       ))}
                       <Link
-                        href="/countries"
+                        href="/regions"
                         onClick={close}
                         className="block py-2 text-base font-medium text-[var(--color-accent-solid)]"
                       >

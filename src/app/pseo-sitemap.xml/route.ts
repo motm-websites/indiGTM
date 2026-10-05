@@ -2,9 +2,10 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 const SITE_URL = "https://indigtm.com";
-const PSEO_DIR = path.join(process.cwd(), "pseo-pages");
+const PSEO_DIR = path.join(process.cwd(), "src", "app", "pseo");
+const PAGE_FILE = /^page\.(tsx|ts|jsx|js|mdx)$/;
 
-// Generated at build time from whatever .html files exist in /pseo-pages,
+// Generated at build time from the App Router routes under src/app/pseo,
 // so every deploy picks up newly published PSEO pages automatically.
 export const dynamic = "force-static";
 
@@ -27,31 +28,46 @@ function toValidDate(value: string | undefined) {
 // falling back to the file's modification time.
 async function getLastModified(filePath: string) {
   const html = await readFile(filePath, "utf8");
-  const modified = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1];
-  const published = html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];
+  const modified = html.match(/\\?"dateModified\\?"\s*:\s*\\?"([^"\\]+)/)?.[1];
+  const published = html.match(/\\?"datePublished\\?"\s*:\s*\\?"([^"\\]+)/)?.[1];
   return toValidDate(modified) ?? toValidDate(published) ?? (await stat(filePath)).mtime;
 }
 
-async function getPseoPages() {
+// Recursively collect page files under src/app/pseo, mapping each to its URL path.
+// Skips private (_x), dynamic ([x]) and parallel (@x) folders; route groups ((x)) add no segment.
+async function findPageFiles(dir: string, segments: string[]): Promise<{ route: string; file: string }[]> {
   let entries;
   try {
-    entries = await readdir(PSEO_DIR, { withFileTypes: true });
+    entries = await readdir(dir, { withFileTypes: true });
   } catch {
     return [];
   }
 
-  const files = [
-    ...new Set(
-      entries
-        .filter((entry) => entry.isFile() && !entry.name.startsWith(".") && entry.name.toLowerCase().endsWith(".html"))
-        .map((entry) => entry.name),
-    ),
-  ].sort();
+  const results: { route: string; file: string }[] = [];
+  const pageFile = entries.find((entry) => entry.isFile() && PAGE_FILE.test(entry.name));
+  if (pageFile) {
+    results.push({ route: ["pseo", ...segments].join("/"), file: path.join(dir, pageFile.name) });
+  }
+
+  for (const entry of entries) {
+    const name = entry.name;
+    if (!entry.isDirectory() || /^[._@[]/.test(name)) continue;
+    const isGroup = name.startsWith("(") && name.endsWith(")");
+    results.push(...(await findPageFiles(path.join(dir, name), isGroup ? segments : [...segments, name])));
+  }
+  return results;
+}
+
+async function getPseoPages() {
+  const byRoute = new Map<string, string>();
+  for (const { route, file } of await findPageFiles(PSEO_DIR, [])) {
+    if (!byRoute.has(route)) byRoute.set(route, file);
+  }
 
   return Promise.all(
-    files.map(async (file) => ({
-      url: `${SITE_URL}/pseo-pages/${encodeURIComponent(file)}`,
-      lastModified: await getLastModified(path.join(PSEO_DIR, file)),
+    [...byRoute.keys()].sort().map(async (route) => ({
+      url: `${SITE_URL}/${route.split("/").map(encodeURIComponent).join("/")}`,
+      lastModified: await getLastModified(byRoute.get(route)!),
     })),
   );
 }

@@ -5,7 +5,6 @@ import { industryPages } from "@/content/industries";
 import { IndustryHero } from "@/components/industries/IndustryHero";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
-import { ServiceProof } from "@/components/services/ServiceProof";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -85,7 +84,6 @@ export default async function IndustryPage({ params }: PageProps) {
         image={full.heroImage}
       />
 
-      {full.proof && <ServiceProof {...full.proof} />}
 
       {full.blocks.map((block, i) => {
         const background = i % 2 === 0 ? "alt" : "bg";
@@ -111,7 +109,6 @@ export default async function IndustryPage({ params }: PageProps) {
         heading={full.finalCta.heading}
         supporting={full.finalCta.supporting}
         label={full.finalCta.label}
-        closingNote={full.closingNote}
       />
     </>
   );

@@ -51,6 +51,7 @@ export function LeadFormModal() {
           <motion.div
             role="dialog"
             aria-modal="true"
+            data-lenis-prevent
             aria-label="Talk to our team"
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

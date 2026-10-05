@@ -48,7 +48,7 @@ export default function Home() {
         heading={engagementOptions.heading}
         intro={engagementOptions.intro}
         items={engagementOptions.items}
-        background="bg"
+        background="alt"
       />
       <IndustriesSection />
       <InternationalReachSection />

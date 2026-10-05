@@ -10,7 +10,7 @@ import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
 export const metadata: Metadata = {
   title: { absolute: hubMeta.title },
   description: hubMeta.description,
-  alternates: { canonical: "/countries" },
+  alternates: { canonical: "/regions" },
 };
 
 const iconMap: Record<string, LucideIcon> = {
@@ -25,7 +25,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   name: hubMeta.title,
   description: hubMeta.description,
-  url: "https://www.indigtm.com/countries",
+  url: "https://www.indigtm.com/regions",
 };
 
 export default function CountriesPage() {
@@ -52,7 +52,7 @@ export default function CountriesPage() {
               const Icon = iconMap[region.slug] ?? Globe2;
               return (
                 <StaggerItem key={region.slug} index={i}>
-                  <Link href={`/countries/${region.slug}`} className="premium-card group flex h-full flex-col p-7">
+                  <Link href={`/regions/${region.slug}`} className="premium-card group flex h-full flex-col p-7">
                     <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)]">
                       <Icon className="h-5 w-5 text-[var(--color-accent-solid)]" strokeWidth={1.75} />
                     </span>

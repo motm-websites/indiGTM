@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ArrowRight, Compass } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
@@ -12,17 +11,6 @@ import { hero } from "@/content/homepage";
 
 export function HeroSection() {
   const { openLeadForm } = useLeadForm();
-  const lenis = useLenis();
-
-  const scrollToServices = () => {
-    const target = document.getElementById("services");
-    if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -96, duration: 1.2 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <section className="relative -mt-24 flex min-h-[600px] items-center overflow-hidden px-6 pt-24 pb-16">
@@ -51,7 +39,7 @@ export function HeroSection() {
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4" />
             </MagneticButton>
-            <SecondaryButton onClick={scrollToServices}>
+            <SecondaryButton onClick={openLeadForm}>
               <Compass className="h-4 w-4" />
               {hero.secondaryCta}
             </SecondaryButton>

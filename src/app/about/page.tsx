@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { aboutMeta, aboutHero, differentiators, whatWeWontDo, proofNote, aboutClosingCta } from "@/content/about";
+import { aboutMeta, aboutHero, differentiators, whatWeWontDo, aboutClosingCta } from "@/content/about";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { ApproachEditorial } from "@/components/about/ApproachEditorial";
 import { DifferentiatorCards } from "@/components/about/DifferentiatorCards";
-import { ComingSoon } from "@/components/ui/ComingSoon";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
 export const metadata: Metadata = {
@@ -26,12 +25,6 @@ export default function AboutPage() {
       <DifferentiatorCards heading={differentiators.heading} items={differentiators.items} />
 
       <ApproachEditorial eyebrow={whatWeWontDo.eyebrow} body={whatWeWontDo.body} />
-
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-2xl">
-          <ComingSoon title={proofNote.title} description={proofNote.description} />
-        </div>
-      </section>
 
       <ServiceClosingCta {...aboutClosingCta} />
     </>

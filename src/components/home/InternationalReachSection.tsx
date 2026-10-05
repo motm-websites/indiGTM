@@ -7,7 +7,7 @@ import { internationalReach } from "@/content/homepage";
 
 export function InternationalReachSection() {
   return (
-    <section className="px-6 py-28">
+    <section className="section-alt px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <p className="eyebrow mb-4">{internationalReach.eyebrow}</p>
@@ -23,7 +23,7 @@ export function InternationalReachSection() {
         <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {regions.map((region, i) => (
             <StaggerItem key={region.slug} index={i}>
-              <Link href={`/countries/${region.slug}`} className="premium-card group flex h-full flex-col p-7">
+              <Link href={`/regions/${region.slug}`} className="premium-card group flex h-full flex-col p-7">
                 <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)]">
                   <Globe2 className="h-5 w-5 text-[var(--color-accent-solid)]" strokeWidth={1.75} />
                 </span>
@@ -40,7 +40,7 @@ export function InternationalReachSection() {
 
         <div className="mt-10 flex justify-center">
           <Link
-            href="/countries"
+            href="/regions"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent-solid)]"
           >
             Explore Regions

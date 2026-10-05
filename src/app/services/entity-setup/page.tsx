@@ -7,7 +7,6 @@ import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { RegulatoryWarning } from "@/components/ui/RegulatoryWarning";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
-import { ServiceProof } from "@/components/services/ServiceProof";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
 const page = servicePages["entity-setup"];
@@ -68,9 +67,8 @@ export default function EntitySetupPage() {
       )}
 
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
-      <ServiceProof {...page.proof} />
       {page.related && <RelatedLinks links={page.related} />}
-      <ServiceClosingCta {...page.cta} closingNote={page.closingNote} />
+      <ServiceClosingCta {...page.cta} />
     </>
   );
 }

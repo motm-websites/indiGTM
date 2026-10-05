@@ -38,7 +38,7 @@ export function Navbar() {
             <span className="mb-2 h-1.5 w-1.5 rounded-full bg-[var(--color-accent-solid)]" />
           </Link>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             <span className="h-5 w-px bg-black/10" aria-hidden="true" />
             <span className="whitespace-nowrap text-xs leading-tight text-[var(--color-body)]/70">
               A brand under{" "}
@@ -54,7 +54,7 @@ export function Navbar() {
           </div>
         </div>
 
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-6">
           <ServicesDropdown />
           <IndustriesDropdown />
           <RegionsDropdown />

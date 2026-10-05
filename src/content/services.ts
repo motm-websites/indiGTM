@@ -42,7 +42,6 @@ export type ServicePage = {
   warningNote?: string;
   faqIntro?: string;
   faqs: Faq[];
-  proof: { title: string; description: string };
   closingNote: string;
   related?: ServiceRelatedLink[];
   cta: { heading: string; supporting: string; label: string };
@@ -207,10 +206,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "The next step depends on the findings. You may move into market validation, entry-model selection, GTM planning, customer or partner acquisition, or a broader India execution program. The objective is to invest further only where the evidence supports it.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "After reading this page, the visitor should be able to answer six questions without contacting IndiGTM first: What does IndiGTM do? Is it relevant to my company? What problem does it solve? How does the engagement work? What will I get from it? What should I do next? The page should leave the visitor with one clear idea: “I can use IndiGTM to reduce uncertainty about entering India, validate the opportunity, choose the right way to enter, and get help executing the plan.”",
     related: [
@@ -345,10 +340,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "It happens, and it's fixable, though rarely painless — restructuring involves fresh filings, potential tax consequences, and sometimes renegotiating existing agreements. It's exactly the outcome this engagement exists to avoid, which is why we push on the actual commercial plan before recommending a structure rather than defaulting to whichever one is fastest to file.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "The right entity is the one you never have to quietly restructure once the business has momentum — worth the extra weeks up front, measured against what a restructure costs later.",
     related: [
@@ -442,10 +433,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Yes — hybrid approaches are common; the key is defining clean rules for which channel serves which region or account type to avoid channel conflict, so your distributor and your direct team aren't quietly competing for the same customer or undercutting each other on price. We write those rules into the model design itself, not as an afterthought.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "The right model rarely stays fixed forever — most brands revisit this decision as volume grows, as new regions come into scope, or as a category matures from “testing demand” to “defending market position.” Getting the starting model right, and naming the conditions under which you'd reconsider it, is what makes that later revisit a planned step rather than a scramble.",
     cta: {
@@ -535,10 +522,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "From initial mapping to a signed agreement, most engagements take 8–14 weeks, depending on territory complexity and the number of regions in scope.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "A distributor saying “yes” is not the same as a distributor being capable of selling your product. Our process looks at market coverage, customer fit, capability, commercial alignment, and the ability to support the relationship after signing.",
     related: [
@@ -621,10 +604,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Most engagements begin with a one-time opportunity assessment. Ongoing research can be added as a company moves into GTM execution and needs updated competitive or pricing information.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "Off-the-shelf reports describe India in general terms. Our research starts with your product and commercial objective, segments the market around buying behavior, adds customer and stakeholder insight where needed, and ends with an actionable opportunity assessment designed to support the decisions that come next: market entry, GTM strategy, channel selection, and customer acquisition.",
     related: [
@@ -709,10 +688,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Yes. The depth can range from a lightweight validation-focused strategy to a full multi-segment launch plan.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "The advantage of an India-specific GTM strategy is not simply localization of language or messaging. It is making commercial decisions around how Indian buyers, procurement teams, channels, and competitors actually operate. Where required, the strategy can move directly into customer acquisition, distributor search, or sales representation so the plan does not remain unused.",
     related: [
@@ -797,10 +772,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Targeting and messaging are built around India-specific market and buyer knowledge and then connected to actual outreach execution.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "A generic lead-generation agency can create activity without understanding which Indian accounts are relevant or how buying decisions are made. IndiGTM connects market knowledge, account selection, buyer research, and outbound execution.",
     related: [
@@ -883,10 +854,6 @@ export const servicePages: Record<string, ServicePage> = {
         a: "Reporting covers meetings held, pipeline status, partner activity, and progress against agreed targets, with the cadence defined for each engagement.",
       },
     ],
-    proof: {
-      title: "Client outcomes coming soon",
-      description: "Real case results will be published here once available — no placeholder figures.",
-    },
     closingNote:
       "Sales representation can help you build relationships, validate demand, and develop revenue opportunities before committing to the cost and complexity of a full legal entity — and it can provide an evidence-based point at which to decide whether and when to build a direct India team. Representation works best when it is connected to a clear market, target customer, and route-to-market strategy.",
     related: [

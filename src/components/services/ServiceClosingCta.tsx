@@ -10,10 +10,9 @@ type ServiceClosingCtaProps = {
   heading: string;
   supporting: string;
   label: string;
-  closingNote?: string;
 };
 
-export function ServiceClosingCta({ heading, supporting, label, closingNote }: ServiceClosingCtaProps) {
+export function ServiceClosingCta({ heading, supporting, label }: ServiceClosingCtaProps) {
   const { openLeadForm } = useLeadForm();
 
   return (
@@ -21,7 +20,6 @@ export function ServiceClosingCta({ heading, supporting, label, closingNote }: S
       <DriftingOrbs />
       <div className="absolute inset-0 blueprint-grid-light" />
       <div className="relative z-10 mx-auto max-w-2xl text-center">
-        {closingNote && <p className="mx-auto mb-8 max-w-xl text-sm text-[var(--color-body)]/80">{closingNote}</p>}
         <MaskedHeading text={heading} as="h2" className="mb-5 text-2xl font-bold sm:text-3xl" />
         <p className="mx-auto mb-9 max-w-lg text-[var(--color-body)]">{supporting}</p>
         <div className="flex justify-center">

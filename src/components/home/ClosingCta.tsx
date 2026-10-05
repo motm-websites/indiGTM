@@ -28,7 +28,7 @@ export function ClosingCtaSection() {
             {closingCta.primaryCta}
             <ArrowRight className="h-4 w-4" />
           </MagneticButton>
-          <SecondaryButton href="/contact">{closingCta.secondaryCta}</SecondaryButton>
+          <SecondaryButton onClick={openLeadForm}>{closingCta.secondaryCta}</SecondaryButton>
         </div>
       </div>
     </section>

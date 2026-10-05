@@ -37,9 +37,6 @@ export const trustStatements = [
   { title: "Measurable India Growth", description: "Execute locally and turn opportunities into a measurable pipeline." },
 ];
 
-export const proofPointsNote =
-  "Proof points coming soon — client logos, review counts, and case study metrics will be published here once verified. Nothing ships here until it's real and client-approved.";
-
 export const marqueeChips = [
   "B2B",
   "Engineering",
@@ -188,10 +185,6 @@ export const proofSection = {
     { title: "Opportunities developed" },
     { title: "Pipeline generated" },
   ],
-  proof: {
-    title: "Client outcomes coming soon",
-    description: "Real case results will be published here once available — no placeholder figures.",
-  },
 };
 
 export const assessment = {

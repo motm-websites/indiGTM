@@ -4,7 +4,6 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { ModelsGrid } from "@/components/services/ModelsGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { FaqSection } from "@/components/services/FaqSection";
-import { ServiceProof } from "@/components/services/ServiceProof";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
 const page = servicePages["sales-models"];
@@ -52,8 +51,7 @@ export default function SalesModelsPage() {
       {page.models && <ModelsGrid {...page.models} />}
       {page.decision && <DecisionBlock {...page.decision} />}
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
-      <ServiceProof {...page.proof} />
-      <ServiceClosingCta {...page.cta} closingNote={page.closingNote} />
+      <ServiceClosingCta {...page.cta} />
     </>
   );
 }
