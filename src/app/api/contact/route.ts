@@ -65,6 +65,43 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+const ENQUIRY_EMAIL_HEADING = "New Website Enquiry – IndiGTM";
+const ENQUIRY_EMAIL_FOOTER = "Submitted via the IndiGTM website.";
+
+// Table layout with inline styles, since many email clients ignore <style> blocks.
+function buildEnquiryEmailHtml(fields: [string, string][]) {
+  const font = "font-family:Arial,Helvetica,sans-serif;";
+  const rows = fields
+    .map(
+      ([label, value]) => `
+            <tr>
+              <td style="${font}padding:12px 20px;border-bottom:1px solid #E5E7EB;font-size:14px;font-weight:bold;color:#0B1622;width:160px;vertical-align:top;">${escapeHtml(label)}</td>
+              <td style="${font}padding:12px 20px;border-bottom:1px solid #E5E7EB;font-size:14px;color:#374151;vertical-align:top;word-break:break-word;">${escapeHtml(value)}</td>
+            </tr>`,
+    )
+    .join("");
+
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:24px 12px;background-color:#F3F4F6;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E5E7EB;border-collapse:collapse;">
+      <tr>
+        <td style="${font}background-color:#0B1622;color:#FFFFFF;padding:20px;font-size:20px;font-weight:bold;">${escapeHtml(ENQUIRY_EMAIL_HEADING)}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${rows}
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="${font}padding:16px 20px;font-size:12px;color:#6B7280;background-color:#F9FAFB;border-top:1px solid #E5E7EB;">${escapeHtml(ENQUIRY_EMAIL_FOOTER)}</td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
 export async function POST(request: Request) {
   if (isRateLimited(getClientIp(request))) {
     console.warn("Contact form rate limit exceeded; submission rejected");
@@ -123,23 +160,29 @@ export async function POST(request: Request) {
 
   const resend = new Resend(apiKey);
 
-  const fields: [string, string][] = [
-    ["Name", name],
-    ["Company", company],
-    ["Country", country],
-    ["Email", email],
-    ["Phone", phone.trim()],
-    ["Industry", industry],
-    ["Looking to do", intent],
-  ];
+  // Empty values are left out so optional fields don't show as blank rows.
+  const fields = (
+    [
+      ["Name", name],
+      ["Company", company],
+      ["Country", country],
+      ["Email", email],
+      ["Phone", phone],
+      ["Industry", industry],
+      ["Looking to do", intent],
+    ] as [string, string][]
+  )
+    .map(([label, value]): [string, string] => [label, value.trim()])
+    .filter(([, value]) => value);
 
-  const html = `
-    <h2>New lead from indigtm.com</h2>
-    <table cellpadding="6" cellspacing="0">
-      ${fields.map(([label, value]) => `<tr><td><strong>${escapeHtml(label)}</strong></td><td>${escapeHtml(value)}</td></tr>`).join("")}
-    </table>
-  `;
-  const text = fields.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const html = buildEnquiryEmailHtml(fields);
+  const text = [
+    ENQUIRY_EMAIL_HEADING,
+    "",
+    ...fields.map(([label, value]) => `${label}: ${value}`),
+    "",
+    ENQUIRY_EMAIL_FOOTER,
+  ].join("\n");
 
   try {
     const { error } = await resend.emails.send({
