@@ -1,4 +1,4 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const SITE_URL = "https://indigtm.com";
@@ -24,13 +24,13 @@ function toValidDate(value: string | undefined) {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-// Prefer the page's own structured-data dates (stable across git checkouts),
-// falling back to the file's modification time.
+// Use only the page's own structured-data dates, so layout/CSS/analytics changes never move them.
+// No file-mtime fallback: mtime is checkout/build time and would rewrite dates on every deploy.
 async function getLastModified(filePath: string) {
   const html = await readFile(filePath, "utf8");
   const modified = html.match(/\\?"dateModified\\?"\s*:\s*\\?"([^"\\]+)/)?.[1];
   const published = html.match(/\\?"datePublished\\?"\s*:\s*\\?"([^"\\]+)/)?.[1];
-  return toValidDate(modified) ?? toValidDate(published) ?? (await stat(filePath)).mtime;
+  return toValidDate(modified) ?? toValidDate(published);
 }
 
 // Recursively collect page files under src/app/pseo, mapping each to its URL path.
@@ -78,7 +78,7 @@ export async function GET() {
   const urls = pages
     .map(
       (page) =>
-        `<url>\n<loc>${escapeXml(page.url)}</loc>\n<lastmod>${page.lastModified.toISOString()}</lastmod>\n</url>`,
+        `<url>\n<loc>${escapeXml(page.url)}</loc>\n${page.lastModified ? `<lastmod>${page.lastModified.toISOString()}</lastmod>\n` : ""}</url>`,
     )
     .join("\n");
 
