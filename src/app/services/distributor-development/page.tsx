@@ -4,6 +4,8 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { EditorialSplit } from "@/components/services/EditorialSplit";
+import { ComparisonTable } from "@/components/services/ComparisonTable";
+import { EngagementTimeline } from "@/components/services/EngagementTimeline";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
@@ -52,18 +54,21 @@ export default function DistributorDevelopmentPage() {
       />
       {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
       {page.decision && <DecisionBlock {...page.decision} background="bg" />}
+      {page.process && (
+        <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
+      )}
       {page.editorial && (
         <EditorialSplit
           {...page.editorial}
           visualAriaLabel="Visualising India's distributor and partner landscape — IndiGTM"
         />
       )}
-      {page.process && (
-        <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
-      )}
-      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
+      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="alt" />}
+      {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="bg" />}
+      {page.timeline && <EngagementTimeline {...page.timeline} background="alt" />}
+      {page.followUp && <DecisionBlock {...page.followUp} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

@@ -1,7 +1,7 @@
 export const aboutMeta = {
-  title: "About IndiGTM — Full-Service India Market Entry Partner",
+  title: "About IndiGTM | India Market Entry Specialists",
   description:
-    "IndiGTM is a full-service India market entry partner — entity setup, compliance, market strategy, and distributor development, from one coordinated team.",
+    "Meet the team behind IndiGTM, a MOTM Technologies brand helping B2B and industrial companies enter and grow in India.",
   heroImageAlt: "IndiGTM team coordinating India market entry strategy — About IndiGTM — IndiGTM",
 };
 

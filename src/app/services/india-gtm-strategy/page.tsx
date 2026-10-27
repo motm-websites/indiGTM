@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
+import Link from "next/link";
 import { servicePages } from "@/content/services";
 import { ServiceHero } from "@/components/services/ServiceHero";
+import { ComparisonTable } from "@/components/services/ComparisonTable";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -45,10 +48,24 @@ export default function IndiaGtmStrategyPage() {
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
-        intro={page.intro}
+        intro={
+          page.introCrossLink
+            ? [
+                ...page.intro,
+                <Fragment key="cross-link">
+                  {page.introCrossLink.before}
+                  <Link href={page.introCrossLink.href} className="underline underline-offset-4">
+                    {page.introCrossLink.label}
+                  </Link>
+                  {page.introCrossLink.after}
+                </Fragment>,
+              ]
+            : page.intro
+        }
         ctaLabel={page.cta.label}
         image={page.heroImage}
       />
+      {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="bg" />}
       {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
       {page.decision && <DecisionBlock {...page.decision} background="bg" />}
       {page.process && (
@@ -56,7 +73,7 @@ export default function IndiaGtmStrategyPage() {
       )}
       {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

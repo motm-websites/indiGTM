@@ -203,7 +203,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "India market entry strategy", href: "/services/market-entry-strategy" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "B2B", href: "/industries/b2b" },
       { label: "Industrial", href: "/industries/industrial" },
@@ -390,7 +390,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "Entering the Indian market", href: "/services/market-entry-strategy" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Industrial", href: "/industries/industrial" },
       { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
@@ -566,7 +566,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "India entry strategy", href: "/services/market-entry-strategy" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Industrial", href: "/industries/industrial" },
@@ -589,9 +589,9 @@ export const regionPages: Record<string, RegionPageContent> = {
       alt: "Dubai skyline with the Burj Khalifa representing Middle East business hubs — IndiGTM",
     },
     meta: {
-      title: "Middle East to India Market Entry | IndiGTM",
+      title: "India Market Entry for Middle East Companies | IndiGTM",
       description:
-        "Enter India from the Middle East with a market-specific strategy for infrastructure, energy, technology, trade, and investment. Understand buyers, partners, structuring, and GTM execution.",
+        "Based in the UAE, Saudi Arabia or elsewhere in the Middle East? Get help with India market entry, distributor search and local sales support.",
     },
     h1: "India Market Entry for Middle East Companies and Investors",
     gradientWords: ["Middle", "East"],
@@ -700,7 +700,7 @@ export const regionPages: Record<string, RegionPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "India market entry consulting", href: "/services/market-entry-strategy" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Asia Pacific", href: "/regions/asia-pacific" },

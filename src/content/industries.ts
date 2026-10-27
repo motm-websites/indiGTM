@@ -9,7 +9,8 @@ export type IndustryBlockItem = {
 };
 
 export type IndustryBlock =
-  | { type: "prose"; heading: string; body: string[] }
+  /** Body text may contain inline links written as [label](/href). */
+  | { type: "prose"; heading: string; body: string[]; bullets?: string[]; bodyAfter?: string[] }
   | { type: "bullets"; heading: string; intro?: string; items: IndustryBlockItem[] };
 
 export type IndustryPageContent = {
@@ -22,6 +23,7 @@ export type IndustryPageContent = {
   /** Hero image shown beside the intro on the industry subpage. Drop the file at the given path. */
   heroImage?: { src: string; alt: string };
   blocks: IndustryBlock[];
+  faqHeading?: string;
   faqIntro?: string;
   faqs: IndustryFaq[];
   related: { label: string; href: string }[];
@@ -229,11 +231,11 @@ export const industryPages: Record<string, IndustryPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "Market entry in India", href: "/services/market-entry-strategy" },
       { label: "India Market Research", href: "/services/market-research" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
-      { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
+      { label: "Distributor partner search in India", href: "/services/distributor-development" },
       { label: "India Sales Representation", href: "/services/india-sales-representation" },
     ],
     closingNote:
@@ -323,7 +325,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
         type: "prose",
         heading: "How IndiGTM Helps",
         body: [
-          "IndiGTM connects market research, GTM planning, partner identification and customer acquisition around the way engineering projects are actually won. We assess demand in your engineering discipline, build a GTM approach around tender and project-bidding processes, identify potential joint-venture or EPC partners, and target developers and contractors that may be sourcing relevant expertise.",
+          "IndiGTM connects [India market research](/services/market-research), GTM planning, partner identification and customer acquisition around the way engineering projects are actually won. We assess demand in your engineering discipline, build a GTM approach around tender and project-bidding processes, identify potential joint-venture or EPC partners, and target developers and contractors that may be sourcing relevant expertise.",
         ],
       },
       {
@@ -354,10 +356,10 @@ export const industryPages: Record<string, IndustryPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
-      { label: "India Market Research", href: "/services/market-research" },
+      { label: "India entry strategy", href: "/services/market-entry-strategy" },
+      { label: "India market opportunity assessment", href: "/services/market-research" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
+      { label: "Finding distributors in India", href: "/services/distributor-development" },
       { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
     ],
     closingNote:
@@ -377,122 +379,123 @@ export const industryPages: Record<string, IndustryPageContent> = {
       alt: "Industrial plant equipment and process machinery used by Indian industrial buyers — IndiGTM",
     },
     meta: {
-      title: "Industrial Market Entry in India | IndiGTM",
+      title: "India Industrial Market Entry & Services | IndiGTM",
       description:
-        "Enter India's industrial market with a practical strategy built around buyer needs, local support, distribution, competition and the right route to market.",
+        "Enter India’s industrial market with sector insight, local distributor partners and a clear route to your first sales.",
     },
     h1: "India Market Entry for Industrial Companies",
     gradientWords: ["Industrial", "Companies"],
     intro: [
-      "India's industrial base spans process industries, heavy engineering, energy, infrastructure, equipment, components, systems and technical services. The opportunity for foreign companies is real, but product quality alone does not guarantee adoption.",
-      "Industrial buyers also care about availability, lead times, technical support, service responsiveness and local trust. IndiGTM helps industrial companies identify the right market segments, choose the right route to market, find capable partners, and build customer demand.",
+      "India’s industrial base covers process industries, heavy engineering, energy, infrastructure, equipment, components, systems and technical services. The opportunity for foreign suppliers is real, but product quality alone does not win orders. Plant managers and procurement teams also care about availability, lead times, technical support and whether you will still be there after the sale.",
+      "IndiGTM helps industrial companies find the right segments, choose a route to market, identify capable partners and build customer demand.",
     ],
     ctaLabel: "Build My India Industrial GTM",
     blocks: [
       {
         type: "prose",
-        heading: "Where the Industrial Opportunity Is",
+        heading: "Where the industrial opportunity is",
         body: [
-          "The source highlights process manufacturing, energy, infrastructure and heavy industry as areas sustaining demand for industrial equipment, components, systems and services. Stronger openings occur where buyers face a quality, consistency or technical-specification gap that domestic suppliers have not fully closed.",
-          "Categories connected directly to plant uptime — including MRO supplies, automation systems and technical support — can be especially relevant because buyers place a high value on reliable availability and support.",
+          "Demand for industrial equipment, components, systems and services is supported by process manufacturing, energy, infrastructure and heavy industry. The strongest openings tend to appear where buyers face a quality, consistency or specification gap that domestic suppliers have not fully closed.",
+          "Categories tied to plant uptime, such as MRO supplies, automation systems and technical support, can be especially attractive because buyers pay for reliable availability.",
         ],
       },
       {
         type: "prose",
-        heading: "What Indian Industrial Buyers Care About",
+        heading: "Who buys, and what they care about",
         body: [
-          "Plant managers, procurement teams and technical staff evaluate specification and consistency, but availability, lead time and support responsiveness can be decisive when downtime is expensive.",
+          "Typical buyers include plant and maintenance managers, procurement and purchasing teams, technical and engineering staff, and EPC contractors and OEMs who specify equipment for larger projects. Each group looks at something slightly different, but when downtime is expensive, three things often decide the order:",
+        ],
+        bullets: [
+          "Availability: can you deliver when the plant needs the part?",
+          "Lead time: how long does it take, realistically?",
+          "Support: who responds when something goes wrong?",
         ],
       },
       {
         type: "bullets",
-        heading: "What This Means for Your Approach",
+        heading: "What this means for your approach",
         items: [
-          { title: "Demonstrate reliable availability and realistic lead times." },
-          { title: "Show the service and technical support model." },
-          { title: "Make total operating impact clear, not just product specifications." },
-          { title: "Build confidence that support will continue after the sale." },
+          { title: "Show reliable availability and realistic lead times." },
+          { title: "Explain your service and technical support model clearly." },
+          { title: "Make the total operating impact clear, not just the product specification." },
+          { title: "Give buyers confidence that support continues after the sale." },
         ],
       },
       {
         type: "prose",
-        heading: "Competitive Landscape",
+        heading: "The competitive landscape",
         body: [
-          "Domestic industrial suppliers can compete aggressively on price and delivery speed, while established international companies with local stocking and service operations can combine technical quality with local availability. New entrants therefore need a credible local support proposition rather than relying on remote export alone.",
+          "Domestic suppliers can compete hard on price and delivery speed. International companies that hold local stock and run local service operations can combine technical quality with local availability. If you plan to rely on remote export alone, expect that to be a disadvantage. Newcomers need a credible local support proposition.",
         ],
       },
       {
         type: "prose",
-        heading: "Regulations, Standards & Market Entry Considerations",
+        heading: "Regulations, standards and entry considerations",
         body: [
-          "The source material emphasizes commercial and operational requirements rather than specific regulatory categories. Your product's certification, import, service, stocking and support requirements should be assessed during market research before selecting the entry model.",
+          "Certification, import, service, stocking and support requirements vary by product. We check these during market research, before you settle on an entry model, so you do not discover a blocker after you have appointed a partner.",
         ],
       },
       {
         type: "prose",
-        heading: "Distribution, Local Stock and Support Matter",
+        heading: "Why distribution, local stock and support matter",
         body: [
-          "The source positions distributor or partner models as common for industrial companies because buyers may need local stock, service and fast support. Partner selection should therefore evaluate more than sales reach.",
+          "Many industrial companies enter India through distributors or partners because buyers need local stock, service and fast support. That makes partner selection about more than sales reach. When we run a distributor search for an industrial product, we assess:",
+        ],
+        bullets: [
+          "Warehousing and local stock capability.",
+          "Technical service and support capability.",
+          "Logistics and replenishment.",
+          "Customer and territory coverage.",
+          "Ability to represent your product consistently.",
+        ],
+        bodyAfter: ["Read more about our [distributor partner search in India](/services/distributor-development)."],
+      },
+      {
+        type: "prose",
+        heading: "How IndiGTM helps industrial companies",
+        body: [
+          "We combine industrial [market research](/services/market-research), [GTM strategy](/services/india-gtm-strategy), distributor and partner search and [customer acquisition](/services/india-customer-acquisition). The focus is on finding buyers and partners who can meet the practical needs of your category, including stocking, service, logistics and technical support where relevant.",
         ],
       },
       {
         type: "bullets",
-        heading: "What Partner Selection Should Evaluate",
+        heading: "What to have in place before you enter",
         items: [
-          { title: "Warehousing and local stock capability." },
-          { title: "Technical service and support capability." },
-          { title: "Logistics and replenishment capability." },
-          { title: "Customer and territory coverage." },
-          { title: "Ability to represent the product consistently." },
-        ],
-      },
-      {
-        type: "prose",
-        heading: "How IndiGTM Helps",
-        body: [
-          "IndiGTM combines industrial market research, GTM strategy, distributor and partner search, and customer acquisition. The focus is on finding buyers and partners that can support the practical requirements of the category — including stocking, service, logistics and technical support where relevant.",
-        ],
-      },
-      {
-        type: "bullets",
-        heading: "What You Should Have Before Entering",
-        items: [
-          { title: "A defined priority segment rather than an assumption that the whole Indian market is your target." },
-          { title: "A clear view of the buyer and buying process." },
+          { title: "A defined priority segment, not the assumption that all of India is your market." },
+          { title: "A clear view of the buyer and the buying process." },
           { title: "A competitive reason for customers to choose you." },
           { title: "A realistic route-to-market model." },
-          { title: "A local delivery, support, partner or service plan appropriate to the category." },
-          { title: "A measurable first-stage customer or project acquisition plan." },
+          { title: "A local delivery, support, partner or service plan suited to your category." },
+          { title: "A measurable first-stage plan to win customers or projects." },
         ],
       },
     ],
+    faqHeading: "Industrial market entry: common questions",
     faqs: [
       {
         q: "How important are local stock and support?",
-        a: "For plant-critical needs, the source indicates that reliable local stock or support can outweigh a lower price with longer import lead times.",
+        a: "For plant-critical items they can matter more than price. A buyer facing costly downtime will often pay more for a supplier who can deliver quickly and respond fast, instead of choosing a cheaper import with a long lead time.",
       },
       {
         q: "Which industrial categories offer stronger opportunities?",
-        a: "The source highlights equipment, components, automation systems and technical services where domestic suppliers cannot yet fully match quality or technical specification.",
+        a: "Categories linked directly to plant uptime, such as MRO supplies, automation and technical support, tend to be strong. So are products that fix a quality or consistency gap domestic suppliers have not closed. The best fit for you depends on your product, which we assess in our market research.",
       },
       {
         q: "Can an industrial company enter without a local distributor?",
-        a: "The source indicates that direct entry can be possible for large, planned procurement, but local partners are often important where stocking, service and fast replenishment are critical.",
+        a: "Yes, in some cases. Direct sales, local representation or selling to a small number of large accounts can work without a distributor. But if customers expect local stock, service or rapid support, you will need to cover that somehow, with a partner, your own operation or both.",
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
-      { label: "India Market Research", href: "/services/market-research" },
-      { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
-      { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
+      { label: "India market entry", href: "/services/market-entry-strategy" },
+      { label: "India market research", href: "/services/market-research" },
+      { label: "Distributor and partner search", href: "/services/distributor-development" },
     ],
     closingNote:
       "A visitor should finish this page knowing what makes India commercially different for industrial buyers, what could prevent them from winning, which route to market may fit, and how IndiGTM can connect market understanding to actual customer or partner development.",
     finalCta: {
-      heading: "Build an India Industrial GTM Plan Around Availability, Support and Buyer Trust",
+      heading: "Build an India industrial go-to-market plan around availability, support and buyer trust",
       supporting:
-        "Identify the right industrial buyers and partners and build a route to market that solves the practical requirements of local customers.",
+        "Find the right industrial buyers and partners and build a route to market that solves what local customers really need.",
       label: "Build My India GTM",
     },
   },
@@ -504,9 +507,9 @@ export const industryPages: Record<string, IndustryPageContent> = {
       alt: "Modern manufacturing production line in an Indian automotive or industrial goods factory — IndiGTM",
     },
     meta: {
-      title: "Manufacturing Market Entry in India | IndiGTM",
+      title: "India Market Entry for Manufacturing Companies | IndiGTM",
       description:
-        "Enter and grow in India's manufacturing market with a practical view of opportunity, buyer behavior, competition, regulations, channels and customer acquisition.",
+        "Selling equipment, components or technical solutions to Indian manufacturers? Find the right buyers, partners and route to market.",
     },
     h1: "India Market Entry for Manufacturing Companies",
     gradientWords: ["Manufacturing", "Companies"],
@@ -565,7 +568,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
         type: "prose",
         heading: "How IndiGTM Helps",
         body: [
-          "IndiGTM combines manufacturing-sector research, India-specific GTM strategy, technically capable distributor search, and customer acquisition. The objective is to identify the manufacturers most likely to need your product and build a route to those accounts that fits your economics and level of local support.",
+          "IndiGTM combines manufacturing-sector research, India-specific GTM strategy, technically capable [distributor search](/services/distributor-development), and customer acquisition. The objective is to identify the manufacturers most likely to need your product and build a route to those accounts that fits your economics and level of local support.",
         ],
       },
       {
@@ -596,10 +599,10 @@ export const industryPages: Record<string, IndustryPageContent> = {
       },
     ],
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
-      { label: "India Market Research", href: "/services/market-research" },
+      { label: "India market entry consulting", href: "/services/market-entry-strategy" },
+      { label: "Market research for exporters in India", href: "/services/market-research" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
+      { label: "Distributor identification services in India", href: "/services/distributor-development" },
       { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
     ],
     closingNote:

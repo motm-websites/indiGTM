@@ -13,6 +13,9 @@ export type ServiceRelatedLink = {
   href: string;
 };
 
+/** A sentence containing one inline link. */
+export type InlineLink = { before: string; label: string; href: string; after: string };
+
 export type ServicePage = {
   slug: string;
   eyebrow: string;
@@ -20,6 +23,9 @@ export type ServicePage = {
   h1: string;
   gradientWords: string[];
   intro: string[];
+  /** Extra hero paragraph containing one inline link. */
+  introCrossLink?: InlineLink;
+  secondaryCtaLabel?: string;
   /** Hero image shown beside the intro on the service subpage. Drop the file at the given path. */
   heroImage?: { src: string; alt: string };
   whoFor?: { heading: string; intro: string; items: ServiceCard[] };
@@ -27,19 +33,29 @@ export type ServicePage = {
   coverage?: { heading: string; intro: string; items: ServiceCard[] };
   evidence?: { heading: string; intro?: string; items: ServiceCard[] };
   models?: { heading: string; intro: string; items: ServiceCard[] };
-  decision?: { heading: string; body: string[] };
+  decision?: { heading: string; body: string[]; bullets?: string[]; bodyAfter?: string[] };
   process?: { heading: string; body: string };
-  editorial?: { eyebrow: string; heading: string; gradientWords: string[]; body: string; bodyExtra?: string };
-  timeline?: { heading: string; intro: string; steps: ServiceCard[]; durationNote: string };
+  editorial?: {
+    eyebrow: string;
+    heading: string;
+    gradientWords: string[];
+    body: string;
+    bullets?: string[];
+    bodyExtra?: string;
+  };
+  timeline?: { heading: string; intro?: string; steps: ServiceCard[]; durationNote?: string };
   comparisonTable?: {
     heading: string;
     intro?: string;
     columns: string[];
     rows: { label: string; values: string[] }[];
     footnote?: string;
+    footnoteLink?: InlineLink;
   };
-  example?: { heading: string; body: string[] };
+  example?: { heading: string; body: string[]; bullets?: string[] };
+  followUp?: { heading: string; body: string[] };
   warningNote?: string;
+  faqHeading?: string;
   faqIntro?: string;
   faqs: Faq[];
   closingNote: string;
@@ -51,9 +67,9 @@ export type ServicePage = {
 };
 
 export const servicesHubMeta = {
-  title: "India Market Entry Services | IndiGTM",
+  title: "India Market Entry & Sales Services | IndiGTM",
   description:
-    "Market entry strategy, market research, GTM strategy, customer acquisition, distributor search, and sales representation for foreign companies entering India — one team across the full journey.",
+    "Market research, entry strategy, distributor search, customer acquisition and sales representation for companies entering India.",
 };
 
 export const servicesHubIntro =
@@ -68,158 +84,184 @@ export const servicePages: Record<string, ServicePage> = {
     },
     eyebrow: "India Market Entry",
     meta: {
-      title: "India Market Entry Strategy & Execution | IndiGTM",
+      title: "India Market Entry Strategy & Consulting | IndiGTM",
       description:
-        "Enter India with less risk. IndiGTM helps international B2B companies assess the market, choose the right entry model, validate demand, build an India GTM plan, and execute locally.",
+        "India market entry consulting for B2B and industrial exporters: choose your entry model, test demand with real buyers and build a pipeline.",
     },
-    h1: "India Market Entry Strategy Built to Find Real Customers — Not Just Create a Market-Entry Plan",
-    gradientWords: ["Real", "Plan"],
+    h1: "India Market Entry Strategy for Companies That Want Customers, Not Just a Plan",
+    gradientWords: ["Customers", "Plan"],
     intro: [
-      "Entering India involves more than choosing a legal structure or appointing a distributor. You need to know where the opportunity is, who will buy, how you should enter, and what it will take to build a pipeline.",
-      "IndiGTM helps international B2B, engineering, industrial, and manufacturing companies assess the Indian market, choose the right entry model, validate demand with real buyers, build an India-specific GTM plan, and execute locally.",
-      "From market evidence to entry strategy to customer and partner acquisition.",
+      "Most India market entry strategy work ends with a slide deck. Ours is meant to end with buyer conversations. IndiGTM is an India market entry consulting team for B2B, engineering, industrial and manufacturing companies. We help you decide where to start, how to enter and who to talk to first, and then we stay involved to help you get meetings and build a real pipeline.",
+      "If you are still asking “should we enter India at all?”, that is a perfectly good place to begin. If you are already in India and the pipeline is not moving, we can pick up from where you are.",
     ],
+    secondaryCtaLabel: "Talk to an India Market Entry Expert",
     coverage: {
-      heading: "Know Where to Enter, Who to Target, and How to Start",
-      intro: "By the end of the initial engagement, you should have a clear view of:",
+      heading: "What you will know by the end of the first phase",
+      intro: "",
       items: [
-        { title: "Where the strongest India opportunity exists for your product or service." },
-        { title: "Which industries, regions, accounts, and buyers should be prioritized." },
-        { title: "How your pricing, positioning, and offer are likely to perform in the market." },
-        { title: "Which entry model best fits your economics, timeline, control requirements, and risk tolerance." },
-        { title: "What demand looks like based on conversations with relevant target accounts." },
-        { title: "What your India GTM and execution priorities should be for the next 12 months." },
+        { title: "Where in India your product has the best chance of selling, and where it probably does not." },
+        { title: "Which industries, regions, accounts and buyers to go after first." },
+        { title: "How your pricing and positioning are likely to land with Indian buyers." },
+        { title: "Which entry model fits your budget, timeline, appetite for risk and need for control." },
+        { title: "What demand really looks like, based on conversations with target accounts and not desk research alone." },
+        { title: "What your priorities should be for the next 12 months." },
       ],
     },
     decision: {
-      heading: "The Biggest India Entry Decisions Happen Before You Scale",
-      body: [
-        "Many international companies approach India with a global playbook and discover too late that the market requires different choices around buyers, procurement, pricing, geography, channels, and sales cycles.",
-        "Common failure points include: entering without a clear view of which customer segment to pursue first; applying a global GTM strategy without adapting it to Indian buying and decision-making behavior; choosing a distributor or agent based on relationships rather than capability, coverage, and fit; underestimating enterprise and government-adjacent sales cycles; treating India as one national market instead of prioritizing specific regional opportunities; and investing in a local presence before validating whether the target market will buy.",
-        "A better approach is to reduce uncertainty before increasing investment. The goal is not another generic feasibility report. It is a practical basis for deciding what to do next.",
+      heading: "Why India market entry often goes wrong",
+      body: ["We see the same mistakes again and again. Almost none of them are about the product."],
+      bullets: [
+        "Starting without a clear first customer segment.",
+        "Taking a global go-to-market plan and assuming it will work as is. Buying committees, procurement steps and price expectations in India are different.",
+        "Choosing a distributor or agent because of who you know, rather than coverage, capability and fit.",
+        "Underestimating how long enterprise and government-linked sales cycles can take.",
+        "Treating India as one market. A buyer in Pune, one in Chennai and one in Delhi NCR can behave very differently.",
+        "Paying for an office or staff before checking that anyone will buy.",
       ],
+      bodyAfter: ["The fix is simple, if not always easy: reduce the uncertainty first, then increase the investment."],
     },
     timeline: {
-      heading: "A Five-Stage Path From Market Uncertainty to Commercial Action",
+      heading: "Our India market entry process, step by step",
       intro:
-        "There is no single best way to enter India. We evaluate the options against your product economics, sales complexity, capital appetite, timeline, and desired level of control.",
+        "There is no single best way into India, so we work through five stages and match each decision to your product economics, sales complexity, budget, timeline and the level of control you want.",
       steps: [
         {
-          title: "Market Assessment",
+          title: "Market assessment",
           description:
-            "We assess whether genuine demand exists and where your opportunity is strongest, including market sizing, segmentation, competitive mapping, and buyer behavior. Output: a clear view of the priority market, opportunity areas, key risks, and whether you should proceed — and where to start.",
+            "We check whether real demand exists and where your opportunity is strongest, using market sizing, segmentation, competitor mapping and buyer behaviour. You get: a clear view of priority markets, key risks and whether to proceed, and where to start.",
         },
         {
-          title: "Entry Model Selection",
+          title: "Entry model selection",
           description:
-            "We evaluate direct sales entity, distributor or channel-led entry, sales representation, and hybrid models against your product economics, sales complexity, capital appetite, timeline, and desired level of control. Output: a recommended entry model and the rationale behind it.",
+            "We compare the realistic options for your business: a direct subsidiary, a distributor-led route, local sales representation, a joint venture or a mix. You get: a recommended entry model and the reasoning behind it.",
         },
         {
-          title: "Market Validation",
+          title: "Market validation",
           description:
-            "Before scaling investment, we recommend testing demand through structured conversations with defined target accounts rather than relying only on surveys or desk research. Output: buyer feedback and market evidence that can inform your entry decision and GTM plan.",
+            "Before you scale spending, we test demand through structured conversations with defined target accounts. Surveys and desk research alone rarely tell you what a buyer will really do. You get: buyer feedback and evidence you can use to make the entry decision.",
         },
         {
-          title: "India GTM Planning",
+          title: "India GTM planning",
           description:
-            "Once the opportunity and entry model are clearer, we turn the findings into an operating plan covering ICP, buyer personas, positioning, messaging, pricing approach, channel structure, sales model, and priority accounts. Output: an India-specific GTM plan designed to guide execution over the next 12 months.",
+            "Once the opportunity and entry model are clear, we turn the findings into an operating plan: ideal customer profile, buyer personas, positioning, pricing approach, channel structure and priority accounts. You get: a 12-month India plan your team can run.",
         },
         {
-          title: "India Market Execution",
+          title: "Market execution",
           description:
-            "A strategy only creates value when it reaches the market. IndiGTM can stay involved through customer and distributor outreach, meeting generation, pipeline development, account engagement, and reporting against agreed milestones. Output: active market development and a measurable commercial pipeline, subject to the scope and objectives of the engagement.",
+            "A strategy only matters once it reaches the market. We can stay on for customer and distributor outreach, meeting generation, account engagement and reporting against agreed milestones. You get: active market development and a pipeline you can measure, within the scope you agree with us.",
         },
       ],
       durationNote:
-        "Initial market assessment and validation typically take 6–10 weeks. Building a functioning revenue pipeline after that generally takes another 6–12 months, depending on entry model, deal size, industry, and sales-cycle complexity. These are indicative timelines, not guarantees.",
+        "How long does it take? Initial market assessment and validation usually take 6–10 weeks. Building a working revenue pipeline after that generally takes another 6–12 months, depending on the entry model, deal size, industry and sales-cycle length. These are indicative timelines, not guarantees.",
     },
     comparisonTable: {
-      heading: "Which India Entry Model Is Right for Your Business?",
-      intro: "The right model depends on your product, customer type, sales cycle, investment appetite, and need for local control.",
-      columns: ["Entry Model", "Speed", "Fixed Cost", "Control", "Typical Use"],
+      heading: "Which India entry model is right for your business?",
+      intro:
+        "Distributor, direct, joint venture or something in between? The right model depends on your product, who buys it, how long the sale takes, how much you can invest upfront and how much control you need.",
+      columns: ["Entry model", "Speed", "Upfront cost", "Control", "Often a fit when"],
       rows: [
-        { label: "Direct Sales Entity", values: ["Slower", "Higher", "Higher", "Long-term strategic presence"] },
-        { label: "Distributor / Channel", values: ["Faster", "Lower", "Lower / shared", "Channel-led or volume segments"] },
-        { label: "Sales Representation", values: ["Fast", "Lower", "Medium", "Market validation and initial coverage"] },
-        { label: "Hybrid", values: ["Medium", "Medium", "Mixed", "Different models for different segments"] },
+        {
+          label: "Direct subsidiary",
+          values: ["Slower", "Higher", "High", "You are committing to India long term and want full control of customers and brand."],
+        },
+        {
+          label: "Distributor-led",
+          values: ["Faster", "Lower", "Lower / shared", "Your product sells through channels, or you need regional coverage and local stock quickly."],
+        },
+        {
+          label: "Sales representation",
+          values: ["Fast", "Lower", "Medium", "You want to validate demand and cover key accounts before setting up an entity."],
+        },
+        {
+          label: "Joint venture",
+          values: ["Slower", "Shared", "Shared", "You need a local partner for capital, licences, manufacturing or market access."],
+        },
+        { label: "Hybrid", values: ["Medium", "Medium", "Mixed", "Different regions or segments need different routes."] },
       ],
+      footnoteLink: {
+        before:
+          "A common pattern is to start with sales representation or a distributor in one region, learn what works, and decide on an entity once there is real demand to support it. If a distributor is part of your plan, see our guide to ",
+        label: "distributor partner search in India",
+        href: "/services/distributor-development",
+        after: ".",
+      },
     },
-    editorial: {
-      eyebrow: "What makes this different",
-      heading: "Not Just Market Research. Not Just a Distributor. Not Just Sales Support.",
-      gradientWords: ["Market", "Support"],
-      body: "Our approach combines the work that international companies often need to coordinate separately: understanding the market, deciding how to enter, validating demand, identifying the right customers and partners, and executing locally.",
-      bodyExtra: "That means your India strategy is designed with execution in mind from the beginning.",
+    example: {
+      heading: "What does it cost to enter India?",
+      body: [
+        "Costs vary a lot, so we would rather explain what drives them than quote a figure that does not fit you. The main factors are:",
+      ],
+      bullets: [
+        "The entry model you choose, and whether you need a legal entity.",
+        "How many regions and customer segments you target at once.",
+        "How much local hiring, travel and on-the-ground support you need.",
+        "Certification, import and compliance requirements for your product.",
+        "The length of your sales cycle, which decides how long you fund the pipeline before revenue arrives.",
+        "How much of the work you want us to handle and how much your own team will do.",
+      ],
     },
     whoFor: {
-      heading: "Built for International B2B Companies Entering or Expanding in India",
+      heading: "Who this is for",
       intro:
-        "IndiGTM focuses primarily on B2B, engineering, industrial, and manufacturing companies where products can be technical, buying decisions can involve multiple stakeholders, channels matter, and sales cycles can be complex. This service is particularly relevant if you:",
+        "IndiGTM works mostly with B2B, engineering, industrial and manufacturing companies, where products are technical, several people are involved in each purchase and the right channel makes a big difference. This service is a good fit if you:",
       items: [
-        { title: "Have a product that works in other markets and want to assess India." },
-        { title: "Have entered India but are not generating the expected pipeline." },
-        { title: "Need to decide between direct sales, distributors, representation, or a hybrid model." },
-        { title: "Need help identifying the right Indian customers or partners." },
-        { title: "Want local execution without immediately building a large internal India team." },
+        { title: "Have a product that sells well elsewhere and want to know whether India is next." },
+        { title: "Are already in India but not getting the pipeline you expected." },
+        { title: "Need to choose between direct sales, distributors, representation or a mix." },
+        { title: "Want help finding the right Indian customers or partners." },
+        { title: "Want local execution without building a large India team straight away." },
       ],
     },
-    evidence: {
-      heading: "Make the Decision With Evidence",
-      intro: "Before committing significant resources to India, you need evidence that supports the next step.",
-      items: [
-        { title: "Market evidence" },
-        { title: "Competitive and buyer insight" },
-        { title: "Target-account evidence" },
-        { title: "Buyer conversations" },
-        { title: "Partner and channel assessment" },
-        { title: "Execution milestones and pipeline reporting" },
-      ],
-    },
-    faqIntro: "India Market Entry Questions",
+    faqHeading: "India market entry: common questions",
+    faqIntro: undefined,
     faqs: [
       {
         q: "How long does India market entry take?",
-        a: "Initial market assessment and validation typically take 6–10 weeks. Building a functioning revenue pipeline after that generally takes another 6–12 months, depending on the entry model, deal size, industry, and sales-cycle length.",
+        a: "Initial market assessment and validation usually take 6–10 weeks. Building a working revenue pipeline after that generally takes another 6–12 months, depending on your entry model, deal size, industry and how long buyers in your sector take to decide. Those are indicative timelines, not promises.",
       },
       {
         q: "Do I need a legal entity to enter India?",
-        a: "No, not necessarily. Some companies validate the market through sales representation or a distributor before committing to a full legal entity. This can reduce upfront risk, depending on the business model.",
+        a: "Not always. Many companies begin by selling through a distributor or a local representative and do not need an entity on day one. A wholly owned subsidiary, a branch or liaison office, or a joint venture become relevant when you want to invoice directly, hire locally or have more control. The right route depends on your sector, the foreign investment rules that apply to it and your tax position, so speak to a chartered accountant or lawyer before you decide. We can help you work out whether you need an entity yet, but we do not replace that advice.",
       },
       {
         q: "How much does India market entry cost?",
-        a: "Cost depends heavily on the entry model, target segment, scope of work, and level of execution required. Distributor-led and representation-based approaches generally have lower fixed costs than establishing a direct entity. IndiGTM can build a scope and cost estimate around your specific objectives.",
+        a: "It depends on scope, so we would rather not quote a number that does not fit your situation. The main drivers are the entry model, how many regions you target, how much local execution you want us to handle and how long your sales cycle runs. A short call is usually enough for us to give you a realistic ballpark.",
       },
       {
         q: "Should I use a distributor or sell directly in India?",
-        a: "It depends on your deal size, sales complexity, customer type, product economics, and required level of control. IndiGTM evaluates the options against your specific business rather than recommending one model by default.",
+        a: "It depends on your product. Distributors give you speed, regional coverage and lower fixed costs, but you share control and margin. Selling direct gives you control and customer insight, but takes more investment and time. Many companies end up with a hybrid: a distributor in some regions or segments and direct coverage for key accounts. Your deal size, how technical the sale is and how much after-sales support buyers expect usually decide it.",
+      },
+      {
+        q: "What are the best market entry strategies for India?",
+        a: "There is no single best strategy. The main options are selling through distributors, using local sales representation, setting up a subsidiary, forming a joint venture or combining two of these. A lower-priced, higher-volume product often suits a distributor. A technical, high-value product with a long sales cycle may need direct involvement or a hybrid. The best strategy is the one that fits your economics, timeline and need for control, and that you have tested with real buyers before committing.",
       },
       {
         q: "Can you help us validate India before we invest heavily?",
-        a: "Yes. Market validation can use structured outreach to defined target accounts to test positioning, pricing direction, buying appetite, and customer fit before you scale your investment.",
+        a: "Yes, and we would encourage it. Validation usually means structured conversations with defined target accounts, plus a look at competitors, pricing and channel options, so you decide based on what buyers say and not on assumptions.",
       },
       {
-        q: "What industries does IndiGTM specialize in?",
-        a: "IndiGTM focuses on B2B, engineering, industrial, and manufacturing sectors, particularly where technical products, complex buying processes, channels, and longer sales cycles require practical market and sales expertise.",
+        q: "What industries does IndiGTM specialise in?",
+        a: "B2B, engineering, industrial and manufacturing companies. These are sectors where products are technical, several people take part in the buying decision and the right channel partner makes a real difference.",
       },
       {
         q: "What happens after the initial assessment?",
-        a: "The next step depends on the findings. You may move into market validation, entry-model selection, GTM planning, customer or partner acquisition, or a broader India execution program. The objective is to invest further only where the evidence supports it.",
+        a: "You will have a clear recommendation on where to focus and how to enter. From there you can take the plan and run with it internally, or ask us to stay on for customer and distributor outreach, meetings and pipeline reporting against agreed milestones.",
       },
     ],
     closingNote:
       "After reading this page, the visitor should be able to answer six questions without contacting IndiGTM first: What does IndiGTM do? Is it relevant to my company? What problem does it solve? How does the engagement work? What will I get from it? What should I do next? The page should leave the visitor with one clear idea: “I can use IndiGTM to reduce uncertainty about entering India, validate the opportunity, choose the right way to enter, and get help executing the plan.”",
     related: [
-      { label: "India Market Research", href: "/services/market-research" },
-      { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
-      { label: "India Distributor Search", href: "/services/distributor-development" },
-      { label: "India Sales Representation", href: "/services/india-sales-representation" },
+      { label: "India market research", href: "/services/market-research" },
+      { label: "India GTM strategy", href: "/services/india-gtm-strategy" },
+      { label: "India customer acquisition", href: "/services/india-customer-acquisition" },
+      { label: "Distributor and partner search", href: "/services/distributor-development" },
+      { label: "India sales representation", href: "/services/india-sales-representation" },
     ],
     cta: {
-      heading: "Ready to Enter India With a Clearer Plan?",
+      heading: "Ready to plan your India market entry?",
       supporting:
-        "Know where to focus. Know who to target. Choose the right entry model. Validate demand. Then execute. IndiGTM helps international companies turn India market-entry decisions into a practical path toward customers, partners, pipeline, and revenue.",
-      label: "Build My India GTM",
+        "You do not need another strategy deck gathering dust. You need to know where the opportunity is, who to target, how to reach them and how to execute. Tell us about your product and your India plans, and we will tell you honestly what we think the first step should be.",
+      label: "Get My India Entry Roadmap",
     },
     serviceType: "India Market Entry Strategy",
   },
@@ -435,6 +477,10 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     closingNote:
       "The right model rarely stays fixed forever — most brands revisit this decision as volume grows, as new regions come into scope, or as a category matures from “testing demand” to “defending market position.” Getting the starting model right, and naming the conditions under which you'd reconsider it, is what makes that later revisit a planned step rather than a scramble.",
+    related: [
+      { label: "Distributor partner search in India", href: "/services/distributor-development" },
+      { label: "India market entry strategy", href: "/services/market-entry-strategy" },
+    ],
     cta: {
       heading: "Not Sure Which Model Fits Your Category?",
       supporting:
@@ -453,86 +499,138 @@ export const servicePages: Record<string, ServicePage> = {
     },
     eyebrow: "India Distributor & Partner Search",
     meta: {
-      title: "Find Distributors & Partners in India | IndiGTM",
+      title: "Distributor Partner Search in India | IndiGTM",
       description:
-        "Find the right India distributor or channel partner through territory mapping, candidate identification, capability assessment, commercial-fit review, due diligence, and onboarding.",
+        "Find and vet distributors in India. Partner identification, due diligence and a qualified shortlist of 5–15 candidates per region for exporters.",
     },
-    h1: "Find India Distributors and Partners That Can Actually Sell Your Product",
-    gradientWords: ["Distributors", "Product"],
+    h1: "India Distributor Identification and Partner Search for Exporters",
+    gradientWords: ["Partner", "Search"],
     intro: [
-      "The wrong distributor can block a territory for years. IndiGTM helps international companies identify, qualify, compare, and onboard distributors and partners based on territory coverage, customer fit, sales capability, technical support, commercial terms, and long-term suitability.",
-      "The objective is not to find the biggest list of names. It is to find partners that have a credible ability and incentive to sell your product.",
+      "The wrong distributor can block a territory for years. That is why distributor partner identification in India is less about the size of a contact list and more about finding companies that can, and want to, sell your product. IndiGTM runs distribution partner search in India for exporters and manufacturers. We find candidates, check whether they can really sell and support your product, and set up meetings with the ones worth your time.",
     ],
     coverage: {
-      heading: "From a Long List of Names to a Shortlist You Can Evaluate",
+      heading: "What you get from the engagement",
       intro: "",
       items: [
-        { title: "A mapped view of distributor coverage across priority regions." },
-        { title: "A qualified shortlist based on your product and target customer." },
-        { title: "Assessment of customer overlap, technical capability, sales capacity, and conflicts." },
-        { title: "Commercial-fit analysis covering margins, exclusivity, volumes, and payment expectations." },
-        { title: "Structured outreach and initial qualification." },
-        { title: "Supported meetings with shortlisted candidates." },
-        { title: "Due-diligence support and red-flag identification." },
-        { title: "Onboarding support after partner selection." },
+        { title: "A map of distributor coverage across your priority regions." },
+        { title: "A qualified shortlist matched to your product and target customer." },
+        { title: "An assessment of customer overlap, technical capability, sales capacity and conflicts of interest." },
+        { title: "A commercial-fit review covering margins, exclusivity, volumes and payment terms." },
+        { title: "Structured outreach and first-round qualification calls." },
+        { title: "Support at meetings with shortlisted candidates." },
+        { title: "Due-diligence support, including red-flag checks." },
+        { title: "Onboarding help once you have chosen a partner." },
       ],
     },
     decision: {
-      heading: "Distributor Identification & Territory Mapping",
+      heading: "Distributor partner identification in India",
       body: [
-        "We identify potential distributors and partners based on your product category, target industries, and geographic requirements using market mapping and direct industry outreach rather than relying only on a generic partner directory.",
-        "India's distribution landscape is regional. A strong distributor in one state or region may not provide meaningful coverage elsewhere. We map territory coverage against your priority markets so you can see where one partner is sufficient and where complementary coverage may be required.",
+        "We build the candidate list from your product category, target industries and the regions that matter to you. That means market mapping and direct conversations across the industry, not just copying names from a generic directory.",
+        "India's distribution landscape is regional. A strong distributor in Maharashtra may have no real reach in Tamil Nadu or Delhi NCR. We map each candidate's coverage against your priority markets so you can see where one partner is enough and where you may need a second.",
       ],
+    },
+    process: {
+      heading: "Distribution partner search: from a long list to a shortlist",
+      body: "A long list is easy to produce. A shortlist you can act on takes more work. We contact candidates, ask the practical questions (what they already sell, who their customers are, how big the sales team is) and narrow the field to the ones that fit. Depending on category and territory, we typically present 5–15 qualified candidates per priority region before you go deeper with any of them.",
     },
     editorial: {
       eyebrow: "Qualification & fit",
-      heading: "Distributor Qualification and Capability Assessment",
-      gradientWords: ["Capability", "Assessment"],
-      body: "Candidates are evaluated against practical performance indicators including existing product lines, conflicts of interest, customer overlap with your ICP, sales-team capacity, technical capability, and experience representing comparable foreign principals.",
+      heading: "Vetting and due diligence",
+      gradientWords: ["due", "diligence"],
+      body: "Before you sign anyone, we assess whether the partner can actually sell and support your product. We look at:",
+      bullets: [
+        "Existing product lines, and any that compete with yours.",
+        "Customer overlap with your target buyers.",
+        "Sales team capacity and technical ability.",
+        "After-sales service, warehousing and logistics, where your product needs them.",
+        "Financial strength to invest in a new principal.",
+        "Experience representing comparable foreign companies.",
+      ],
       bodyExtra:
-        "We assess whether the partner can actually sell and support your product, including technical sales capability, after-sales infrastructure, warehousing and logistics where relevant, and financial ability to invest in the relationship.",
-    },
-    process: {
-      heading: "Commercial Fit, Outreach & Meetings",
-      body: "We evaluate margin expectations, minimum volume commitments, exclusivity requests, and payment terms against relevant market norms. This gives you a more informed basis for partner discussions. Once the shortlist is built, we run structured outreach and qualification calls to establish genuine interest and fit. We can arrange and join initial meetings, providing local business context where useful.",
+        "We also support reference checks and business verification, and flag red flags early: legal disputes, financial instability or conflicting product lines.",
     },
     example: {
-      heading: "Due Diligence & Onboarding",
+      heading: "General trade and modern trade distribution in India",
       body: [
-        "Before commitment, we support reference checks, business verification, and identification of potential red flags such as legal disputes, financial instability, or conflicting product lines.",
-        "After selection, onboarding support can include agreement-structure guidance, training coordination, and early account management to help the relationship gain momentum.",
+        "“General trade” usually refers to India's traditional network of independent wholesalers, stockists, dealers and small retailers. “Modern trade” covers organised chains, large-format buyers and e-commerce. For many B2B and industrial products the equivalent question is whether you reach customers through regional stockists and dealers, direct to large enterprise accounts, or both.",
+        "The right mix depends on your product and who buys it. A consumable or spare part bought on short notice may rely on dense dealer coverage. A high-value system sold to a few large plants may need a technical partner with strong key-account relationships. We help you work out which model fits, then find partners who operate that way.",
       ],
     },
+    comparisonTable: {
+      heading: "What a distributor shortlist looks like",
+      intro:
+        "Each shortlisted candidate comes with a short profile so you can compare partners side by side. A typical profile covers:",
+      columns: ["Section", "What it tells you"],
+      rows: [
+        { label: "Company overview", values: ["Size, ownership, years in business, locations."] },
+        { label: "Territory coverage", values: ["States and cities covered, and where gaps remain."] },
+        { label: "Product lines", values: ["Brands carried, and any conflicts with your product."] },
+        { label: "Customer fit", values: ["Industries served and overlap with your target buyers."] },
+        { label: "Sales and technical capacity", values: ["Team size, technical skills, after-sales support."] },
+        { label: "Infrastructure", values: ["Warehousing, logistics and service capability."] },
+        { label: "Commercial expectations", values: ["Margin, exclusivity, volume and payment-term expectations."] },
+        { label: "Our assessment", values: ["Strengths, risks and a recommended next step."] },
+      ],
+    },
+    timeline: {
+      heading: "How the search works, step by step",
+      steps: [
+        { title: "Brief", description: "We agree your product, target customers, priority regions and the kind of partner you want." },
+        { title: "Map", description: "We identify distributors and partners in those regions and check their coverage." },
+        { title: "Qualify", description: "Outreach and calls to confirm interest, fit and capability." },
+        { title: "Shortlist", description: "You receive profiles and our assessment of the strongest candidates." },
+        { title: "Meet", description: "We arrange and join first meetings, with local business context where it helps." },
+        { title: "Verify and onboard", description: "Reference checks, red-flag review and support after you choose a partner." },
+      ],
+    },
+    followUp: {
+      heading: "Already have a distributor in India?",
+      body: [
+        "If a current distributor is underperforming, we can review their coverage, activity, customer overlap and product conflicts, and compare them with alternatives. That helps you decide whether to coach, add a second partner or make a change.",
+      ],
+    },
+    faqHeading: "Distributor search in India: common questions",
     faqIntro: undefined,
     faqs: [
+      {
+        q: "What is the difference between distributor identification and partner search?",
+        a: "Identification is finding who is out there and could work. Partner search goes further: we contact candidates, qualify them and narrow the list through calls and meetings. We do both, so you get a shortlist and not just a list of names.",
+      },
       {
         q: "How many distributor candidates do you typically shortlist?",
         a: "Depending on category and territory needs, engagements typically present 5–15 qualified candidates per priority region before deeper evaluation.",
       },
       {
         q: "Can you assess an existing distributor that is underperforming?",
-        a: "Yes. We can assess the relationship, identify likely causes of poor performance, and help improve the partnership or source a replacement.",
+        a: "Yes. We can review their coverage, activity, customer overlap and product conflicts, and benchmark them against other options, so you can decide whether to support, supplement or replace them.",
       },
       {
         q: "Do you negotiate the distributor agreement?",
-        a: "We advise on commercial terms and relevant market norms. Final legal contract negotiation typically remains with your legal counsel, with our input on commercial considerations.",
+        a: "We give guidance on commercial terms and agreement structure, such as margins, exclusivity, minimum volumes and payment terms, and we can join early discussions. Contract drafting and legal review should come from your own lawyer.",
       },
       {
         q: "How long does distributor search take?",
-        a: "From initial mapping to a signed agreement, most engagements take 8–14 weeks, depending on territory complexity and the number of regions in scope.",
+        // PDF asks to confirm the range; 8–14 weeks is carried over from the previous copy.
+        a: "Most engagements take 8–14 weeks from initial mapping to a signed agreement. Timing depends on how many regions and product categories are in scope and how quickly shortlisted partners respond.",
+      },
+      {
+        q: "Do you only look for distributors?",
+        a: "No. Depending on your product, we also search for channel partners, agents and strategic partners. The aim is the same: find the organisation with the capability and the incentive to sell your product well.",
       },
     ],
     closingNote:
       "A distributor saying “yes” is not the same as a distributor being capable of selling your product. Our process looks at market coverage, customer fit, capability, commercial alignment, and the ability to support the relationship after signing.",
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
-      { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Sales Representation", href: "/services/india-sales-representation" },
+      { label: "India market entry strategy", href: "/services/market-entry-strategy" },
+      { label: "India GTM strategy", href: "/services/india-gtm-strategy" },
+      { label: "Sales representation without an entity", href: "/services/india-sales-representation" },
+      { label: "India industrial market entry", href: "/industries/industrial" },
     ],
     cta: {
-      heading: "Find Distributors and Partners Who Can Actually Sell Your Product in India",
-      supporting: "Build a qualified partner network based on capability, coverage, customer fit, and commercial alignment.",
-      label: "Find My India Partners",
+      heading: "Find distributors who can actually sell your product in India",
+      supporting:
+        "Tell us what you sell and where you want to sell it. We will tell you what kind of partner is likely to work and what a realistic search looks like.",
+      label: "Request a Distributor Shortlist",
     },
     serviceType: "India Distributor and Partner Search",
   },
@@ -545,75 +643,96 @@ export const servicePages: Record<string, ServicePage> = {
     },
     eyebrow: "India Market Research",
     meta: {
-      title: "India Market Research & Opportunity Assessment | IndiGTM",
+      title: "Market Research for Exporters in India | IndiGTM",
       description:
-        "Understand your India opportunity before you invest. IndiGTM provides market sizing, segmentation, industry analysis, competitor mapping, buyer research, and opportunity assessment.",
+        "Understand demand, competitors and pricing before you enter India. Practical market research built around your product and buyers.",
     },
-    h1: "India Market Research That Tells You Where the Real Opportunity Is",
-    gradientWords: ["Real", "Opportunity"],
+    h1: "India Market Research for Exporters: Find Out Where You Can Actually Win",
+    gradientWords: ["Actually", "Win"],
     intro: [
-      "Good India strategy starts with evidence. IndiGTM helps international companies understand the size of the opportunity, where demand is concentrated, who the buyers are, how competitors are positioned, and whether your product can realistically win in India.",
-      "Instead of a generic market report, we build an opportunity view around your product, target customer, industry, and entry objectives — so you can decide where to focus before committing significant time and capital.",
+      "Good India strategy starts with evidence. IndiGTM does market research for exporters and manufacturers who want to know how big the opportunity is, where demand is concentrated, who buys, how competitors are positioned and whether their product can realistically win.",
+      "You will not get a generic market report. We build the picture around your product, your target customer and your entry plans, so you can decide where to focus before you commit time and money.",
     ],
     coverage: {
-      heading: "Turn India Market Data Into a Clear Business Decision",
-      intro: "",
+      heading: "Market research for exporters: what we cover",
+      intro: "Every project is shaped by the decision you need to make. Most include some or all of the following:",
       items: [
-        { title: "A market-size view grounded in relevant industry and commercial data." },
-        { title: "Priority segments, regions, industries, and use cases to pursue first." },
-        { title: "A view of domestic and international competitors and alternatives." },
-        { title: "Buyer research covering purchase criteria, decision-making, budgets, and objections." },
-        { title: "A realistic TAM, serviceable market, and obtainable opportunity view." },
-        { title: "A clear opportunity assessment with priorities, risks, and recommended next steps." },
+        {
+          title: "Market sizing",
+          description:
+            "The addressable market for your product category, built from industry data, import and export patterns, procurement volumes and comparable markets, then split by region, segment and use case.",
+        },
+        {
+          title: "Segmentation",
+          description:
+            "Which buyers are most likely to convert first, based on region, company maturity, procurement style and price sensitivity.",
+        },
+        {
+          title: "Industry analysis",
+          description:
+            "Growth, regulation, import dependence, local manufacturing capability, and whether the industry is truly open to a foreign supplier.",
+        },
+        {
+          title: "Competitor mapping",
+          description:
+            "Domestic and international competitors, plus the substitutes buyers might choose instead, with pricing, positioning and distribution.",
+        },
+        {
+          title: "Buyer research",
+          description:
+            "Conversations with buyers and industry people about purchase criteria, budgets, decision makers and objections.",
+        },
+        {
+          title: "Opportunity assessment",
+          description:
+            "A realistic view of what is reachable in the first 12–24 months, the main risks and what to do next.",
+        },
       ],
     },
     decision: {
-      heading: "Market Size & Segmentation",
-      body: [
-        "We size the addressable opportunity for your product category using industry data, import/export patterns, procurement volumes, and comparable-market benchmarks. Rather than stopping at a single national number, we break the opportunity down by region, buyer segment, and use case so you can understand what is realistically reachable during the first 12–24 months.",
-        "Indian buyers do not behave uniformly across geography, company size, industry, or procurement style. We segment the opportunity around factors that can influence buying behavior, including regional concentration, company maturity, procurement style, and price sensitivity. The objective is to identify the segments most likely to convert first — not simply the largest theoretical market.",
+      heading: "What you receive",
+      body: [],
+      bullets: [
+        "A written opportunity assessment with priorities, risks and recommended next steps.",
+        "A segment and region shortlist showing where to start.",
+        "A competitor and pricing benchmark.",
+        "A summary of buyer feedback, including the objections you should expect.",
+        "A realistic view of year-one and year-three revenue potential, with the evidence behind it.",
       ],
     },
-    process: {
-      heading: "Industry Analysis & Competitor Mapping",
-      body: "For priority industries, we assess growth trends, regulatory context, import dependency, local manufacturing capability, and where foreign suppliers currently succeed or struggle against domestic alternatives — the question is not only “Is this industry growing?” but “Is this industry structurally open to a foreign supplier like us?” We also map direct domestic and international competitors as well as indirect substitutes buyers may use instead of your product, including pricing benchmarks, positioning, distribution models, and available indicators of traction.",
-    },
-    example: {
-      heading: "Customer Research & TAM / Opportunity Assessment",
-      body: [
-        "Desk research cannot answer every commercial question. We speak with relevant buyers and industry stakeholders to understand purchase criteria, budget cycles, decision-maker structures, objections, and the factors that influence real buying decisions. These conversations add market evidence that may not appear in published reports.",
-        "We build a defensible TAM using verifiable data sources and develop a realistic serviceable and obtainable market view based on your entry model, capacity, and timeline. The final opportunity assessment identifies which segments to target first, what revenue may be realistically achievable in year one and year three, the biggest risks, and the evidence behind the conclusions.",
-      ],
-    },
+    faqHeading: "Questions about India market research",
     faqIntro: undefined,
     faqs: [
       {
         q: "How is India market research different from a generic market report?",
-        a: "Generic reports describe the market broadly. IndiGTM research is built around your specific product and target customer, segments the opportunity around relevant buying behavior, and produces a decision-oriented opportunity assessment rather than data alone.",
+        a: "Generic reports describe a market in broad strokes. Ours is built around your product and target customer, splits the opportunity by how buyers actually behave, and ends with a decision-ready assessment instead of a pile of data.",
       },
       {
         q: "How long does India market research take?",
-        a: "A typical market sizing and opportunity assessment takes 4–6 weeks, depending on industry complexity and the amount of primary buyer research required.",
+        // PDF asks to confirm the range; 4–6 weeks is carried over from the previous copy.
+        a: "Most projects take 4–6 weeks. The timing depends on how many industries and regions are in scope and how many buyer conversations you want us to run.",
       },
       {
         q: "Can you research a niche industrial product?",
-        a: "Yes. For specialized industrial categories, direct buyer and industry-stakeholder conversations can carry greater weight because desk research may provide limited detail.",
+        a: "Yes. Niche categories are often where tailored research matters most, because published reports rarely cover them in useful detail. We lean more on trade data, supplier and buyer conversations and competitor checks.",
       },
       {
         q: "Do you provide ongoing market data?",
-        a: "Most engagements begin with a one-time opportunity assessment. Ongoing research can be added as a company moves into GTM execution and needs updated competitive or pricing information.",
+        // PDF: confirm the refresh offer before publishing.
+        a: "Our research is project-based and built around a specific decision. If you need periodic updates, we can scope a refresh.",
       },
     ],
     closingNote:
       "Off-the-shelf reports describe India in general terms. Our research starts with your product and commercial objective, segments the market around buying behavior, adds customer and stakeholder insight where needed, and ends with an actionable opportunity assessment designed to support the decisions that come next: market entry, GTM strategy, channel selection, and customer acquisition.",
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "Market entry in India", href: "/services/market-entry-strategy" },
       { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
+      { label: "Selling industrial equipment in India", href: "/industries/industrial" },
       { label: "Explore Industries", href: "/industries" },
     ],
     cta: {
-      heading: "Get a Fact-Based View of Your India Opportunity Before You Invest",
-      supporting: "Know where the opportunity is, what could prevent you from winning, and what evidence supports the next step.",
+      heading: "Get a fact-based view of your India opportunity before you invest",
+      supporting: "Know where the opportunity is, what could stop you winning and what evidence supports your next step.",
       label: "Assess Your India Opportunity",
     },
     serviceType: "India Market Research and Opportunity Assessment",
@@ -627,16 +746,45 @@ export const servicePages: Record<string, ServicePage> = {
     },
     eyebrow: "India GTM Strategy",
     meta: {
-      title: "India Go-To-Market (GTM) Strategy Services | IndiGTM",
+      title: "India Go-To-Market Strategy for B2B Exporters | IndiGTM",
       description:
-        "Build an India GTM strategy around real buyer behavior — ICP, segmentation, buyer personas, positioning, pricing, channels, sales model, and a 90-day launch plan.",
+        "Build an India go-to-market strategy around real buyer behaviour: ICP, positioning, pricing, channels and a 90-day launch plan.",
     },
-    h1: "Build an India GTM Strategy Around How Indian Buyers Actually Buy",
-    gradientWords: ["GTM", "Buy"],
+    h1: "India Go-To-Market Strategy Built Around How Indian Buyers Actually Buy",
+    gradientWords: ["Go-To-Market", "Buy"],
     intro: [
-      "A go-to-market strategy that works in your home market may not translate directly to India. IndiGTM builds an India-specific GTM strategy around your ideal customers, buyer behavior, positioning, pricing, channels, sales model, and launch priorities.",
-      "The result is not a strategy document for its own sake. It is a practical plan designed to guide your first 90 days and the next stage of India growth.",
+      "A go-to-market strategy that works at home often does not travel well to India. IndiGTM builds an India go-to-market strategy around your ideal customers, how they buy, how you position and price, which channels you use and what your first 90 days should look like. It is a sales and channel plan your team can pick up and run.",
     ],
+    introCrossLink: {
+      before: "Still deciding whether and how to enter? Start with ",
+      label: "India market entry strategy",
+      href: "/services/market-entry-strategy",
+      after: ". Already decided? This is the next step.",
+    },
+    comparisonTable: {
+      heading: "Market entry or GTM strategy: which do you need?",
+      columns: ["", "India market entry strategy", "India GTM strategy"],
+      rows: [
+        {
+          label: "The question",
+          values: ["Should we enter India, where, and through which route?", "How do we win customers now that we are going in?"],
+        },
+        {
+          label: "Main outputs",
+          values: [
+            "Opportunity view, entry model recommendation, validation evidence.",
+            "ICP, buyer personas, messaging, pricing, channel plan, 90-day launch plan.",
+          ],
+        },
+        {
+          label: "Best when",
+          values: [
+            "You are still deciding or comparing routes.",
+            "You have chosen a route, or are already in India and not getting traction.",
+          ],
+        },
+      ],
+    },
     coverage: {
       heading: "A GTM Plan Your Team Can Actually Execute",
       intro: "",
@@ -669,29 +817,31 @@ export const servicePages: Record<string, ServicePage> = {
         "The strategy concludes with a concrete launch plan covering priority accounts, first campaigns, channel activation, and milestones. This creates a direct bridge between GTM strategy and market execution.",
       ],
     },
+    faqHeading: "Questions about India GTM strategy",
     faqIntro: undefined,
     faqs: [
       {
         q: "How is an India GTM strategy different from our global GTM strategy?",
-        a: "It starts with Indian buyer behavior, procurement norms, pricing sensitivity, competitive conditions, and channel structures rather than adapting a global template without testing its assumptions.",
+        a: "It starts from Indian buyer behaviour, procurement norms, price sensitivity, competition and channel structures, instead of adapting a global template and hoping the assumptions hold. Often the ideal customer in India is not the one you sell to at home.",
       },
       {
         q: "Do you build the GTM strategy and help execute it?",
-        a: "Both options are available. Many engagements move from strategy into customer acquisition, distributor search, or sales representation so the plan is connected to market activity.",
+        a: "Yes. Some clients take the plan and run it with their own team. Others ask us to stay involved through customer and distributor outreach, meetings and pipeline reporting. You choose.",
       },
       {
         q: "How long does an India GTM strategy take?",
-        a: "A full ICP-to-launch-plan engagement typically takes 4–8 weeks, depending on the amount of market research already available.",
+        // PDF asks to confirm the range; 4–8 weeks is carried over from the previous copy.
+        a: "A full ICP-to-launch-plan engagement typically takes 4–8 weeks. It depends on how many segments and regions are in scope and whether market research already exists.",
       },
       {
         q: "Can you build a GTM strategy for an early-stage India entry?",
-        a: "Yes. The depth can range from a lightweight validation-focused strategy to a full multi-segment launch plan.",
+        a: "Yes. For early-stage entries we usually keep the plan focused on one or two segments and a small set of priority accounts, so you can learn quickly before spreading resources.",
       },
     ],
     closingNote:
       "The advantage of an India-specific GTM strategy is not simply localization of language or messaging. It is making commercial decisions around how Indian buyers, procurement teams, channels, and competitors actually operate. Where required, the strategy can move directly into customer acquisition, distributor search, or sales representation so the plan does not remain unused.",
     related: [
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "India market entry consulting", href: "/services/market-entry-strategy" },
       { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
       { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
       { label: "India Sales Representation", href: "/services/india-sales-representation" },
@@ -775,9 +925,9 @@ export const servicePages: Record<string, ServicePage> = {
     closingNote:
       "A generic lead-generation agency can create activity without understanding which Indian accounts are relevant or how buying decisions are made. IndiGTM connects market knowledge, account selection, buyer research, and outbound execution.",
     related: [
-      { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
-      { label: "India Sales Representation", href: "/services/india-sales-representation" },
+      { label: "Go-to-market strategy for India", href: "/services/india-gtm-strategy" },
+      { label: "How to enter India", href: "/services/market-entry-strategy" },
+      { label: "Local sales representation in India", href: "/services/india-sales-representation" },
     ],
     cta: {
       heading: "Turn Your Target Accounts Into Real India Pipeline",
@@ -797,73 +947,88 @@ export const servicePages: Record<string, ServicePage> = {
     meta: {
       title: "India Sales Representation Services | IndiGTM",
       description:
-        "Build a local India sales presence without immediately setting up an entity — customer meetings, sales development, partner management, opportunity tracking, and reporting.",
+        "Local sales representation in India: buyer meetings, lead follow-up and pipeline reporting on your behalf, without setting up an entity.",
     },
     h1: "Build a Local India Sales Presence Without Setting Up a Full Entity",
     gradientWords: ["Local", "Entity"],
     intro: [
-      "Not every company is ready to hire a full India team or establish a legal entity on day one. IndiGTM provides local sales representation to help international companies build relationships, attend customer meetings, develop opportunities, support partners, and manage pipeline while keeping strategic control with your core team.",
-      "It gives you a practical way to develop the market and gather commercial evidence before deciding whether to scale into a direct India operation.",
+      "Not every company is ready to hire an India team or register a legal entity on day one. Our India sales representation service gives you a local presence that attends customer meetings, follows up leads, supports your distributors and tracks your pipeline, while your core team keeps control of strategy. It is also a practical way to gather real commercial evidence before you decide whether to invest in a direct operation.",
     ],
     coverage: {
-      heading: "Local Execution Without the Immediate Overhead of a Full India Team",
+      heading: "What sales representation in India includes",
       intro: "",
       items: [
-        { title: "A local India presence representing your company in relevant commercial interactions." },
-        { title: "Early-stage sales development and opportunity qualification." },
-        { title: "Customer meeting scheduling, preparation, participation, and follow-up." },
-        { title: "Partner and distributor relationship management." },
-        { title: "Defined opportunity tracking and next steps." },
-        { title: "Regular reporting on meetings, pipeline, partner activity, and agreed targets." },
+        { title: "A local representative acting for your company in relevant commercial conversations." },
+        { title: "Early-stage sales development: qualifying inbound and outbound interest and running discovery calls." },
+        {
+          title:
+            "Customer meetings: scheduling, preparation, attendance and follow-up. Where it makes sense, we lead the first meetings.",
+        },
+        { title: "Distributor and partner management: regular contact, performance tracking and problem solving." },
+        { title: "Opportunity tracking through defined sales stages, with clear next steps." },
+        { title: "Regular reports on meetings, pipeline, partner activity and progress against agreed targets." },
+      ],
+    },
+    timeline: {
+      heading: "How an engagement works",
+      steps: [
+        {
+          title: "Scope and targets",
+          description: "We agree your priority accounts, regions, products and what success looks like.",
+        },
+        {
+          title: "Onboarding",
+          description: "We learn your product, pricing and sales materials, and agree who decides what.",
+        },
+        {
+          title: "In-market activity",
+          description: "Outreach, meetings, site visits and events, with you kept informed and involved in strategic decisions.",
+        },
+        { title: "Reporting", description: "Structured updates on a cadence that suits your management team." },
+        {
+          title: "Review",
+          description:
+            "At agreed points we look at the evidence together and decide whether to continue, expand or move to a direct team.",
+        },
       ],
     },
     decision: {
-      heading: "Local Market Representation & Sales Development",
+      heading: "When this works well",
       body: [
-        "Our team can represent your company in India through customer meetings, industry events, and site visits, communicating in a way local buyers understand while keeping you informed and involved in strategic decisions.",
-        "We support the early-stage sales motion by qualifying inbound and outbound interest, running discovery conversations, and progressing opportunities until they are ready for deeper technical or commercial involvement from your core team.",
+        "Sales representation suits companies that want to test India before building a team, need help bridging time-zone, language and business-culture gaps, or already have distributors that need closer day-to-day support. It is less suited to companies that already have a large, active India team.",
       ],
     },
-    process: {
-      heading: "Customer Meetings & Partner Development",
-      body: "We schedule, prepare for, and where appropriate lead first and follow-up meetings — helping bridge time-zone, language, and business-culture gaps that can slow opportunities managed entirely from abroad. Where distributors or partners are part of the route to market, we can manage regular communication, performance tracking, and issue resolution so relationships remain active after initial onboarding.",
-    },
-    example: {
-      heading: "Opportunity Management & Reporting",
-      body: [
-        "Active opportunities are tracked through defined sales stages with clear next steps, giving your team visibility into where each opportunity stands and what is required to move it forward.",
-        "You receive structured updates covering meetings, pipeline, partner activity, and progress against agreed targets, with the cadence defined around your management requirements.",
-      ],
-    },
+    faqHeading: "Questions about India sales representation",
     faqIntro: undefined,
     faqs: [
       {
         q: "Is sales representation the same as hiring an employee in India?",
-        a: "No. Representation is a service relationship that provides local presence and execution without directly employing staff or immediately establishing an entity.",
+        a: "No. Representation is a service relationship. You get local presence and execution without directly employing staff or immediately setting up an entity.",
       },
       {
         q: "Can sales representation become a direct India team later?",
-        a: "Yes. Some companies use representation to validate the market and build the business case before transitioning to a direct entity and local hires.",
+        // PDF: confirm and describe any handover support offered.
+        a: "Yes, and for many companies that is the plan. The pipeline, relationships and market knowledge built during representation carry over when you move to a direct operation.",
       },
       {
         q: "What industries do you represent?",
-        a: "The service focuses primarily on B2B, engineering, industrial, and manufacturing sectors where the team has direct operating experience.",
+        a: "B2B, engineering, industrial and manufacturing companies, particularly those with technical products and longer, multi-stakeholder sales cycles.",
       },
       {
         q: "How is progress reported?",
-        a: "Reporting covers meetings held, pipeline status, partner activity, and progress against agreed targets, with the cadence defined for each engagement.",
+        a: "You receive structured updates covering meetings held, pipeline, partner activity and progress against agreed targets. The reporting rhythm is set around how your management team works.",
       },
     ],
     closingNote:
       "Sales representation can help you build relationships, validate demand, and develop revenue opportunities before committing to the cost and complexity of a full legal entity — and it can provide an evidence-based point at which to decide whether and when to build a direct India team. Representation works best when it is connected to a clear market, target customer, and route-to-market strategy.",
     related: [
       { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
-      { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
-      { label: "India Market Entry", href: "/services/market-entry-strategy" },
+      { label: "Distribution partner search in India", href: "/services/distributor-development" },
+      { label: "Entering the Indian market", href: "/services/market-entry-strategy" },
     ],
     cta: {
-      heading: "Get a Local India Sales Presence Without the Overhead of a Full Entity",
-      supporting: "Build customer relationships, develop opportunities, and create commercial evidence before making a larger local investment.",
+      heading: "Get a local India sales presence without the overhead of a full entity",
+      supporting: "Build customer relationships and create commercial evidence before you make a bigger local investment.",
       label: "Explore India Sales Representation",
     },
     serviceType: "India Sales Representation",

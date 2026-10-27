@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { DriftingOrbs } from "@/components/effects/DriftingOrbs";
 import { useLeadForm } from "@/components/lead-form/LeadFormContext";
 
@@ -13,14 +15,18 @@ type ServiceHeroProps = {
   eyebrow: string;
   h1: string;
   gradientWords: string[];
-  intro: string[];
+  intro: ReactNode[];
   ctaLabel: string;
+  secondaryCtaLabel?: string;
   /** Optional hero image. When omitted, the hero renders exactly as before (centered, no image column). */
   image?: ServiceHeroImage;
 };
 
-export function ServiceHero({ eyebrow, h1, gradientWords, intro, ctaLabel, image }: ServiceHeroProps) {
+export function ServiceHero({ eyebrow, h1, gradientWords, intro, ctaLabel, secondaryCtaLabel, image }: ServiceHeroProps) {
   const { openLeadForm } = useLeadForm();
+  const secondaryCta = secondaryCtaLabel && (
+    <SecondaryButton onClick={openLeadForm}>{secondaryCtaLabel}</SecondaryButton>
+  );
 
   // Unchanged path: no image supplied — original centered, single-column hero (used by About and any
   // service/industry page that doesn't pass an image).
@@ -41,11 +47,12 @@ export function ServiceHero({ eyebrow, h1, gradientWords, intro, ctaLabel, image
               <p key={i}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-9 flex justify-center">
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <MagneticButton onClick={openLeadForm}>
               {ctaLabel}
               <ArrowRight className="h-4 w-4" />
             </MagneticButton>
+            {secondaryCta}
           </div>
         </div>
       </section>
@@ -70,11 +77,12 @@ export function ServiceHero({ eyebrow, h1, gradientWords, intro, ctaLabel, image
               <p key={i}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-9 flex justify-center lg:justify-start">
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
             <MagneticButton onClick={openLeadForm}>
               {ctaLabel}
               <ArrowRight className="h-4 w-4" />
             </MagneticButton>
+            {secondaryCta}
           </div>
         </div>
 

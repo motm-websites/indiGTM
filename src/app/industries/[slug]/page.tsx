@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withLinks } from "@/lib/inlineLinks";
 import { notFound } from "next/navigation";
 import { industries } from "@/content/site";
 import { industryPages } from "@/content/industries";
@@ -88,7 +89,16 @@ export default async function IndustryPage({ params }: PageProps) {
       {full.blocks.map((block, i) => {
         const background = i % 2 === 0 ? "alt" : "bg";
         if (block.type === "prose") {
-          return <DecisionBlock key={block.heading} heading={block.heading} body={block.body} background={background} />;
+          return (
+            <DecisionBlock
+              key={block.heading}
+              heading={block.heading}
+              body={block.body.map(withLinks)}
+              bullets={block.bullets}
+              bodyAfter={block.bodyAfter?.map(withLinks)}
+              background={background}
+            />
+          );
         }
         return (
           <CoverageGrid
@@ -101,7 +111,7 @@ export default async function IndustryPage({ params }: PageProps) {
         );
       })}
 
-      <FaqSection faqs={full.faqs} intro={full.faqIntro} />
+      <FaqSection faqs={full.faqs} intro={full.faqIntro} heading={full.faqHeading} />
 
       <RelatedLinks links={full.related} />
 

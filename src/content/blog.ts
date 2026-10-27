@@ -34,6 +34,8 @@ export type BlogPost = {
   readTime: string;
   date: string;
   reviewer: string;
+  /** Full <title> tag; defaults to "<title> | IndiGTM Blog". */
+  metaTitle?: string;
   metaDescription: string;
   thumbnail: ThumbnailVariant;
   /** Optional photo shown on the blog card in place of the illustrated thumbnail. */
@@ -63,8 +65,9 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 min read",
     date: "2026-08-08",
     reviewer: "[Reviewer name/title — pending]",
+    metaTitle: "Region-by-Region India Distributor Strategy | IndiGTM",
     metaDescription:
-      "Why one India distributor almost never means pan-India coverage, and how foreign brands should build a region-by-region distributor strategy instead.",
+      "How to build an India distributor strategy region by region: coverage, partner types and where to start.",
     thumbnail: "routes",
     image: {
       src: "/images/blog/region-by-region-highway-interchange.jpg",
@@ -138,8 +141,8 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     related: [
-      { label: "Distributor Development", href: "/services/distributor-development" },
-      { label: "Market Entry Strategy", href: "/services/market-entry-strategy" },
+      { label: "Distributor partner search in India", href: "/services/distributor-development" },
+      { label: "Market entry in India", href: "/services/market-entry-strategy" },
     ],
   },
 
@@ -222,7 +225,8 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     related: [
-      { label: "Distributor Development", href: "/services/distributor-development" },
+      { label: "India distributor partner identification", href: "/services/distributor-development" },
+      { label: "India entry strategy", href: "/services/market-entry-strategy" },
       { label: "Distributor Vetting Template", href: "/resources" },
     ],
   },
@@ -236,8 +240,9 @@ export const blogPosts: BlogPost[] = [
     readTime: "7 min read",
     date: "2026-08-20",
     reviewer: "[Reviewer name/title — pending]",
+    metaTitle: "Distributor, Direct or Hybrid: India Sales Models | IndiGTM",
     metaDescription:
-      "A practical guide for foreign brands choosing between distributor-led, direct, hybrid, and marketplace-first sales models when entering India.",
+      "Compare distributor-led, direct and hybrid sales models for India, with the trade-offs, costs and control involved.",
     thumbnail: "fork",
     image: {
       src: "/images/blog/distribution-warehouse.jpg",
@@ -311,7 +316,8 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: "Sales Models", href: "/services/sales-models" },
-      { label: "Market Entry Strategy", href: "/services/market-entry-strategy" },
+      { label: "Finding distributors in India", href: "/services/distributor-development" },
+      { label: "How to enter India", href: "/services/market-entry-strategy" },
     ],
   },
 ];

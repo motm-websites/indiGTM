@@ -1,15 +1,15 @@
 export const homepageMeta = {
-  title: "India Market Entry & Sales Execution | IndiGTM",
+  title: "India Market Entry Consulting & Sales Execution | IndiGTM",
   description:
-    "IndiGTM helps international B2B companies enter and grow in India by identifying the right market, buyers, partners, channels, and sales opportunities — with strategy and on-the-ground execution.",
+    "IndiGTM helps B2B, engineering and industrial companies enter India: market research, entry strategy, distributor search and local sales support.",
   heroImageAlt: "International business executive reviewing an India market-entry and sales roadmap",
 };
 
 export const hero = {
   eyebrow: "For international B2B, engineering, industrial & manufacturing companies",
-  heading: "Enter India With a Clear Market, Clear Buyers, and a Clear Path to Revenue.",
+  heading: "Enter India with a Clear Market, Clear Buyers and a Clear Path to Revenue",
   subhead:
-    "IndiGTM helps international B2B, engineering, industrial, and manufacturing companies enter India, identify the right opportunities, reach qualified buyers and partners, and build a real sales pipeline. From market intelligence and GTM strategy to customer acquisition, partner development, and local sales execution, we help you move from “Should we enter India?” to “We have a business in India.”",
+    "Setting up in India is one thing. Getting buyers to take your call is another. IndiGTM is an India market entry consulting and sales execution team based in Pune. We work with international B2B, engineering, industrial and manufacturing companies to work out whether India makes sense, where to start and how to reach the right customers and partners. Then we help you do the work on the ground.",
   primaryCta: "Build My India GTM",
   secondaryCta: "Talk to an India Market Expert",
 };
@@ -83,21 +83,25 @@ export const pillarsOverview = {
   items: [
     {
       title: "India Market Intelligence",
+      href: "/services/market-research",
       description:
         "Understand where the opportunity is before investing heavily. We assess market potential, segments, industries, competitors, customer dynamics, and commercial opportunities.",
     },
     {
       title: "India GTM Strategy",
+      href: "/services/india-gtm-strategy",
       description:
         "Turn market understanding into a practical plan. We define your ideal customer profile, buyer personas, positioning, pricing considerations, route-to-market, and channel strategy for India.",
     },
     {
       title: "Customer & Partner Acquisition",
+      href: "/services/india-customer-acquisition",
       description:
         "Find the organizations that matter. We identify target accounts, prospective distributors and partners, and create focused outreach designed to generate relevant conversations and meetings.",
     },
     {
       title: "India Sales Execution",
+      href: "/services/india-sales-representation",
       description:
         "Move from strategy to market activity. We support local representation, pipeline development, account engagement, opportunity management, and reporting so your India plan is executed on the ground.",
     },
@@ -130,17 +134,34 @@ export const processSection = {
 
 export const engagementOptions = {
   eyebrow: "Solutions",
-  heading: "Start Where You Are. Build From There.",
+  heading: "Where most companies start",
   intro:
-    "Not every international company needs the same India solution. Your starting point may be market validation, customer discovery, partner search, or full sales execution.",
+    "There is no standard route into India, so we meet you where you are. Depending on your situation, that might be one of these:",
+  // Descriptions use [label](/href) inline links, rendered with withLinks().
   items: [
-    { title: "Market Opportunity Assessment", description: "Determine where your business can realistically win." },
-    { title: "India GTM Strategy", description: "Define the market, ICP, buyers, positioning, and route to market." },
-    { title: "Target Account & Customer Acquisition", description: "Build and engage a focused list of qualified accounts." },
-    { title: "Distributor & Partner Search", description: "Identify and develop the right local commercial relationships." },
     {
-      title: "Sales Representation",
-      description: "Extend your India presence with practical local execution and pipeline development.",
+      title: "Not sure India is right yet?",
+      description: "Start with our [India market research](/services/market-research) to see where the real opportunity is.",
+    },
+    {
+      title: "Ready to plan the move?",
+      description:
+        "Our [India market entry strategy](/services/market-entry-strategy) work helps you choose where to enter and which route to take.",
+    },
+    {
+      title: "Need local partners?",
+      description:
+        "We run [distributor partner search in India](/services/distributor-development) and vet candidates before you commit.",
+    },
+    {
+      title: "Want people on the ground?",
+      description:
+        "Our [India sales representation](/services/india-sales-representation) service gives you local presence without setting up an entity.",
+    },
+    {
+      title: "Already in India but stuck?",
+      description:
+        "Our [India GTM strategy](/services/india-gtm-strategy) work rebuilds the sales and channel plan around how Indian buyers actually buy.",
     },
   ],
 };

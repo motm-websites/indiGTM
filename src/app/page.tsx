@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustStrip } from "@/components/home/TrustStrip";
-import { WhoCards } from "@/components/services/WhoCards";
 import { ProblemSection } from "@/components/home/ProblemSection";
-import { CoverageGrid } from "@/components/services/CoverageGrid";
+import { PillarsSection } from "@/components/home/PillarsSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { InternationalReachSection } from "@/components/home/InternationalReachSection";
@@ -12,7 +11,9 @@ import { ProofSection } from "@/components/home/ProofSection";
 import { AssessmentSection } from "@/components/home/AssessmentSection";
 import { ResourcesTeaserSection } from "@/components/home/ResourcesTeaser";
 import { ClosingCtaSection } from "@/components/home/ClosingCta";
-import { homepageMeta, whoWeHelp, problemQuestions, pillarsOverview, engagementOptions } from "@/content/homepage";
+import { WhoWeHelpSection } from "@/components/home/WhoWeHelpSection";
+import { StartingPointsSection } from "@/components/home/StartingPointsSection";
+import { homepageMeta } from "@/content/homepage";
 
 export const metadata: Metadata = {
   title: { absolute: homepageMeta.title },
@@ -27,29 +28,11 @@ export default function Home() {
     <>
       <HeroSection />
       <TrustStrip />
-      <WhoCards heading={whoWeHelp.heading} intro={whoWeHelp.intro} items={whoWeHelp.items} variant="for" background="bg" />
+      <WhoWeHelpSection />
       <ProblemSection />
-      <WhoCards
-        heading={problemQuestions.heading}
-        intro={problemQuestions.intro}
-        items={problemQuestions.items}
-        variant="for"
-        background="bg"
-      />
-      <CoverageGrid
-        id="services"
-        heading={pillarsOverview.heading}
-        intro={pillarsOverview.intro}
-        items={pillarsOverview.items}
-        background="alt"
-      />
+      <PillarsSection />
       <ProcessSection />
-      <CoverageGrid
-        heading={engagementOptions.heading}
-        intro={engagementOptions.intro}
-        items={engagementOptions.items}
-        background="alt"
-      />
+      <StartingPointsSection />
       <IndustriesSection />
       <InternationalReachSection />
       <WhyIndiGTMSection />

@@ -3,6 +3,7 @@ import { servicePages } from "@/content/services";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
+import { EngagementTimeline } from "@/components/services/EngagementTimeline";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
@@ -50,13 +51,14 @@ export default function IndiaSalesRepresentationPage() {
         image={page.heroImage}
       />
       {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
-      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
+      {page.timeline && <EngagementTimeline {...page.timeline} background="bg" />}
+      {page.decision && <DecisionBlock {...page.decision} background="alt" />}
       {page.process && (
         <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
       )}
       {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

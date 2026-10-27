@@ -7,7 +7,15 @@ import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { EASE_PREMIUM } from "@/lib/motion";
 import type { Faq } from "@/content/services";
 
-export function FaqSection({ faqs, intro }: { faqs: Faq[]; intro?: string }) {
+export function FaqSection({
+  faqs,
+  intro,
+  heading = "Common Questions",
+}: {
+  faqs: Faq[];
+  intro?: string;
+  heading?: string;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -15,7 +23,7 @@ export function FaqSection({ faqs, intro }: { faqs: Faq[]; intro?: string }) {
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 text-center">
           <p className="eyebrow mb-4">FAQ</p>
-          <MaskedHeading text="Common Questions" as="h2" className="mb-4 text-2xl font-bold sm:text-3xl" />
+          <MaskedHeading text={heading} as="h2" className="mb-4 text-2xl font-bold sm:text-3xl" />
           {intro && <p className="text-[var(--color-body)]">{intro}</p>}
         </div>
 

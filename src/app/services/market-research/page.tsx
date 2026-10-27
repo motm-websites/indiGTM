@@ -56,7 +56,7 @@ export default function MarketResearchPage() {
       )}
       {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

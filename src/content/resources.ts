@@ -9,9 +9,9 @@ export type Resource = {
 };
 
 export const resourcesHubMeta = {
-  title: "Free India Market Entry Guides & Checklists | IndiGTM Resources",
+  title: "India Market Entry Guides & Checklists | IndiGTM",
   description:
-    "Downloadable checklists, comparison guides, and templates for foreign companies planning India market entry — evergreen tools, not timely commentary.",
+    "Practical India market entry guides: readiness checklist, entity structures and distributor vs direct vs hybrid sales models.",
 };
 
 export const resourcesHero = {

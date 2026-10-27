@@ -3,6 +3,7 @@ import { servicePages } from "@/content/services";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { ModelsGrid } from "@/components/services/ModelsGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
+import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
@@ -51,6 +52,7 @@ export default function SalesModelsPage() {
       {page.models && <ModelsGrid {...page.models} />}
       {page.decision && <DecisionBlock {...page.decision} />}
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>
   );

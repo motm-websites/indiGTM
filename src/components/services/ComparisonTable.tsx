@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 
 export type ComparisonRow = {
@@ -10,7 +11,7 @@ type ComparisonTableProps = {
   intro?: string;
   columns: string[];
   rows: ComparisonRow[];
-  footnote?: string;
+  footnote?: ReactNode;
   background?: "bg" | "alt";
 };
 

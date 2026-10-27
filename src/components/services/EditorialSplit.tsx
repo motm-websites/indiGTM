@@ -6,11 +6,12 @@ type EditorialSplitProps = {
   heading: string;
   gradientWords: string[];
   body: string;
+  bullets?: string[];
   bodyExtra?: string;
   visualAriaLabel?: string;
 };
 
-export function EditorialSplit({ eyebrow, heading, gradientWords, body, bodyExtra, visualAriaLabel }: EditorialSplitProps) {
+export function EditorialSplit({ eyebrow, heading, gradientWords, body, bullets, bodyExtra, visualAriaLabel }: EditorialSplitProps) {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
@@ -24,6 +25,13 @@ export function EditorialSplit({ eyebrow, heading, gradientWords, body, bodyExtr
           />
           <div className="flex flex-col gap-4 text-lg leading-relaxed text-[var(--color-body)]">
             <p>{body}</p>
+            {bullets && (
+              <ul className="flex list-disc flex-col gap-2 pl-6">
+                {bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            )}
             {bodyExtra && <p>{bodyExtra}</p>}
           </div>
         </div>

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   return {
-    title: { absolute: `${post.title} | IndiGTM Blog` },
+    title: { absolute: post.metaTitle ?? `${post.title} | IndiGTM Blog` },
     description: post.metaDescription,
     alternates: { canonical: `/blog/${slug}` },
   };

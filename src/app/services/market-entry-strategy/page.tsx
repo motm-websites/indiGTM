@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { servicePages } from "@/content/services";
-import { ServiceHero } from "@/components/services/ServiceHero";
+import { MarketEntryHero } from "@/components/services/MarketEntryHero";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
 import { EngagementTimeline } from "@/components/services/EngagementTimeline";
@@ -45,27 +46,44 @@ export default function MarketEntryStrategyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ServiceHero
+      <MarketEntryHero
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
+        secondaryCtaLabel={page.secondaryCtaLabel}
         image={page.heroImage}
       />
       {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
       {page.decision && <DecisionBlock {...page.decision} background="bg" />}
       {page.timeline && <EngagementTimeline {...page.timeline} background="alt" />}
-      {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="bg" />}
+      {page.comparisonTable && (
+        <ComparisonTable
+          {...page.comparisonTable}
+          footnote={
+            page.comparisonTable.footnoteLink && (
+              <>
+                {page.comparisonTable.footnoteLink.before}
+                <Link href={page.comparisonTable.footnoteLink.href} className="underline underline-offset-4">
+                  {page.comparisonTable.footnoteLink.label}
+                </Link>
+                {page.comparisonTable.footnoteLink.after}
+              </>
+            )
+          }
+          background="bg"
+        />
+      )}
+      {page.example && <DecisionBlock {...page.example} background="alt" />}
       {page.editorial && (
         <EditorialSplit {...page.editorial} visualAriaLabel="Visualising India market entry strategy — IndiGTM" />
       )}
-      {page.whoFor && <WhoCards {...page.whoFor} variant="for" background="alt" />}
-      {page.process && <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="bg" />}
-      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="alt" />}
+      {page.whoFor && <WhoCards {...page.whoFor} variant="for" background="bg" />}
+      {page.process && <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />}
       {page.evidence && <CoverageGrid {...page.evidence} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

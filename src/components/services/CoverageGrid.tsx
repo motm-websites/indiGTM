@@ -1,11 +1,11 @@
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
-import type { ServiceCard } from "@/content/services";
+import type { ReactNode } from "react";
 
 type CoverageGridProps = {
   heading: string;
   intro?: string;
-  items: ServiceCard[];
+  items: { title: string; description?: ReactNode }[];
   background?: "bg" | "alt";
   id?: string;
 };
