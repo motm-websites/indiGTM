@@ -16,30 +16,26 @@ export function WhoCards({ heading, intro, items, variant, background = "bg" }: 
 
   return (
     <section className={`px-6 py-20 ${background === "alt" ? "section-alt" : ""}`}>
-      <div className="mx-auto max-w-5xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-10 text-center">
           <MaskedHeading text={heading} as="h2" className="mb-4 text-2xl font-bold sm:text-3xl" />
-          {intro && <p className="text-[var(--color-body)]">{intro}</p>}
+          {intro && <p className="leading-relaxed text-[var(--color-body)]">{intro}</p>}
         </div>
 
-        <StaggerReveal
-          className={`grid grid-cols-1 gap-5 ${items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
-        >
+        <StaggerReveal className="divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/5 bg-[var(--color-card)] shadow-sm">
           {items.map((item, i) => (
             <StaggerItem key={item.title} index={i}>
-              <div className="premium-card flex h-full items-start gap-3 p-6">
+              <div className="flex items-start gap-4 px-6 py-5 transition-colors hover:bg-[var(--color-alt)] sm:px-8">
                 <span
-                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-                    variant === "for" ? "bg-[var(--color-bg)] text-[var(--color-accent-solid)]" : "bg-[var(--color-bg)] text-[var(--color-body)]"
+                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                    variant === "for" ? "gradient-rule text-white" : "bg-[var(--color-bg)] text-[var(--color-body)]"
                   }`}
                 >
-                  <Icon className="h-4 w-4" strokeWidth={2.25} />
+                  <Icon className="h-3.5 w-3.5" strokeWidth={3} />
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-[var(--color-heading)]">{item.title}</p>
-                  {item.description && (
-                    <p className="mt-1.5 text-sm text-[var(--color-body)]">{item.description}</p>
-                  )}
+                  <p className="leading-relaxed text-[var(--color-heading)]">{item.title}</p>
+                  {item.description && <p className="mt-1 text-sm text-[var(--color-body)]">{item.description}</p>}
                 </div>
               </div>
             </StaggerItem>

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
-import { ServiceHero } from "@/components/services/ServiceHero";
-import { CoverageGrid } from "@/components/services/CoverageGrid";
-import { DecisionBlock } from "@/components/services/DecisionBlock";
-import { EditorialSplit } from "@/components/services/EditorialSplit";
-import { ComparisonTable } from "@/components/services/ComparisonTable";
-import { EngagementTimeline } from "@/components/services/EngagementTimeline";
+import { MarketEntryHero } from "@/components/services/MarketEntryHero";
+import { MapPinned, PhoneCall, Scale, ShieldCheck } from "lucide-react";
+import { GtmPlanContents } from "@/components/services/GtmPlanContents";
+import { ShortlistProfile } from "@/components/services/ShortlistProfile";
+import { ChannelMix } from "@/components/services/ChannelMix";
+import { VettingChecklist } from "@/components/services/VettingChecklist";
+import { ShortlistFunnel } from "@/components/services/ShortlistFunnel";
+import { PartnerIdentification } from "@/components/services/PartnerIdentification";
+import { JourneySteps } from "@/components/services/JourneySteps";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { DistributorReview } from "@/components/services/DistributorReview";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
@@ -44,31 +48,42 @@ export default function DistributorDevelopmentPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ServiceHero
+      <MarketEntryHero
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
         image={page.heroImage}
+        trustPoints={["Vetted, not just listed", "5–15 candidates per region", "Meetings set up for you"]}
+        badge={{ title: "Partners who can sell", sub: "not just a contact list" }}
+        stagesLabel="How the search works"
+        stages={["Brief", "Map", "Qualify", "Shortlist", "Meet"]}
       />
-      {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
-      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
-      {page.process && (
-        <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
-      )}
-      {page.editorial && (
-        <EditorialSplit
-          {...page.editorial}
-          visualAriaLabel="Visualising India's distributor and partner landscape — IndiGTM"
+      {page.coverage && (
+        <GtmPlanContents
+          heading={page.coverage.heading}
+          items={page.coverage.items}
+          eyebrow="What's included"
+          badgeText="deliverables, from first map to chosen partner"
+          groups={[
+            { label: "Map & shortlist", Icon: MapPinned },
+            { label: "Assess fit", Icon: Scale },
+            { label: "Outreach & meetings", Icon: PhoneCall },
+            { label: "Verify & onboard", Icon: ShieldCheck },
+          ]}
+          background="alt"
         />
       )}
-      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="alt" />}
-      {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="bg" />}
-      {page.timeline && <EngagementTimeline {...page.timeline} background="alt" />}
-      {page.followUp && <DecisionBlock {...page.followUp} background="bg" />}
+      {page.decision && <PartnerIdentification heading={page.decision.heading} body={page.decision.body} background="bg" />}
+      {page.process && <ShortlistFunnel heading={page.process.heading} body={page.process.body} background="alt" />}
+      {page.editorial && <VettingChecklist {...page.editorial} background="bg" />}
+      {page.example && <ChannelMix heading={page.example.heading} body={page.example.body} background="alt" />}
+      {page.comparisonTable && <ShortlistProfile {...page.comparisonTable} background="bg" />}
+      {page.timeline && <JourneySteps {...page.timeline} background="alt" />}
+      {page.followUp && <DistributorReview heading={page.followUp.heading} body={page.followUp.body} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} variant="dark" />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>

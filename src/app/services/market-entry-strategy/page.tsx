@@ -4,11 +4,14 @@ import { servicePages } from "@/content/services";
 import { MarketEntryHero } from "@/components/services/MarketEntryHero";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
-import { EngagementTimeline } from "@/components/services/EngagementTimeline";
-import { ComparisonTable } from "@/components/services/ComparisonTable";
+import { ProcessSteps } from "@/components/services/ProcessSteps";
+import { EntryModels } from "@/components/services/EntryModels";
 import { EditorialSplit } from "@/components/services/EditorialSplit";
 import { WhoCards } from "@/components/services/WhoCards";
-import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { ExploreServices } from "@/components/services/ExploreServices";
+import { CostDrivers } from "@/components/services/CostDrivers";
+import { CommonMistakes } from "@/components/services/CommonMistakes";
+import { PhaseOutcomes } from "@/components/services/PhaseOutcomes";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
@@ -55,11 +58,11 @@ export default function MarketEntryStrategyPage() {
         secondaryCtaLabel={page.secondaryCtaLabel}
         image={page.heroImage}
       />
-      {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
-      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
-      {page.timeline && <EngagementTimeline {...page.timeline} background="alt" />}
+      {page.coverage && <PhaseOutcomes {...page.coverage} background="alt" />}
+      {page.decision && <CommonMistakes {...page.decision} background="bg" />}
+      {page.timeline && <ProcessSteps {...page.timeline} background="alt" />}
       {page.comparisonTable && (
-        <ComparisonTable
+        <EntryModels
           {...page.comparisonTable}
           footnote={
             page.comparisonTable.footnoteLink && (
@@ -75,7 +78,7 @@ export default function MarketEntryStrategyPage() {
           background="bg"
         />
       )}
-      {page.example && <DecisionBlock {...page.example} background="alt" />}
+      {page.example && <CostDrivers {...page.example} background="alt" />}
       {page.editorial && (
         <EditorialSplit {...page.editorial} visualAriaLabel="Visualising India market entry strategy — IndiGTM" />
       )}
@@ -83,8 +86,8 @@ export default function MarketEntryStrategyPage() {
       {page.process && <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />}
       {page.evidence && <CoverageGrid {...page.evidence} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
-      {page.related && <RelatedLinks links={page.related} />}
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} variant="dark" />
+      {page.related && <ExploreServices links={page.related} />}
       <ServiceClosingCta {...page.cta} />
     </>
   );

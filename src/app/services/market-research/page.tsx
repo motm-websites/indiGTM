@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
-import { ServiceHero } from "@/components/services/ServiceHero";
-import { CoverageGrid } from "@/components/services/CoverageGrid";
+import { MarketEntryHero } from "@/components/services/MarketEntryHero";
 import { DecisionBlock } from "@/components/services/DecisionBlock";
-import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { ResearchDeliverables } from "@/components/services/ResearchDeliverables";
+import { ResearchScope } from "@/components/services/ResearchScope";
+import { ExploreServices } from "@/components/services/ExploreServices";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
 
@@ -41,23 +42,27 @@ export default function MarketResearchPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ServiceHero
+      <MarketEntryHero
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
         image={page.heroImage}
+        trustPoints={["Built around your product", "Real buyer conversations", "Decision-ready findings"]}
+        badge={{ title: "Evidence, not guesswork", sub: "built around your buyers" }}
+        stagesLabel="What we research"
+        stages={["Market size", "Segments", "Competitors", "Buyers", "Opportunity"]}
       />
-      {page.coverage && <CoverageGrid {...page.coverage} background="alt" />}
-      {page.decision && <DecisionBlock {...page.decision} background="bg" />}
+      {page.coverage && <ResearchScope {...page.coverage} />}
+      {page.decision && <ResearchDeliverables {...page.decision} background="bg" />}
       {page.process && (
         <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
       )}
       {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
 
-      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} />
-      {page.related && <RelatedLinks links={page.related} />}
+      <FaqSection faqs={page.faqs} intro={page.faqIntro} heading={page.faqHeading} variant="dark" />
+      {page.related && <ExploreServices links={page.related} heading="Where to go after the research" />}
       <ServiceClosingCta {...page.cta} />
     </>
   );
