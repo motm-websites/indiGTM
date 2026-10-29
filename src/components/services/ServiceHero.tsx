@@ -28,7 +28,7 @@ export function ServiceHero({ eyebrow, h1, gradientWords, intro, ctaLabel, secon
     <SecondaryButton onClick={openLeadForm}>{secondaryCtaLabel}</SecondaryButton>
   );
 
-  // Unchanged path: no image supplied — original centered, single-column hero (used by About and any
+  // Unchanged path: no image supplied — original centered, single-column hero (used by any
   // service/industry page that doesn't pass an image).
   if (!image) {
     return (

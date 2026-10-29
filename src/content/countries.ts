@@ -8,9 +8,12 @@ export type RegionBlockItem = {
   description?: string;
 };
 
+/** A former section merged into another one; it keeps its own heading as an h3 inside the host section. */
+export type RegionSub = { heading: string; body?: string[]; items?: RegionBlockItem[] };
+
 export type RegionBlock =
-  | { type: "prose"; heading: string; body: string[] }
-  | { type: "bullets"; heading: string; intro?: string; items: RegionBlockItem[] };
+  | { type: "prose"; heading: string; body: string[]; sub?: RegionSub }
+  | { type: "bullets"; heading: string; intro?: string; items: RegionBlockItem[]; sub?: RegionSub };
 
 export type RegionPageContent = {
   slug: string;
@@ -21,6 +24,8 @@ export type RegionPageContent = {
   ctaLabel: string;
   /** Hero image shown beside the intro on the region subpage. Drop the file at the given path. */
   heroImage?: { src: string; alt: string };
+  /** Optional chips floated over the hero image. */
+  heroChips?: { label: string; value: string }[];
   blocks: RegionBlock[];
   faqIntro?: string;
   faqs: RegionFaq[];
@@ -47,6 +52,11 @@ export const regionPages: Record<string, RegionPageContent> = {
       src: "/images/heroes/regions/north-america.jpg",
       alt: "Aerial view of a North American city skyline representing US and Canadian business hubs — IndiGTM",
     },
+    heroChips: [
+      { label: "Route", value: "USA → India" },
+      { label: "Route", value: "Canada → India" },
+      { label: "Focus", value: "Industrial & engineering B2B" },
+    ],
     meta: {
       title: "North America to India Market Entry | IndiGTM",
       description:
@@ -104,33 +114,21 @@ export const regionPages: Record<string, RegionPageContent> = {
           "Indian B2B buyers may evaluate product quality and technical capability alongside price, total cost of ownership, commercial terms, implementation support, after-sales service, and confidence in the supplier's ability to support the account locally.",
           "Enterprise and industrial purchases can involve multiple stakeholders — technical evaluators, business or economic buyers, procurement, finance, and senior management — which can lengthen the sales process.",
         ],
-      },
-      {
-        type: "bullets",
-        heading: "What This Means for Your Approach",
-        items: [
-          { title: "Build a clear value case beyond brand reputation." },
-          { title: "Adapt pricing and packaging to the target segment." },
-          { title: "Map the full buying committee." },
-          { title: "Provide credible local support and follow-up." },
-          { title: "Set realistic expectations for enterprise sales cycles." },
-        ],
-      },
-      {
-        type: "prose",
-        heading: "Trade & Commercial Familiarity",
-        body: [
-          "US and Canadian companies benefit from established commercial relationships with India and a growing base of North American businesses operating in the market. Existing familiarity can reduce some barriers to initial conversations.",
-          "However, familiarity also means buyers may compare a new entrant against established global suppliers and capable Indian alternatives. Commercial differentiation still has to be demonstrated.",
-        ],
-      },
-      {
-        type: "prose",
-        heading: "Compete on Buyer Value — Not Country of Origin Alone",
-        body: [
-          "North American companies can face established international suppliers with Indian operations, increasingly capable domestic companies, and price-competitive Asian suppliers.",
-          "The strongest positioning usually combines a genuine technology, performance, service, or expertise advantage with a commercial model that makes the value clear to the Indian buyer.",
-        ],
+        sub: {
+          heading: "What This Means for Your Approach",
+          // Keeps the key lines of the removed "Trade & Commercial Familiarity" and "Compete on Buyer Value" sections.
+          body: [
+            "Buyers may compare a new entrant against established international suppliers with Indian operations, increasingly capable domestic companies, and price-competitive Asian suppliers, so commercial differentiation still has to be demonstrated.",
+            "The strongest positioning usually combines a genuine technology, performance, service, or expertise advantage with a commercial model that makes the value clear to the Indian buyer.",
+          ],
+          items: [
+            { title: "Build a clear value case beyond brand reputation." },
+            { title: "Adapt pricing and packaging to the target segment." },
+            { title: "Map the full buying committee." },
+            { title: "Provide credible local support and follow-up." },
+            { title: "Set realistic expectations for enterprise sales cycles." },
+          ],
+        },
       },
       {
         type: "bullets",
@@ -144,14 +142,6 @@ export const regionPages: Record<string, RegionPageContent> = {
         ],
       },
       {
-        type: "prose",
-        heading: "Direct, Partner-Led, or Hybrid?",
-        body: [
-          "The right model depends on deal size, product complexity, geography, customer type, and local service requirements.",
-          "A distributor should not be treated as mandatory. The entry model should follow the commercial requirements of the business.",
-        ],
-      },
-      {
         type: "bullets",
         heading: "Route to Market Options",
         items: [
@@ -160,23 +150,29 @@ export const regionPages: Record<string, RegionPageContent> = {
           { title: "Sales representation", description: "Useful for developing the market before building a larger local operation." },
           { title: "Hybrid model", description: "Direct coverage for priority accounts combined with partners for broader reach." },
         ],
-      },
-      {
-        type: "prose",
-        heading: "From North American Market Strength to India Pipeline",
-        body: [
-          "IndiGTM connects market understanding with execution so North American companies can move beyond a translated home-market playbook.",
-        ],
+        sub: {
+          heading: "Direct, Partner-Led, or Hybrid?",
+          body: [
+            "The right model depends on deal size, product complexity, geography, customer type, and local service requirements.",
+            "A distributor should not be treated as mandatory. The entry model should follow the commercial requirements of the business.",
+          ],
+        },
       },
       {
         type: "bullets",
         heading: "How IndiGTM Helps",
+        sub: {
+          heading: "From North American Market Strength to India Pipeline",
+          body: [
+            "IndiGTM connects market understanding with execution so North American companies can move beyond a translated home-market playbook.",
+          ],
+        },
         items: [
-          { title: "India market research tailored to your industry and customer." },
-          { title: "India-specific ICP, positioning, pricing, and GTM strategy." },
-          { title: "Target-account research and customer acquisition." },
-          { title: "Distributor and partner search where channel coverage is appropriate." },
-          { title: "Local sales representation and opportunity management." },
+          { title: "Market Research", description: "India market research tailored to your industry and customer." },
+          { title: "India GTM Strategy", description: "India-specific ICP, positioning, pricing, and GTM strategy." },
+          { title: "Customer Acquisition", description: "Target-account research and customer acquisition." },
+          { title: "Distributor & Partner Search", description: "Distributor and partner search where channel coverage is appropriate." },
+          { title: "Sales Representation", description: "Local sales representation and opportunity management." },
         ],
       },
     ],
@@ -225,6 +221,11 @@ export const regionPages: Record<string, RegionPageContent> = {
       src: "/images/heroes/regions/europe.jpg",
       alt: "Frankfurt skyline representing Europe's financial and industrial business centers — IndiGTM",
     },
+    heroChips: [
+      { label: "Route", value: "Germany → India" },
+      { label: "Route", value: "UK → India" },
+      { label: "Route", value: "France & Italy → India" },
+    ],
     meta: {
       title: "Europe to India Market Entry | IndiGTM",
       description:
@@ -359,11 +360,11 @@ export const regionPages: Record<string, RegionPageContent> = {
         type: "bullets",
         heading: "How IndiGTM Helps",
         items: [
-          { title: "Identify the Indian segments where your European capability has a credible advantage." },
-          { title: "Adapt positioning and pricing for the target buyer." },
-          { title: "Identify and qualify relevant distributors or partners." },
-          { title: "Develop target accounts and qualified customer conversations." },
-          { title: "Provide local sales support where required." },
+          { title: "Market Research", description: "Identify the Indian segments where your European capability has a credible advantage." },
+          { title: "India GTM Strategy", description: "Adapt positioning and pricing for the target buyer." },
+          { title: "Distributor & Partner Search", description: "Identify and qualify relevant distributors or partners." },
+          { title: "Customer Acquisition", description: "Develop target accounts and qualified customer conversations." },
+          { title: "Sales Representation", description: "Provide local sales support where required." },
         ],
       },
     ],
@@ -411,6 +412,11 @@ export const regionPages: Record<string, RegionPageContent> = {
       src: "/images/heroes/regions/asia-pacific.jpg",
       alt: "Singapore Marina Bay skyline representing Asia Pacific business hubs — IndiGTM",
     },
+    heroChips: [
+      { label: "Route", value: "Japan → India" },
+      { label: "Route", value: "South Korea → India" },
+      { label: "Route", value: "Australia & Singapore → India" },
+    ],
     meta: {
       title: "Asia Pacific to India Market Entry | IndiGTM",
       description:
@@ -535,11 +541,11 @@ export const regionPages: Record<string, RegionPageContent> = {
         type: "bullets",
         heading: "How IndiGTM Helps",
         items: [
-          { title: "India market and buyer research tailored to your sector." },
-          { title: "India-specific GTM strategy and target-account prioritization." },
-          { title: "Distributor and partner identification and qualification." },
-          { title: "Customer acquisition and qualified buyer conversations." },
-          { title: "Local sales representation and opportunity management." },
+          { title: "Market Research", description: "India market and buyer research tailored to your sector." },
+          { title: "India GTM Strategy", description: "India-specific GTM strategy and target-account prioritization." },
+          { title: "Distributor & Partner Search", description: "Distributor and partner identification and qualification." },
+          { title: "Customer Acquisition", description: "Customer acquisition and qualified buyer conversations." },
+          { title: "Sales Representation", description: "Local sales representation and opportunity management." },
         ],
       },
     ],
@@ -588,6 +594,11 @@ export const regionPages: Record<string, RegionPageContent> = {
       src: "/images/heroes/regions/middle-east.jpg",
       alt: "Dubai skyline with the Burj Khalifa representing Middle East business hubs — IndiGTM",
     },
+    heroChips: [
+      { label: "Route", value: "UAE → India" },
+      { label: "Route", value: "Saudi Arabia → India" },
+      { label: "For", value: "Companies & investors" },
+    ],
     meta: {
       title: "India Market Entry for Middle East Companies | IndiGTM",
       description:
@@ -669,11 +680,11 @@ export const regionPages: Record<string, RegionPageContent> = {
         type: "bullets",
         heading: "How IndiGTM Helps",
         items: [
-          { title: "Map the Indian market around your investment and research." },
-          { title: "Identify relevant customers, partners, developers, and counterparties." },
-          { title: "Develop an India-specific GTM and engagement strategy." },
-          { title: "Assess and qualify local partners before deeper commitments." },
-          { title: "Support customer acquisition and local commercial execution." },
+          { title: "Market Research", description: "Map the Indian market around your investment and research." },
+          { title: "Customer Acquisition", description: "Identify relevant customers, partners, developers, and counterparties." },
+          { title: "India GTM Strategy", description: "Develop an India-specific GTM and engagement strategy." },
+          { title: "Distributor & Partner Search", description: "Assess and qualify local partners before deeper commitments." },
+          { title: "Sales Representation", description: "Support customer acquisition and local commercial execution." },
         ],
       },
     ],

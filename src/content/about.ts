@@ -40,7 +40,11 @@ export const differentiators = {
 
 export const whatWeWontDo = {
   eyebrow: "What We Won't Do",
-  body: "We won't tell you distribution is simple when it isn't, and we won't hand you a compliance checklist without sequencing it against your actual launch timeline. If your category shows weak demand in our research, we'll tell you before you spend on entity setup — not after.",
+  wont: [
+    "Tell you distribution is simple when it isn't.",
+    "Hand you a compliance checklist without sequencing it against your actual launch timeline.",
+  ],
+  promise: "If your category shows weak demand in our research, we'll tell you before you spend on entity setup — not after.",
 };
 
 export const aboutClosingCta = {

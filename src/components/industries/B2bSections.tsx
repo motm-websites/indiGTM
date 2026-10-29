@@ -52,6 +52,13 @@ function Shell({ eyebrow, heading, background = "bg", children }: { eyebrow: str
 export function B2bGtmImplications({ heading, items, background }: BulletProps) {
   return (
     <Shell eyebrow="Your action list" heading={heading} background={background}>
+      <ActionGrid items={items} />
+    </Shell>
+  );
+}
+
+export function ActionGrid({ items }: { items: IndustryBlockItem[] }) {
+  return (
       <StaggerReveal className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
         {items.map((item, i) => {
           // Bold the opening verb ("Map", "Build", …) so the list scans as actions.
@@ -71,7 +78,23 @@ export function B2bGtmImplications({ heading, items, background }: BulletProps) 
           );
         })}
       </StaggerReveal>
-    </Shell>
+  );
+}
+
+/* A former section folded into another one: keeps its heading as an h3, then its text and any visual. */
+export function MergedSub({ heading, body = [], placement = "lead", children }: { heading: string; body?: string[]; placement?: "lead" | "footer"; children?: React.ReactNode }) {
+  return (
+    <div className={placement === "footer" ? "mt-16 border-t border-black/5 pt-14" : "mb-14"}>
+      <div className="mx-auto mb-8 max-w-3xl text-center">
+        <h3 className="mb-3 text-xl font-bold sm:text-2xl">{heading}</h3>
+        {body.map((p) => (
+          <p key={p} className="mb-2 leading-relaxed text-[var(--color-body)] last:mb-0">
+            {withLinks(p)}
+          </p>
+        ))}
+      </div>
+      {children}
+    </div>
   );
 }
 
@@ -83,7 +106,9 @@ const RIVALS = [
 ];
 const WIN_ON = ["Specialized capability", "Technical performance", "Service quality", "Compliance credentials", "Reliability", "Technology"];
 
-export function B2bCompete({ heading, body, background }: ProseProps) {
+type CompeteProps = ProseProps & { rivals?: { label: string; Icon: typeof Search }[]; winOn?: string[]; avoid?: string };
+
+export function B2bCompete({ heading, body, background, rivals: rivalList = RIVALS, winOn = WIN_ON, avoid = "Competing on price alone" }: CompeteProps) {
   const [rivals, strategy, ...extra] = body;
   return (
     <Shell eyebrow="Competition" heading={heading} background={background}>
@@ -92,7 +117,7 @@ export function B2bCompete({ heading, body, background }: ProseProps) {
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-solid)]">You&apos;re up against</p>
           <h3 className="mb-6 text-xl font-bold">Three kinds of competitor</h3>
           <ul className="mb-6 flex flex-col gap-3">
-            {RIVALS.map(({ label, Icon }) => (
+            {rivalList.map(({ label, Icon }) => (
               <li key={label} className="flex items-center gap-3 rounded-xl border border-black/5 bg-[var(--color-alt)] p-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-card)] text-[var(--color-accent-solid)] shadow-sm">
                   <Icon className="h-4 w-4" />
@@ -102,7 +127,7 @@ export function B2bCompete({ heading, body, background }: ProseProps) {
             ))}
           </ul>
           <p className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-black/10 px-3 py-1 text-xs text-[var(--color-body)]">
-            <X className="h-3 w-3" /> <span className="line-through">Competing on price alone</span>
+            <X className="h-3 w-3" /> <span className="line-through">{avoid}</span>
           </p>
           {rivals && <p className="mt-auto text-sm leading-relaxed text-[var(--color-body)]">{withLinks(rivals)}</p>}
         </div>
@@ -112,8 +137,8 @@ export function B2bCompete({ heading, body, background }: ProseProps) {
           <p className="relative mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-to)]">Win on</p>
           <h3 className="relative mb-6 text-xl font-bold !text-white">Differentiated value</h3>
           <ul className="relative mb-6 grid grid-cols-2 gap-2">
-            {WIN_ON.map((v) => (
-              <li key={v} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 text-sm font-medium text-white/90">
+            {winOn.map((v, i) => (
+              <li key={v} className={`flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 text-sm font-medium text-white/90 ${i === winOn.length - 1 && winOn.length % 2 ? "col-span-2" : ""}`}>
                 <Sparkles className="h-4 w-4 shrink-0 text-[var(--color-accent-to)]" />
                 {v}
               </li>
@@ -128,6 +153,38 @@ export function B2bCompete({ heading, body, background }: ProseProps) {
         </p>
       ))}
     </Shell>
+  );
+}
+
+/* Region page: europe "Make the European Value Premium Easy to Understand" — rivals and value points named in that copy */
+export function EuropeCompete(props: ProseProps) {
+  return (
+    <B2bCompete
+      {...props}
+      rivals={[
+        { label: "Established global brands", Icon: Globe2 },
+        { label: "Capable Indian manufacturers", Icon: Factory },
+        { label: "Lower-cost Asian suppliers", Icon: BadgeIndianRupee },
+      ]}
+      winOn={["Measurable performance", "Lifecycle cost", "Reliability", "Compliance", "Service", "Productivity", "Reduced operational risk"]}
+      avoid="Relying on reputation alone"
+    />
+  );
+}
+
+/* Region page: asia-pacific "Quality Alone Is Not Enough" — rivals and value points named in that copy */
+export function AsiaPacificCompete(props: ProseProps) {
+  return (
+    <B2bCompete
+      {...props}
+      rivals={[
+        { label: "Regional suppliers already established in India", Icon: Globe2 },
+        { label: "Western companies competing on technology and brand", Icon: Cpu },
+        { label: "Indian manufacturers competing on price and availability", Icon: Factory },
+      ]}
+      winOn={["Quality & reliability", "Competitive commercial terms", "Responsive sales execution", "Credible local support"]}
+      avoid="Quality alone"
+    />
   );
 }
 
@@ -280,10 +337,11 @@ const SERVICES: Record<string, { href: string; Icon: typeof Search }> = {
   "Sales Representation": { href: "/services/india-sales-representation", Icon: Users },
 };
 
-export function B2bHowWeHelp({ heading, intro, items, background, footer }: BulletProps & { footer?: React.ReactNode }) {
+export function B2bHowWeHelp({ heading, intro, items, background, lead, footer }: BulletProps & { lead?: React.ReactNode; footer?: React.ReactNode }) {
   return (
     <Shell eyebrow="Our services" heading={heading} background={background}>
       {intro && <p className="mx-auto -mt-6 mb-12 max-w-3xl text-center leading-relaxed text-[var(--color-body)]">{withLinks(intro)}</p>}
+      {lead}
       <div className="relative">
         <div className="absolute left-[10%] right-[10%] top-7 hidden h-px bg-gradient-to-r from-transparent via-[var(--color-accent-solid)]/40 to-transparent lg:block" aria-hidden />
         <StaggerReveal className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
@@ -331,6 +389,15 @@ const APPROACHES: Record<string, { Icon: typeof Search; flow: string[][]; tags?:
   "Channel partners or resellers": { Icon: Handshake, flow: [["You", "Partner", "Buyer"]] },
   "Digital B2B marketplaces": { Icon: Globe2, flow: [["You", "Platform", "Buyer"]], tags: ["IndiaMART", "TradeIndia", "GeM"] },
   "Hybrid models": { Icon: Layers, flow: [["You", "Key accounts"], ["You", "Partner", "Others"]] },
+  // Region pages
+  "Direct enterprise sales with local representation": { Icon: Building2, flow: [["You", "Buyer"]] },
+  "Distributor or channel model": { Icon: Handshake, flow: [["You", "Distributor", "Buyer"]] },
+  "Sales representation": { Icon: Users, flow: [["You", "Sales rep", "Buyer"]] },
+  "Hybrid model": { Icon: Layers, flow: [["You", "Key accounts"], ["You", "Partner", "Others"]] },
+  "Distributor or channel partner": { Icon: Handshake, flow: [["You", "Distributor", "Buyer"]] },
+  "Direct sales": { Icon: Building2, flow: [["You", "Buyer"]] },
+  "Local sales representation": { Icon: Users, flow: [["You", "Sales rep", "Buyer"]] },
+  "Joint venture": { Icon: Landmark, flow: [["You + local partner", "JV", "Buyer"]] },
 };
 
 function Flow({ rows }: { rows: string[][] }) {
@@ -356,16 +423,17 @@ function Flow({ rows }: { rows: string[][] }) {
   );
 }
 
-export function B2bApproaches({ heading, intro, items, background }: BulletProps) {
+export function B2bApproaches({ heading, intro, items, background, lead }: BulletProps & { lead?: React.ReactNode }) {
   return (
     <Shell eyebrow="Route options" heading={heading} background={background}>
       {intro && <p className="mx-auto -mt-6 mb-12 max-w-2xl text-center leading-relaxed text-[var(--color-body)]">{intro}</p>}
-      <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {lead}
+      <StaggerReveal className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${items.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         {items.map((item, i) => {
           const cfg = APPROACHES[item.title];
           const Icon = cfg?.Icon ?? Compass;
           return (
-            <StaggerItem key={item.title} index={i}>
+            <StaggerItem key={item.title} index={i} className={i === items.length - 1 && items.length % 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
               <div className="group flex h-full flex-col rounded-2xl border border-black/5 bg-[var(--color-card)] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(205,62,45,0.4)]">
                 <div className="mb-5 flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-bg)] text-[var(--color-accent-solid)] transition-colors duration-300 group-hover:bg-[var(--color-accent-solid)] group-hover:text-white">
@@ -396,6 +464,143 @@ export function B2bApproaches({ heading, intro, items, background }: BulletProps
         })}
       </StaggerReveal>
     </Shell>
+  );
+}
+
+/* Direct, Partner-Led, or Hybrid? (region pages) — same layout as B2bRouteToMarket, chips taken from that copy */
+const MODEL_FACTORS = [
+  { label: "Deal size", Icon: TrendingUp },
+  { label: "Product complexity", Icon: Layers },
+  { label: "Geography", Icon: MapPin },
+  { label: "Customer type", Icon: Users },
+  { label: "Local service needs", Icon: Wrench },
+];
+const MODELS = [
+  { label: "Direct", Icon: Building2 },
+  { label: "Partner-led", Icon: Handshake },
+  { label: "Hybrid", Icon: Layers },
+];
+
+type Chip = { label: string; Icon: typeof Search };
+type ModelChoiceProps = ProseProps & {
+  factorsLabel?: string;
+  factorsTitle?: string;
+  factors?: Chip[];
+  optionsLabel?: string;
+  optionsTitle?: string;
+  options?: Chip[];
+};
+
+export function B2bModelChoice({ heading, background, ...props }: ModelChoiceProps) {
+  return (
+    <Shell eyebrow="Entry model" heading={heading} background={background}>
+      <ModelChoiceBody {...props} />
+    </Shell>
+  );
+}
+
+export function ModelChoiceBody({
+  body,
+  factorsLabel = "What decides it",
+  factorsTitle = "The model follows the business",
+  factors = MODEL_FACTORS,
+  optionsLabel = "Your options",
+  optionsTitle = "No default channel",
+  options = MODELS,
+}: Omit<ModelChoiceProps, "heading" | "background">) {
+  const [factorsText, modelText, ...extra] = body;
+  return (
+    <>
+      <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,7fr)_auto_minmax(0,5fr)]">
+        <div className="rounded-3xl border border-black/5 bg-[var(--color-card)] p-7 shadow-sm sm:p-9">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-solid)]">{factorsLabel}</p>
+          <h3 className="mb-6 text-xl font-bold">{factorsTitle}</h3>
+          <ul className={`mb-6 grid grid-cols-2 gap-3 ${factors.length === 4 ? "" : "sm:grid-cols-3"}`}>
+            {factors.map(({ label, Icon }) => (
+              <li key={label} className="flex items-center gap-3 rounded-xl border border-black/5 bg-[var(--color-alt)] p-3">
+                <Icon className="h-4 w-4 shrink-0 text-[var(--color-accent-solid)]" />
+                <span className="text-sm font-medium leading-tight text-[var(--color-heading)]">{label}</span>
+              </li>
+            ))}
+          </ul>
+          {factorsText && <p className="text-sm leading-relaxed text-[var(--color-body)]">{withLinks(factorsText)}</p>}
+        </div>
+
+        <span className="gradient-rule mx-auto hidden h-11 w-11 items-center justify-center self-center rounded-full text-white shadow-lg lg:flex" aria-hidden>
+          <ArrowRight className="h-5 w-5" />
+        </span>
+
+        <div className="relative overflow-hidden rounded-3xl bg-[var(--color-dark)] p-7 text-white sm:p-9">
+          <div className="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full opacity-30 blur-3xl" style={{ backgroundImage: "var(--gradient-accent)" }} aria-hidden />
+          <p className="relative mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent-to)]">{optionsLabel}</p>
+          <h3 className="relative mb-6 flex items-center gap-2 text-xl font-bold !text-white">
+            <Scale className="h-5 w-5 text-[var(--color-accent-to)]" /> {optionsTitle}
+          </h3>
+          <ul className={`relative mb-6 grid gap-2 ${options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+            {options.map(({ label, Icon }) => (
+              <li key={label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 text-center text-sm font-medium text-white/90">
+                <Icon className="h-5 w-5 text-[var(--color-accent-to)]" />
+                {label}
+              </li>
+            ))}
+          </ul>
+          {modelText && <p className="relative text-sm leading-relaxed text-white/65">{withLinks(modelText)}</p>}
+        </div>
+      </div>
+      {extra.map((p) => (
+        <p key={p} className="mx-auto mt-8 max-w-3xl leading-relaxed text-[var(--color-body)]">
+          {withLinks(p)}
+        </p>
+      ))}
+    </>
+  );
+}
+
+/* Region page: asia-pacific "Choose a Partner Model". One paragraph: sentence 1 = common models, the rest = the caveat. */
+export function AsiaPacificModelChoice({ body, ...props }: ModelChoiceProps) {
+  const [common, ...caveat] = body.join(" ").split(/(?<=\.)\s+(?=[A-Z])/);
+  return (
+    <B2bModelChoice
+      {...props}
+      body={[common, caveat.join(" ")]}
+      factorsLabel="Common in the region"
+      factorsTitle="Partner-led models"
+      factors={[
+        { label: "Distributors", Icon: Package },
+        { label: "Channel partners", Icon: Handshake },
+        { label: "Joint ventures", Icon: Landmark },
+        { label: "Local representation", Icon: Users },
+      ]}
+      optionsLabel="Most useful where these matter"
+      optionsTitle="Not automatic"
+      options={[
+        { label: "Technical support", Icon: Wrench },
+        { label: "Customer relationships", Icon: Building2 },
+      ]}
+    />
+  );
+}
+
+/* Region page: middle-east "Choose the Structure That Fits the Opportunity" */
+export function MiddleEastModelChoice(props: ModelChoiceProps) {
+  return (
+    <B2bModelChoice
+      {...props}
+      factorsLabel="Large infrastructure & energy"
+      factorsTitle="Project structures"
+      factors={[
+        { label: "Joint ventures", Icon: Landmark },
+        { label: "Consortiums", Icon: Users },
+        { label: "Strategic partnerships", Icon: Handshake },
+        { label: "Other project structures", Icon: Layers },
+      ]}
+      optionsLabel="A distributor is only one route"
+      optionsTitle="Where it may not fit"
+      options={[
+        { label: "Investment-led", Icon: BadgeIndianRupee },
+        { label: "Technology partnerships", Icon: Cpu },
+      ]}
+    />
   );
 }
 

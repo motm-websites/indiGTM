@@ -13,8 +13,8 @@ export function ResourcesInteractive({ resources }: { resources: Resource[] }) {
     <>
       <StaggerReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {resources.map((resource, i) => (
-          <StaggerItem key={resource.slug} index={i}>
-            <ResourceCard resource={resource} onOpen={() => setActiveResource(resource)} />
+          <StaggerItem key={resource.slug} index={i} className={i === 0 ? "sm:col-span-2" : ""}>
+            <ResourceCard resource={resource} index={i} featured={i === 0} onOpen={() => setActiveResource(resource)} />
           </StaggerItem>
         ))}
       </StaggerReveal>

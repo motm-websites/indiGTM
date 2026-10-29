@@ -5,12 +5,17 @@ import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
 import { servicePages } from "@/content/services";
 import { industryPages, hubMeta } from "@/content/industries";
+import { regionPages } from "@/content/countries";
 import type { RelatedLinkItem } from "@/components/ui/RelatedLinks";
 
 // Pull photo + summary from the linked page's own content when we have it.
 function lookup(href: string): { image?: { src: string }; summary?: string } {
   const [, section, slug] = href.split("/");
-  const page = section === "services" ? servicePages[slug] : section === "industries" && slug ? industryPages[slug] : undefined;
+  const page =
+    section === "services" ? servicePages[slug]
+    : section === "industries" && slug ? industryPages[slug]
+    : section === "regions" && slug ? regionPages[slug]
+    : undefined;
   if (page) return { image: page.heroImage, summary: page.meta.description };
   if (href === "/industries") return { summary: hubMeta.description };
   return {};

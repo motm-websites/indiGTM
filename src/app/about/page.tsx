@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { aboutMeta, aboutHero, differentiators, whatWeWontDo, aboutClosingCta } from "@/content/about";
-import { ServiceHero } from "@/components/services/ServiceHero";
+import { AboutHero } from "@/components/about/AboutHero";
 import { ApproachEditorial } from "@/components/about/ApproachEditorial";
 import { DifferentiatorCards } from "@/components/about/DifferentiatorCards";
-import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
+import { AboutClosingCta } from "@/components/about/AboutClosingCta";
 
 export const metadata: Metadata = {
   title: { absolute: aboutMeta.title },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <ServiceHero
+      <AboutHero
         eyebrow={aboutHero.eyebrow}
         h1={aboutHero.h1}
         gradientWords={aboutHero.gradientWords}
@@ -24,9 +24,9 @@ export default function AboutPage() {
 
       <DifferentiatorCards heading={differentiators.heading} items={differentiators.items} />
 
-      <ApproachEditorial eyebrow={whatWeWontDo.eyebrow} body={whatWeWontDo.body} />
+      <ApproachEditorial {...whatWeWontDo} />
 
-      <ServiceClosingCta {...aboutClosingCta} />
+      <AboutClosingCta {...aboutClosingCta} />
     </>
   );
 }
