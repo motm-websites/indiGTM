@@ -1,71 +1,109 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, Cog, Route, Users } from "lucide-react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
-import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { industries } from "@/content/site";
 import { industriesSection } from "@/content/homepage";
 import { industryPages } from "@/content/industries";
 
+// Restates the market traits named in the intro's first sentence.
+const TRAITS = [
+  { label: "Technical products", Icon: Cog },
+  { label: "Multiple stakeholders", Icon: Users },
+  { label: "Longer sales cycles", Icon: Clock },
+  { label: "Channel choice matters", Icon: Route },
+];
+
 export function IndustriesSection() {
+  // Desktop only: the active panel widens; on smaller screens every panel shows in full.
+  const [active, setActive] = useState(0);
+
   return (
     <section className="relative overflow-hidden px-6 py-28">
       <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div className="mb-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-14">
           <div>
             <p className="eyebrow mb-4">{industriesSection.eyebrow}</p>
-            <MaskedHeading
-              text={industriesSection.heading}
-              as="h2"
-              className="text-3xl font-bold sm:text-4xl"
-              gradientWords={["Markets"]}
-            />
-            <p className="mt-6 text-lg text-[var(--color-body)]">{industriesSection.intro}</p>
+            <MaskedHeading text={industriesSection.heading} as="h2" className="text-3xl font-bold leading-tight sm:text-4xl" gradientWords={["Markets"]} />
           </div>
+          <p className="leading-relaxed text-[var(--color-body)]">{industriesSection.intro}</p>
         </div>
 
-        <StaggerReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mb-10 flex flex-wrap gap-2">
+          {TRAITS.map(({ label, Icon }) => (
+            <li key={label} className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-[var(--color-card)] px-4 py-2 text-sm font-medium text-[var(--color-heading)] shadow-sm">
+              <Icon className="h-4 w-4 text-[var(--color-accent-solid)]" aria-hidden="true" />
+              {label}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-col gap-4 lg:h-[30rem] lg:flex-row">
           {industries.map((industry, i) => {
             const image = industryPages[industry.slug]?.heroImage;
+            const open = active === i;
             return (
-              <StaggerItem key={industry.slug} index={i}>
-                <Link
-                  href={`/industries/${industry.slug}`}
-                  className="group relative flex aspect-[3/4] h-full flex-col justify-end overflow-hidden rounded-[1.25rem] bg-[var(--color-dark)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-solid)] focus-visible:ring-offset-2 sm:aspect-[4/5] lg:aspect-[3/4.4]"
+              <Link
+                key={industry.slug}
+                href={`/industries/${industry.slug}`}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className={`group relative flex h-[22rem] flex-col justify-end overflow-hidden rounded-3xl bg-[var(--color-dark)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-solid)] focus-visible:ring-offset-2 motion-safe:transition-[flex-grow] motion-safe:duration-500 motion-safe:ease-out lg:h-auto lg:min-w-0 ${
+                  open ? "lg:flex-[3.2]" : "lg:flex-1"
+                }`}
+              >
+                {image && (
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    className={`object-cover motion-safe:transition-transform motion-safe:duration-700 ${open ? "lg:scale-105" : ""}`}
+                  />
+                )}
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-1 gradient-rule motion-safe:transition-opacity motion-safe:duration-500 ${open ? "opacity-100" : "opacity-100 lg:opacity-0"}`}
+                />
+
+                <span className="tabular-nums absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-[0.15em] text-white backdrop-blur-md">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                {/* Collapsed desktop label */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-lg font-bold text-white [writing-mode:vertical-rl] rotate-180 motion-safe:transition-opacity motion-safe:duration-300 lg:block ${
+                    open ? "lg:opacity-0" : "lg:opacity-100"
+                  }`}
                 >
-                  {image && (
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-center motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
-                    />
-                  )}
-                  {/* Dark fade keeps white text readable on any photo. */}
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
+                  {industry.name}
+                </span>
 
-                  <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-[0.15em] text-white backdrop-blur-sm">
-                    {String(i + 1).padStart(2, "0")}
+                {/* Full content: always on mobile, only for the open panel on desktop */}
+                <div
+                  className={`relative p-6 sm:p-7 motion-safe:transition-opacity motion-safe:duration-500 lg:w-[30rem] lg:max-w-full ${
+                    open ? "lg:opacity-100 lg:delay-150" : "lg:pointer-events-none lg:opacity-0"
+                  }`}
+                >
+                  <h3 className="mb-2 text-2xl font-bold" style={{ color: "#ffffff" }}>
+                    {industry.name}
+                  </h3>
+                  <p className="mb-5 text-sm leading-relaxed text-white/85">{industry.note}</p>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[var(--color-dark)] motion-safe:transition-colors group-hover:bg-[var(--color-accent-solid)] group-hover:text-white">
+                    Explore {industry.name}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--color-accent-solid)] motion-safe:transition-colors group-hover:bg-[var(--color-accent-solid)] group-hover:text-white"
-                  >
-                    <ArrowRight className="h-4 w-4 -rotate-45 motion-safe:transition-transform group-hover:rotate-0" />
-                  </span>
-
-                  <div className="relative p-6">
-                    <span className="mb-4 block h-1 w-10 rounded-full gradient-rule motion-safe:transition-[width] motion-safe:duration-300 group-hover:w-16" />
-                    <h3 className="mb-3 text-xl font-semibold" style={{ color: "#ffffff" }}>{industry.name}</h3>
-                    <p className="text-sm leading-relaxed text-white/80">{industry.note}</p>
-                  </div>
-                </Link>
-              </StaggerItem>
+                </div>
+              </Link>
             );
           })}
-        </StaggerReveal>
+        </div>
 
         <div className="mt-12 flex justify-center">
           <SecondaryButton href="/industries">
