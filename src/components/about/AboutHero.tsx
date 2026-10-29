@@ -14,7 +14,7 @@ type AboutHeroProps = {
   ctaLabel: string;
 };
 
-// Diagram labels restate the hero copy: the two halves, who usually handles each, and who joins them.
+// Diagram labels restate hero copy: the two halves, who usually handles each, and who joins them.
 export function AboutHero({ eyebrow, h1, gradientWords, intro, ctaLabel }: AboutHeroProps) {
   const { openLeadForm } = useLeadForm();
 
