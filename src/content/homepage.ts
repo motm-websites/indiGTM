@@ -7,11 +7,12 @@ export const homepageMeta = {
 
 export const hero = {
   eyebrow: "For international B2B, engineering, industrial & manufacturing companies",
-  heading: "Enter India with a Clear Market, Clear Buyers and a Clear Path to Revenue",
+  heading: "India Market Entry Consulting That Gets You in Front of Real Buyers",
   subhead:
-    "Setting up in India is one thing. Getting buyers to take your call is another. IndiGTM is an India market entry consulting and sales execution team based in Pune. We work with international B2B, engineering, industrial and manufacturing companies to work out whether India makes sense, where to start and how to reach the right customers and partners. Then we help you do the work on the ground.",
-  primaryCta: "Build My India GTM",
-  secondaryCta: "Talk to an India Market Expert",
+    "Setting up in India is one thing. Getting buyers to take your call is another. We’re a Pune-based team that helps international B2B, engineering, industrial and manufacturing companies work out whether India makes sense, where to start and who to talk to. Then we stay and do the groundwork with you.",
+  primaryCta: "Book a Free India Market Call",
+  secondaryCta: "Take the India GTM Assessment (5 minutes)",
+  smallPrint: "Free 30-minute call. No obligation. We’ll schedule it in your time zone.",
 };
 
 export const whoWeHelp = {
