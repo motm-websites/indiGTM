@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, Compass, MapPin, Network, UserCheck } from "lucide-react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { StaggerReveal, StaggerItem } from "@/components/ui/StaggerReveal";
+import { SecondaryButton } from "@/components/ui/SecondaryButton";
 import { engagementOptions } from "@/content/homepage";
 
 // Decorative, one per engagementOptions item in order.
@@ -72,6 +73,14 @@ export function StartingPointsSection() {
             );
           })}
         </StaggerReveal>
+
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 text-center">
+          <p className="max-w-xl text-lg text-[var(--color-body)]">{engagementOptions.closing}</p>
+          <SecondaryButton href={engagementOptions.closingCta.href}>
+            {engagementOptions.closingCta.label}
+            <ArrowRight className="h-4 w-4" />
+          </SecondaryButton>
+        </div>
       </div>
     </section>
   );

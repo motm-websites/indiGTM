@@ -14,7 +14,7 @@ export function AssessmentSection() {
   const { openLeadForm } = useLeadForm();
 
   return (
-    <section className="section-alt px-6 py-28">
+    <section id="assessment" className="section-alt scroll-mt-28 px-6 py-28">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="text-center lg:text-left">
           <span className="mx-auto mb-6 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)] lg:mx-0">
@@ -43,7 +43,7 @@ export function AssessmentSection() {
             {assessment.categories.map((category, i) => {
               const Icon = icons[i] ?? Target;
               return (
-                <li key={category} className="flex items-center gap-4">
+                <li key={category.title} className="flex items-center gap-4">
                   <span
                     aria-hidden="true"
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-bg)] text-[var(--color-accent-solid)]"
@@ -51,7 +51,8 @@ export function AssessmentSection() {
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <div className="flex-1">
-                    <span className="mb-2 block text-sm font-medium text-[var(--color-heading)]">{category}</span>
+                    <span className="block text-sm font-medium text-[var(--color-heading)]">{category.title}</span>
+                    <span className="mb-2 block text-sm text-[var(--color-body)]">{category.question}</span>
                     <span aria-hidden="true" className="block h-2 overflow-hidden rounded-full bg-black/[0.06]">
                       <span className={`block h-full rounded-full gradient-rule ${barWidths[i] ?? "w-1/2"}`} />
                     </span>

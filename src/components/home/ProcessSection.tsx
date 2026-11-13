@@ -15,14 +15,15 @@ export function ProcessSection() {
         {/* Left: sticky intro */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow mb-4">{processSection.eyebrow}</p>
-          <MaskedHeading text={processSection.heading} as="h2" className="mb-8 text-3xl font-bold leading-tight sm:text-4xl" gradientWords={["Revenue"]} />
+          <MaskedHeading text={processSection.heading} as="h2" className="mb-6 text-3xl font-bold leading-tight sm:text-4xl" gradientWords={["Revenue"]} />
+          <p className="mb-8 text-lg leading-relaxed text-[var(--color-body)]">{processSection.intro}</p>
 
           {/* From → To, restating the heading */}
           <div className="rounded-2xl border border-black/5 bg-[var(--color-card)] p-5 shadow-sm" aria-hidden>
             <div className="flex items-center gap-3 text-sm">
-              <span className="rounded-lg bg-[var(--color-alt)] px-3 py-1.5 font-medium text-[var(--color-body)]">Market uncertainty</span>
+              <span className="rounded-lg bg-[var(--color-alt)] px-3 py-1.5 font-medium text-[var(--color-body)]">Not sure about India</span>
               <span className="h-px flex-1 bg-gradient-to-r from-black/10 to-[var(--color-accent-solid)]/60" />
-              <span className="gradient-rule rounded-lg px-3 py-1.5 font-semibold text-white">India revenue</span>
+              <span className="gradient-rule rounded-lg px-3 py-1.5 font-semibold text-white">Real revenue</span>
             </div>
             <p className="mt-4 text-sm text-[var(--color-body)]">
               <span className="tabular-nums font-bold text-[var(--color-heading)]">{steps.length} steps</span> · {steps.map((s) => s.title).join(" → ")}

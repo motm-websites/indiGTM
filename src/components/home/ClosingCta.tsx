@@ -20,7 +20,7 @@ export function ClosingCtaSection() {
           text={closingCta.heading}
           as="h2"
           className="mb-6 text-3xl font-bold sm:text-4xl"
-          gradientWords={["India", "Market"]}
+          gradientWords={["India"]}
         />
         <p className="mx-auto mb-10 max-w-xl text-lg text-[var(--color-body)]">{closingCta.supporting}</p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -30,6 +30,7 @@ export function ClosingCtaSection() {
           </MagneticButton>
           <SecondaryButton onClick={openLeadForm}>{closingCta.secondaryCta}</SecondaryButton>
         </div>
+        <p className="mt-4 text-sm text-[var(--color-body)]">{closingCta.smallPrint}</p>
       </div>
     </section>
   );

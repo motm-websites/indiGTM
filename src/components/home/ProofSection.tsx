@@ -16,7 +16,7 @@ export function ProofSection() {
             text={proofSection.heading}
             as="h2"
             className="mb-4 text-3xl font-bold sm:text-4xl"
-            gradientWords={["Commercial", "Outcomes"]}
+            gradientWords={["Progress"]}
           />
           <p className="text-[var(--color-body)]">{proofSection.intro}</p>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ElementType } from "react";
+import { ElementType, Fragment } from "react";
 import { motion } from "framer-motion";
 import { maskWordVariants, viewportOnce } from "@/lib/motion";
 
@@ -23,10 +23,12 @@ export function MaskedHeading({
     <Tag className={className}>
       {words.map((word, i) => {
         const isGradient = gradientWords.includes(word.replace(/[.,!?]/g, ""));
+        // A real space between words keeps textContent readable for search engines and screen readers.
         return (
+          <Fragment key={`${word}-${i}`}>
+          {i > 0 && " "}
           <motion.span
-            key={`${word}-${i}`}
-            className="inline-block overflow-hidden align-top pb-[0.15em] mr-[0.28em]"
+            className="inline-block overflow-hidden align-top pb-[0.15em]"
             custom={i}
             initial="hidden"
             whileInView="visible"
@@ -39,6 +41,7 @@ export function MaskedHeading({
               {word}
             </motion.span>
           </motion.span>
+          </Fragment>
         );
       })}
     </Tag>
