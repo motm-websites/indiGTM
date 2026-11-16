@@ -37,7 +37,7 @@ export function AssessmentSection() {
           </div>
         </div>
 
-        {/* Preview of what the report covers; bars are illustrative only. */}
+        {/* Preview of what the report covers; bars are illustrative only */}
         <div className="premium-card p-6 sm:p-8">
           <ul className="space-y-5">
             {assessment.categories.map((category, i) => {
