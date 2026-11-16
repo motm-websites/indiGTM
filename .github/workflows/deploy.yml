@@ -1,3 +1,5 @@
+
+
 name: Deploy to VPS
 
 on:
@@ -5,7 +7,6 @@ on:
     branches:
       - main
 
-# Prevent two deploys from racing each other if pushes land close together.
 concurrency:
   group: production-deploy
   cancel-in-progress: false
@@ -28,40 +29,49 @@ jobs:
 
             APP_DIR="/var/www/indiGTM"
             PM2_NAME="indigtm"
+            BACKUP_DIR="$(mktemp -d /tmp/indigtm-rollback-XXXXXX)"
 
             cd "$APP_DIR"
 
             PREV_COMMIT="$(git rev-parse HEAD)"
-            echo "Current commit before deploy: $PREV_COMMIT"
+            echo "Previous commit: $PREV_COMMIT"
+
+            # Back up the current production build outside the project.
+            if [ -d .next ]; then
+              cp -a .next "$BACKUP_DIR/.next"
+            fi
 
             git fetch origin main
             git reset --hard origin/main
 
-            # Back up the currently-serving build so we can restore it if the new build fails.
-            rm -rf .next.rollback
-            if [ -d .next ]; then
-              cp -r .next .next.rollback
-            fi
-
             DEPLOY_OK=1
+
             npm ci || DEPLOY_OK=0
+
             if [ "$DEPLOY_OK" -eq 1 ]; then
               npm run build || DEPLOY_OK=0
             fi
 
             if [ "$DEPLOY_OK" -eq 0 ]; then
-              echo "Build failed. Rolling back source to $PREV_COMMIT and restoring previous .next build."
+              echo "Build failed. Rolling back source and previous build."
+
               git reset --hard "$PREV_COMMIT"
               rm -rf .next
-              if [ -d .next.rollback ]; then
-                mv .next.rollback .next
+
+              if [ -d "$BACKUP_DIR/.next" ]; then
+                cp -a "$BACKUP_DIR/.next" .next
               fi
-              echo "Rollback complete. PM2 process was NOT restarted; the previous build keeps serving traffic."
+
+              rm -rf "$BACKUP_DIR"
+
+              echo "Rollback complete. Previous PM2 process remains running."
               exit 1
             fi
 
-            rm -rf .next.rollback
+            # Restart only after a successful build.
             pm2 restart "$PM2_NAME" --update-env
             pm2 save
 
-            echo "Deploy complete: $PM2_NAME restarted on commit $(git rev-parse HEAD)"
+            rm -rf "$BACKUP_DIR"
+
+            echo "Deployment successful: $(git rev-parse HEAD)"
