@@ -103,7 +103,7 @@ export default function ContactPage() {
               })}
             </div>
 
-            <MapEmbed address={contactInfo.address} />
+            <MapEmbed />
           </div>
 
           <div className="premium-card p-6 sm:p-8">
