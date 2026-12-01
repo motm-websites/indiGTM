@@ -6,7 +6,7 @@ const PSEO_DIR = path.join(process.cwd(), "src", "app", "pseo");
 const PAGE_FILE = /^page\.(tsx|ts|jsx|js|mdx)$/;
 
 // Generated at build time from the App Router routes under src/app/pseo,
-// so every deploy picks up newly published PSEO pages automatically.
+// so every deploy picks up newly published PSEO pages automatically
 export const dynamic = "force-static";
 
 function escapeXml(value: string) {
