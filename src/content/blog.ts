@@ -320,6 +320,110 @@ export const blogPosts: BlogPost[] = [
       { label: "How to enter India", href: "/services/market-entry-strategy" },
     ],
   },
+
+  {
+    slug: "india-manufacturing-pmi-foreign-industrial-suppliers",
+    title: "India's Factory Activity Is at a 9-Month High: How Foreign Industrial Suppliers Should Read the Signal",
+    category: "Industry News",
+    excerpt:
+      "India's manufacturing PMI rose to 55.7 in November, a 9-month high. Here is how foreign equipment and component suppliers should read that demand signal.",
+    readTime: "4 min read",
+    date: "2026-12-01",
+    reviewer: "[Reviewer name/title — pending]",
+    metaTitle: "India Factory Activity at 9-Month High | IndiGTM",
+    metaDescription:
+      "India's manufacturing PMI hit 55.7 in November, a 9-month high. Here is what foreign industrial suppliers should do with that demand signal.",
+    thumbnail: "checklist",
+    image: {
+      src: "/images/blog/india-factory-floor-production-line.jpg",
+      alt: "Factory floor with rows of automated production machines",
+    },
+    body: [
+      {
+        type: "p",
+        text: "India's factories had a strong November. The HSBC India Manufacturing PMI, compiled by S&P Global, rose to 55.7 from 54.7 in October. That is its highest reading since February, when it stood at 56.9, and it was driven by stronger new orders and faster output growth, according to Business Standard.",
+      },
+      {
+        type: "p",
+        text: "For most readers, that is a headline. For a foreign equipment, component or technical-services company deciding whether and when to push into India, it is a useful timing signal, as long as you read it correctly.",
+      },
+      { type: "h2", text: "What the PMI Actually Measures" },
+      {
+        type: "p",
+        text: "The PMI is a monthly survey of purchasing managers. A reading above 50 means conditions improved compared with the previous month, and the further above 50, the stronger the improvement. It tracks new orders, output, employment and input costs.",
+      },
+      {
+        type: "p",
+        text: "Two things matter for you. First, it is a survey of buyers, so it reflects the people who place orders for materials, parts and equipment. Second, it measures direction and momentum, not the size of any single opportunity. A strong reading tells you demand is moving up. It does not tell you which accounts will buy from you.",
+      },
+      { type: "h2", text: "Why a Demand Upswing Matters to a Foreign Supplier" },
+      {
+        type: "p",
+        text: "When factory orders and output rise, plant managers and procurement teams get busier. That changes how they behave:",
+      },
+      {
+        type: "ul",
+        items: [
+          "They have more reasons to evaluate new suppliers. Capacity pressure creates room for equipment, automation, tooling and service providers they have not used before.",
+          "They are more open to shorter, practical conversations. Teams that are stretched respond to relevance and clarity, not long introductions.",
+          "Competitors move faster too. Local and regional suppliers also see the same demand and tighten relationships with the best accounts.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The companies that gain from a good quarter are usually the ones that already know whom they want to approach.",
+      },
+      { type: "h2", text: "Three Practical Steps to Take Now" },
+      { type: "h3", text: "1. Prioritise Segments, Not the Whole Country" },
+      {
+        type: "p",
+        text: "A national PMI hides large differences between sectors and regions. Use this moment to rank the industries where your product solves a real problem, then rank the regions where those industries are concentrated. Start with the top two or three combinations.",
+      },
+      { type: "h3", text: "2. Build a Named Account List" },
+      {
+        type: "p",
+        text: "Move from \"manufacturers in India\" to specific plants and companies, with a reason each one fits. For every account, note who influences the decision: the plant head, engineering, procurement and, in many cases, an external consultant or the owner. Technical purchases involve several people, so one contact is rarely enough.",
+      },
+      { type: "h3", text: "3. Avoid Betting on a Single Distributor" },
+      {
+        type: "p",
+        text: "Strong demand makes it tempting to sign the first partner who shows interest. Coverage in India is regional, and one distributor seldom covers every market well. Vet partners on the accounts they already serve, not on the size of their pitch. Our earlier piece on a region-by-region distributor plan explains why.",
+      },
+      { type: "h2", text: "What a Good Month Does Not Prove" },
+      {
+        type: "p",
+        text: "One reading is not a trend. The PMI moved from 55.1 in September to 54.7 in October before rising in November, so it can slip as easily as it rises. Treat it as a reason to prepare, not as a guarantee of orders. The sensible response is to do the groundwork that pays off in any market: research, shortlisting and partner checks. Then you are ready to move fast when conditions stay strong.",
+      },
+      { type: "h2", text: "FAQ" },
+      { type: "h3", text: "Is a higher PMI a reason to enter India now?" },
+      {
+        type: "p",
+        text: "It is a positive signal for demand, but the entry decision should rest on fit: whether your product suits Indian buyers, whether you have a route to them, and whether you can support orders locally.",
+      },
+      { type: "h3", text: "How often should I check the PMI?" },
+      {
+        type: "p",
+        text: "Monthly, when it is released at the start of each month. Look at the trend over three to six months rather than one reading.",
+      },
+      { type: "h3", text: "What is the first step after seeing good demand data?" },
+      {
+        type: "p",
+        text: "Narrow your target to a few industry and region combinations and build a named account list.",
+      },
+      {
+        type: "p",
+        text: "Not sure where your product fits in India's current demand? Take the 5-minute India GTM Assessment, or book a free India market call.",
+      },
+    ],
+    related: [
+      { label: "India Market Research", href: "/services/market-research" },
+      { label: "Industrial industry", href: "/industries/industrial" },
+      { label: "Manufacturing industry", href: "/industries/manufacturing" },
+      { label: "India GTM Assessment", href: "/#assessment" },
+      { label: "Region-by-region India distributor strategy", href: "/blog/region-by-region-india-distributor-strategy" },
+      { label: "Book a free India market call", href: "/contact" },
+    ],
+  },
 ];
 
 // Backlog — future post titles only. Do NOT render as live cards until fully written.
