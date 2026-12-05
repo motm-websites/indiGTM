@@ -13,15 +13,28 @@ export const articleCategories: ArticleCategory[] = [
   "Case Studies",
 ];
 
+/**
+ * Block text (p, ul/ol items, table cells, callout text) may contain
+ * **bold** spans and inline links written as [label](/href).
+ */
 export type ArticleBlock =
-  | { type: "p"; text: string }
+  | { type: "p"; text: string; italic?: boolean }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] }
+  /** rowHeaders: render the first cell of each row as a bold row header. */
+  | { type: "table"; headers: string[]; rows: string[][]; rowHeaders?: boolean }
+  | { type: "callout"; title: string; text: string; links: RelatedLink[] };
 
 export type RelatedLink = {
   label: string;
   href: string;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
 };
 
 export type ThumbnailVariant = "routes" | "checklist" | "fork";
@@ -41,6 +54,8 @@ export type BlogPost = {
   /** Optional photo shown on the blog card in place of the illustrated thumbnail. */
   image?: { src: string; alt: string };
   body: ArticleBlock[];
+  /** Rendered after the body as "Frequently asked questions" and emitted as FAQPage JSON-LD. */
+  faq?: FaqItem[];
   related: RelatedLink[];
 };
 
@@ -421,6 +436,423 @@ export const blogPosts: BlogPost[] = [
       { label: "Manufacturing industry", href: "/industries/manufacturing" },
       { label: "India GTM Assessment", href: "/#assessment" },
       { label: "Region-by-region India distributor strategy", href: "/blog/region-by-region-india-distributor-strategy" },
+      { label: "Book a free India market call", href: "/contact" },
+    ],
+  },
+
+  {
+    slug: "india-b2b-buying-committee-who-decides",
+    title: "Who Really Decides in an Indian B2B Purchase? How to Map the Buying Committee",
+    category: "Market Entry",
+    excerpt:
+      "Good calls with a purchase manager often go quiet because they were only one voice. Here is who really decides in an Indian industrial purchase, and how to reach them in the right order.",
+    readTime: "7 min read",
+    date: "2026-12-05",
+    reviewer: "[Reviewer name/title — pending]",
+    metaTitle: "India B2B Buying Process: Who Really Decides? | IndiGTM",
+    metaDescription:
+      "Selling technical products in India? Learn who influences each purchase, how to map the buying committee and how to reach the right people.",
+    thumbnail: "routes",
+    image: {
+      src: "/images/blog/india-b2b-buying-committee-meeting.jpg",
+      alt: "Business team in a Bengaluru meeting room listening to a colleague present a proposal",
+    },
+    body: [
+      {
+        type: "p",
+        italic: true,
+        text: "A European equipment maker spends three months talking to a purchase manager in India. The calls go well. The manager is polite, asks for a quote and promises to \"discuss internally\". Then nothing happens.",
+      },
+      {
+        type: "p",
+        text: "The product was fine. The problem is that the purchase manager was only one voice among several. The engineer who writes the specification, the plant head who will live with the equipment and the owner who signs off had never heard of the company.",
+      },
+      {
+        type: "p",
+        text: "This is one of the most common reasons good products stall in India. This guide explains the India B2B buying process, who influences each decision, and how to map the buying committee so you reach the right people in the right order.",
+      },
+      { type: "h2", text: "Why One Contact Is Never Enough" },
+      {
+        type: "p",
+        text: "Technical products are rarely bought by one person. In most Indian industrial and engineering companies, a purchase involves several people with different priorities, and the sales cycle is longer than many foreign teams expect.",
+      },
+      {
+        type: "p",
+        text: "A single enthusiastic contact can open the door. But if that contact cannot influence the others, the deal goes quiet. Your job is to understand the whole group, not only the person who answers your email.",
+      },
+      { type: "h2", text: "The Six Roles in a Typical Indian Industrial Purchase" },
+      {
+        type: "p",
+        text: "Titles differ from company to company, but these roles appear again and again:",
+      },
+      {
+        type: "table",
+        headers: ["Role", "What they care about", "How they influence", "What to give them"],
+        rowHeaders: true,
+        rows: [
+          [
+            "Plant or operations head (end user)",
+            "Uptime, output, easy maintenance, service response",
+            "Can support or block a purchase based on daily experience",
+            "Application results, service plan, spares availability",
+          ],
+          [
+            "Design or project engineer (specifier)",
+            "Technical fit, performance, standards, compatibility",
+            "Writes or approves the specification that decides which suppliers qualify",
+            "Datasheets, drawings, test data, technical call",
+          ],
+          [
+            "Procurement or purchase manager",
+            "Price, delivery, payment terms, supplier reliability",
+            "Runs quotes, comparisons and negotiation",
+            "Clear pricing basis, lead times, references",
+          ],
+          [
+            "Finance head",
+            "Payment terms, cash flow, total cost",
+            "Can slow or stop approvals on commercial terms",
+            "Transparent terms and a total-cost view",
+          ],
+          [
+            "Owner, MD or senior management",
+            "Risk, long-term value, trust in the supplier",
+            "Often approves high-value or first-time supplier decisions",
+            "Credibility, proof of local commitment",
+          ],
+          [
+            "External influencers (consultants, EPC contractors, existing suppliers)",
+            "Project fit, their own relationships and risk",
+            "Recommend or approve vendors on projects",
+            "Early introductions and technical clarity",
+          ],
+        ],
+      },
+      { type: "h2", text: "How Decision Power Shifts by Company Type" },
+      {
+        type: "p",
+        text: "The balance between these roles changes with the type of buyer. The patterns below are typical, not fixed rules, so always check them for each account.",
+      },
+      {
+        type: "table",
+        headers: ["Type of buyer", "What usually happens"],
+        rowHeaders: true,
+        rows: [
+          [
+            "Large, structured company",
+            "Procurement runs a formal process, but the technical team often decides which suppliers are even allowed to quote.",
+          ],
+          [
+            "Mid-sized, family-run company",
+            "Procurement and engineering do the groundwork, but the owner or a senior family member often has the final say, especially on larger spends.",
+          ],
+          [
+            "EPC or project-led buyer",
+            "Project requirements, consultants and client approvals shape the approved vendor list. Getting on the list early matters more than winning the final quote.",
+          ],
+        ],
+      },
+      { type: "h2", text: "Four Mistakes Foreign Suppliers Make" },
+      {
+        type: "ol",
+        items: [
+          "**Pitching only to procurement.** A buyer can ask for your price, but cannot decide on the specification. Without an engineer who wants your product, a price quote is just one number in a comparison table.",
+          "**Skipping the specifier.** If the specification is written around a competitor, you will be quoting against a document designed for someone else. Reach the technical team before the specification is fixed.",
+          "**Ignoring the owner in mid-sized firms.** In many smaller and mid-sized companies, the final decision sits with one senior person. If you never reach them, you may be negotiating with someone who has no authority to say yes.",
+          "**Treating silence as a no.** Long cycles mean quiet periods are normal. A planned, helpful follow-up keeps you visible until the buyer is ready.",
+        ],
+      },
+      { type: "h2", text: "How to Map a Buying Committee in Five Steps" },
+      {
+        type: "ol",
+        items: [
+          "**Pick one target account.** Start with a company that clearly uses products like yours.",
+          "**Identify the roles.** Use LinkedIn, the company website, trade directories and your local partners to find who sits in each role.",
+          "**Write a one-line note for each person.** What does this person care about, and what would make their job easier?",
+          "**Plan the order of contact.** For technical products, start with the engineer or user, bring in procurement once the fit is clear, and involve senior management when the commercial case is ready.",
+          "**Track it in one place.** Keep a simple account map and update it after every conversation.",
+        ],
+      },
+      { type: "p", text: "A simple account map you can copy:" },
+      {
+        type: "table",
+        headers: ["Role", "Name and title", "Status", "Next step"],
+        rows: [
+          ["Plant head", "", "Not contacted / In touch / Champion", ""],
+          ["Project engineer", "", "Not contacted / In touch / Champion", ""],
+          ["Procurement", "", "Not contacted / In touch / Champion", ""],
+          ["Finance", "", "Not contacted / In touch / Champion", ""],
+          ["Owner or senior approver", "", "Not contacted / In touch / Champion", ""],
+        ],
+      },
+      { type: "h2", text: "What to Say to Each Role" },
+      {
+        type: "p",
+        text: "The same product needs a different message for each person. Keep it short and specific:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**To the engineer:** \"Here is how our product performs in applications like yours, with test data and drawings.\"",
+          "**To the plant head:** \"Here is how we keep your line running: service response, spares and training.\"",
+          "**To procurement:** \"Here is our price basis, lead time and a few references you can check.\"",
+          "**To finance:** \"Here is our payment structure and what the total cost looks like over time.\"",
+          "**To the owner:** \"Here is our commitment to India and how we will support you after the sale.\"",
+        ],
+      },
+      { type: "h2", text: "Where Local Help Makes the Difference" },
+      {
+        type: "p",
+        text: "Mapping the committee is only half the job. Reaching each person takes time, plant-level access and follow-up in the right time zone, often in Hindi or a regional language alongside English. That is hard to do from overseas.",
+      },
+      {
+        type: "p",
+        text: "Our [India GTM strategy](/services/india-gtm-strategy) work defines your target accounts and buyer personas. Our [India customer and partner acquisition](/services/india-customer-acquisition) team runs focused outreach to start real conversations, and our [India sales representation](/services/india-sales-representation) gives you people on the ground who follow up and report back. If you are still deciding on a route, read our guide to [choosing a first sales model for India](/blog/distributor-direct-or-hybrid-first-sales-model-india).",
+      },
+      { type: "h2", text: "The Bottom Line" },
+      {
+        type: "p",
+        text: "In India, winning a technical B2B sale means winning a group of people, not one contact. Map who is involved, give each person what they need and reach them in the right order. Companies that do this stop wondering why good calls go quiet, and start building a pipeline they can predict.",
+      },
+      {
+        type: "callout",
+        title: "Not sure who to talk to first?",
+        text: "Take the 5-minute India GTM Assessment, or book a free 30-minute call. We will point you to the right starting place, in your time zone.",
+        links: [
+          { label: "Take the India GTM Assessment", href: "/#assessment" },
+          { label: "Book a free call", href: "/contact" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Who makes the final purchasing decision in an Indian industrial company?",
+        answer:
+          "It varies by company size and the value of the purchase. Engineers and plant users usually shape the specification, procurement negotiates price and terms, and senior management or the owner approves higher-value or less familiar purchases. Treat the decision as a group effort, not one person's call.",
+      },
+      {
+        question: "How many people are involved in a B2B purchase of technical equipment in India?",
+        answer:
+          "Often several, and more for high-value, custom or capital equipment. Expect at least a technical evaluator, a buyer from procurement and a senior approver, plus finance and outside advisors in some cases.",
+      },
+      {
+        question: "Should I start with procurement or with engineering?",
+        answer:
+          "For technical products, it usually works better to start with the engineer or user who will specify and use the product, and bring in procurement once the technical fit is clear. Starting with a price conversation too early often shortens the conversation instead of moving it forward.",
+      },
+      {
+        question: "How long are sales cycles for industrial products in India?",
+        answer:
+          "Plan for several months, and longer for capital equipment or project-led purchases. Build your pipeline and forecasts around that, and measure progress through meetings and qualified conversations, not just closed orders.",
+      },
+      {
+        question: "Can I map buying committees without a local team?",
+        answer:
+          "You can start remotely with LinkedIn and company research, but plant-level access, local follow-up and relationship building are much easier with people on the ground in India.",
+      },
+    ],
+    related: [
+      { label: "India Market Research", href: "/services/market-research" },
+      { label: "Engineering industry", href: "/industries/engineering" },
+      { label: "Industrial industry", href: "/industries/industrial" },
+      { label: "Manufacturing industry", href: "/industries/manufacturing" },
+    ],
+  },
+
+  {
+    slug: "how-indian-industrial-buyers-shortlist-foreign-suppliers",
+    title: "Digital Plus Local: How Indian Industrial Buyers Shortlist Foreign Suppliers",
+    category: "Industry News",
+    excerpt:
+      "Indian industrial buyers now research online but still decide on local trust. Here is what gets a foreign supplier shortlisted: proof, lead times, support and clear terms.",
+    readTime: "7 min read",
+    date: "2026-12-05",
+    reviewer: "[Reviewer name/title — pending]",
+    metaTitle: "How Indian Buyers Shortlist Foreign Suppliers | IndiGTM",
+    metaDescription:
+      "Indian industrial buyers research online but decide on local trust. See what gets a foreign supplier shortlisted: proof, lead times, support and clear terms.",
+    thumbnail: "checklist",
+    image: {
+      src: "/images/blog/engineers-reviewing-supplier-data-laptop.jpg",
+      alt: "Three engineers reviewing technical data on a laptop beside industrial equipment",
+    },
+    body: [
+      {
+        type: "p",
+        italic: true,
+        text: "Industrial buying in India has long run on relationships: people you know, suppliers you have used before and a phone number you can call when something breaks. That is still true. But there is a new layer on top of it.",
+      },
+      {
+        type: "p",
+        text: "Buyers now often research suppliers online before they pick up the phone. They check your website, your profile and your references first. Then they decide whether you are worth a call, and whether you will still be there after the sale.",
+      },
+      {
+        type: "p",
+        text: "For a foreign supplier, this changes the question from \"How do we get noticed?\" to \"How do Indian buyers choose suppliers, and what makes us shortlist-ready?\" This guide answers it.",
+      },
+      { type: "h2", text: "What Is Changing in Indian Industrial Buying" },
+      { type: "p", text: "Three shifts matter for foreign companies:" },
+      {
+        type: "ul",
+        items: [
+          "**Online research comes first.** Commentary on Indian industrial procurement describes a move from purely relationship-led buying toward hybrid models that combine technology with human expertise. In short, digital plus local.",
+          "**Procurement is about execution, not only price.** Buyers increasingly care about delivery coordination, visibility and reliability across projects and cities, not just the lowest quote.",
+          "**Trust signals are checked early.** Buyers look for verified profiles, references and clear information before they invest time in a supplier.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The result is a two-step test. First, you must look credible and clear online. Then, you must prove you can deliver and support locally.",
+      },
+      { type: "h2", text: "Seven Things That Get a Foreign Supplier Shortlisted" },
+      {
+        type: "ol",
+        items: [
+          "**Clear, specific product information.** Datasheets, specifications, drawings and application examples that a technical buyer can use without emailing you first.",
+          "**Proof from similar customers.** References, installed base and case studies. Proof from India or similar operating conditions is strongest.",
+          "**Realistic lead times and stock.** \"When can I get it?\" often matters as much as \"How much is it?\" Say how long delivery takes and what you can hold locally.",
+          "**A clear commercial basis.** State the price basis (for example, whether it is delivered to the buyer's site), minimum order quantities and payment terms, so buyers can compare you with local alternatives.",
+          "**A reachable local contact.** Someone in Indian time who answers quickly, can visit the plant and speaks the buyer's language, whether English, Hindi or a regional language.",
+          "**A service and spares plan.** How will a breakdown be handled? Who holds the spares? How fast do you respond?",
+          "**Consistent trust signals.** A professional website, an active company profile, verified listings where relevant and references a buyer can actually call.",
+        ],
+      },
+      { type: "h2", text: "What Buyers Ask and How to Answer" },
+      {
+        type: "p",
+        text: "Every Indian buyer asks the same silent questions. Here is how weak and strong answers compare:",
+      },
+      {
+        type: "table",
+        headers: ["Buyer question", "Weak answer", "Strong answer"],
+        rowHeaders: true,
+        rows: [
+          [
+            "Can this supplier do the job?",
+            "A generic global brochure",
+            "Application-specific specs, drawings and results from similar conditions",
+          ],
+          ["How fast can I get it?", "\"Lead time on request\"", "A stated lead time, with what is stocked locally"],
+          [
+            "Who do I call if something goes wrong?",
+            "An overseas email address",
+            "A named local contact with a response-time commitment",
+          ],
+          [
+            "Why are you more expensive?",
+            "Silence, or a discount offer",
+            "A total-cost view: uptime, quality and lifetime value",
+          ],
+          ["Can I trust you?", "\"We are a global leader\"", "Customer references, local presence and a clear plan"],
+        ],
+      },
+      { type: "h2", text: "A Shortlist-Ready Checklist for Your Online Presence" },
+      {
+        type: "p",
+        text: "Before you start outreach in India, check that a buyer who finds you can answer the questions above. At minimum:",
+      },
+      {
+        type: "ul",
+        items: [
+          "An India-specific page or section that speaks to Indian applications and industries.",
+          "Downloadable specification sheets and application stories, with no forced sign-up.",
+          "A named India contact, a local phone number or WhatsApp number and a promised response time.",
+          "Stated lead times, minimum order quantities and a clear pricing basis.",
+          "An active LinkedIn company page that shows people, news and customer proof.",
+          "A short service and spares section that explains who supports the product in India.",
+        ],
+      },
+      { type: "h2", text: "An Illustrative Example" },
+      {
+        type: "p",
+        text: "Imagine a European pump maker (an illustrative scenario, not a client). Two Indian buyers find it online. The first reaches a global website with no India information, a \"contact us\" form and no lead times. The second finds an India page with local application examples, stated lead times, a named contact in Pune and a service plan.",
+      },
+      {
+        type: "p",
+        text: "Both products may be equally good. Only one supplier gets the call. In a market where buyers research first and decide on trust, the supplier that is clear, reachable and local wins the shortlist.",
+      },
+      { type: "h2", text: "Where Foreign Suppliers Lose the Shortlist" },
+      {
+        type: "ul",
+        items: [
+          "**One global website for every market.** It tells Indian buyers nothing about how you will serve them.",
+          "**Slow replies.** A two-day delay on a first enquiry signals slow support later.",
+          "**No local support story.** Buyers fear being left alone after the sale.",
+          "**Price without context.** Being higher than local alternatives is fine if you explain why. Silence is what loses the deal.",
+          "**Relying on one contact.** As we explain in our guide to [mapping the buying committee](/blog/india-b2b-buying-committee-who-decides), several people shape the decision.",
+        ],
+      },
+      { type: "h2", text: "A 30-Day Plan to Become Shortlist-Ready" },
+      {
+        type: "table",
+        headers: ["Week", "What to do"],
+        rowHeaders: true,
+        rows: [
+          ["Week 1", "Audit your website, profiles and sales material from an Indian buyer's point of view. List the gaps."],
+          [
+            "Week 2",
+            "Build your India page, spec sheets and application stories. State lead times and commercial basis clearly.",
+          ],
+          [
+            "Week 3",
+            "Set up a local contact point: a local team, a representative or a partner you have checked. Our guide on [questions to ask before signing a distributor](/blog/five-questions-before-signing-india-distributor-agreement) helps with this.",
+          ],
+          [
+            "Week 4",
+            "Start focused outreach to 20 target accounts, using the role-specific messages from your buying-committee map.",
+          ],
+        ],
+      },
+      { type: "h2", text: "Why Local Execution Still Matters" },
+      {
+        type: "p",
+        text: "Digital gets you noticed. Local gets you chosen. Buyers still want to meet the person who will answer when a line stops, and they still trust companies that show up. That is why strong online content works best when it is backed by people on the ground who follow up quickly.",
+      },
+      {
+        type: "p",
+        text: "Our [India market research](/services/market-research) helps you understand how your buyers search and decide. Our [India distributor and partner search](/services/distributor-development) finds and vets local partners, and our [India sales representation](/services/india-sales-representation) puts a team on the ground, with meetings, opportunities and pipeline reported back to you.",
+      },
+      {
+        type: "callout",
+        title: "Want to know if your company is shortlist-ready for India?",
+        text: "Take the 5-minute India GTM Assessment. You get a readiness score for market fit, market readiness, channel readiness and sales readiness, plus a recommended next step.",
+        links: [
+          { label: "Take the India GTM Assessment", href: "/#assessment" },
+          { label: "Book a Free India Market Call", href: "/contact" },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How do Indian industrial buyers find foreign suppliers?",
+        answer:
+          "Mostly through a mix of online research, referrals, existing suppliers and distributors, B2B marketplaces, LinkedIn and industry events. Buyers often look at a supplier's website and online profile before they take a call, so what they find there shapes whether you are shortlisted.",
+      },
+      {
+        question: "Is price the main factor when Indian buyers choose a foreign supplier?",
+        answer:
+          "Price matters, but it is rarely the only factor. Lead time, local service and spares, proof from similar customers and a clear commercial basis often matter just as much. If your price is higher than local alternatives, explain the value, such as uptime, quality or total cost of ownership.",
+      },
+      {
+        question: "Do I need a dedicated India page on my website?",
+        answer:
+          "It is not required, but it helps. An India page with specifications, applications, a named local contact and realistic lead times shows buyers that you are serious about the market and makes it easier to shortlist you.",
+      },
+      {
+        question: "How quickly should I respond to enquiries from Indian buyers?",
+        answer:
+          "Aim to respond within the same business day in Indian time. Slow replies tell a buyer that support after the sale will also be slow.",
+      },
+      {
+        question: "Can a foreign company build trust with Indian buyers remotely?",
+        answer:
+          "It is possible to start remotely, but trust grows faster with a local presence. A reachable local contact, plant visits and quick follow-up make a real difference, which is why many foreign companies work with a local team or partner.",
+      },
+    ],
+    related: [
+      { label: "Who really decides in an Indian B2B purchase?", href: "/blog/india-b2b-buying-committee-who-decides" },
+      { label: "Region-by-region India distributor strategy", href: "/blog/region-by-region-india-distributor-strategy" },
+      { label: "India GTM Strategy", href: "/services/india-gtm-strategy" },
       { label: "Book a free India market call", href: "/contact" },
     ],
   },

@@ -46,9 +46,27 @@ export default async function BlogPostPage({ params }: PageProps) {
     mainEntityOfPage: `https://www.indigtm.com/blog/${slug}`,
   };
 
+  const faqSchema = post.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      }
+    : null;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }} />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
+        />
+      )}
 
       <article>
         <section className="px-6 pb-14 pt-16">
@@ -72,7 +90,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         <section className="px-6 pb-24">
           <div className="mx-auto max-w-2xl">
-            <ArticleBody blocks={post.body} />
+            <ArticleBody blocks={post.body} faq={post.faq} />
           </div>
         </section>
 
