@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig, contactInfo, socialLinks } from "@/content/site";
 import { LeadFormProvider } from "@/components/lead-form/LeadFormContext";
 import { LeadFormModal } from "@/components/lead-form/LeadFormModal";
+import { PlanEntryFab } from "@/components/lead-form/PlanEntryFab";
 import { ScrollManager } from "@/components/scroll/ScrollManager";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -102,6 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <Footer />
           </ScrollManager>
           <LeadFormModal />
+          <PlanEntryFab />
         </LeadFormProvider>
       </body>
     </html>
