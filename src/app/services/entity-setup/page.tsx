@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
-import { ServiceHero } from "@/components/services/ServiceHero";
+import { MarketEntryHero } from "@/components/services/MarketEntryHero";
 import { ComparisonTable } from "@/components/services/ComparisonTable";
 import { CoverageGrid } from "@/components/services/CoverageGrid";
-import { DecisionBlock } from "@/components/services/DecisionBlock";
+import { EntityProcess } from "@/components/services/EntityProcess";
+import { EntityExample } from "@/components/services/EntityExample";
 import { RegulatoryWarning } from "@/components/ui/RegulatoryWarning";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
@@ -13,7 +14,9 @@ const page = servicePages["entity-setup"];
 
 export const metadata: Metadata = {
   title: { absolute: page.meta.title },
-  description: page.meta.description,
+  // Search-snippet length; page.meta.description also feeds the Service schema.
+  description:
+    "Wholly-owned subsidiary, joint venture, branch or liaison office in India, matched to your sector, FDI route and commercial plan, with end-to-end incorporation.",
   alternates: { canonical: "/services/entity-setup" },
 };
 
@@ -43,20 +46,22 @@ export default function EntitySetupPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ServiceHero
+      <MarketEntryHero
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
         image={page.heroImage}
+        trustPoints={["All four structures compared", "FDI route checked", "Filings coordinated"]}
+        badge={{ title: "The entity you meant to build", sub: "not just the fastest to file" }}
+        stagesLabel="How setup works"
+        stages={["FDI route", "Structure", "Filings", "Launch"]}
       />
       {page.comparisonTable && <ComparisonTable {...page.comparisonTable} background="alt" />}
       {page.coverage && <CoverageGrid {...page.coverage} />}
-      {page.process && (
-        <DecisionBlock heading={page.process.heading} body={[page.process.body]} background="alt" />
-      )}
-      {page.example && <DecisionBlock heading={page.example.heading} body={page.example.body} background="bg" />}
+      <EntityProcess />
+      <EntityExample />
 
       {page.warningNote && (
         <div className="section-alt px-6 pb-16">

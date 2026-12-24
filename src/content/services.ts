@@ -281,8 +281,8 @@ export const servicePages: Record<string, ServicePage> = {
     h1: "The Right India Entity, Chosen for Where You're Actually Headed",
     gradientWords: ["Right", "Headed"],
     intro: [
-      "A wholly-owned subsidiary, a joint venture, a branch office, and a liaison office are not four interchangeable ways of saying \"we're in India.\" Each one carries different tax treatment, different operational scope, different rules on repatriating profit, and a different amount of control you retain over the day-to-day business. Choosing between them on the basis of which one files fastest is exactly how foreign brands end up restructuring eighteen months later, at real cost and real delay — usually right around the point when the business has enough momentum that a restructure is genuinely painful to absorb.",
-      "We help you choose the structure that actually fits your sector, your FDI route, and your commercial plan, rather than the one that's quickest to get through the registrar. Then we coordinate the incorporation itself, so the entity you end up holding is the one you meant to build in the first place, not a compromise you're stuck explaining to your board a year later.",
+      "A wholly-owned subsidiary, a joint venture, a branch office and a liaison office are not four interchangeable ways of saying “we're in India.” Each one carries different tax treatment, operational scope, rules on repatriating profit, and control over the day-to-day business.",
+      "Choosing on the basis of which one files fastest is how foreign brands end up restructuring eighteen months later, at real cost and real delay. We help you pick the structure that fits your sector, FDI route and commercial plan, then coordinate the incorporation itself.",
     ],
     comparisonTable: {
       heading: "How the Four Structures Actually Compare",
@@ -345,16 +345,6 @@ export const servicePages: Record<string, ServicePage> = {
           description:
             "Incorporation timed against your certification pathway and planned launch date, not run as a standalone project disconnected from the rest of your entry.",
         },
-      ],
-    },
-    process: {
-      heading: "Our Process",
-      body: "Entity Setup typically follows directly from a Market Entry Strategy engagement, where an initial entity-route recommendation has already been made. From there, we confirm the FDI route and any sectoral restrictions specific to your category, finalize the structure recommendation, and coordinate incorporation filings — working alongside your legal and accounting counsel wherever a jurisdiction-specific legal opinion is genuinely required. Throughout, we sequence the incorporation timeline against your regulatory certification pathway and your commercial launch plan, so the entity is actually ready when the rest of the business needs it to be, not sitting three weeks behind schedule while a launch date slips.",
-    },
-    example: {
-      heading: "A Worked Example: WOS vs. Branch Office",
-      body: [
-        "A European consumer electronics brand came to us set on a branch office, mostly because a competitor had used one and it sounded faster. Once we mapped their actual plan — hiring a local sales team within a year, holding inventory, invoicing distributors directly — it became clear a branch office's restricted activity list would have blocked exactly the operations they needed most. We recommended a wholly-owned subsidiary instead. It took roughly six weeks longer to incorporate than the branch route would have. It also meant they never had to go back and restructure once the sales team was hired, which is where the real cost of the wrong choice tends to show up.",
       ],
     },
     warningNote:
