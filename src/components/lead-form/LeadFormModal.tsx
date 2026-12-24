@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useLenis } from "lenis/react";
@@ -8,7 +8,10 @@ import { useLeadForm } from "./LeadFormContext";
 import { LeadForm } from "./LeadForm";
 import { EASE_PREMIUM } from "@/lib/motion";
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([tabindex="-1"]), select, textarea';
+
 export function LeadFormModal() {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const { isOpen, closeLeadForm } = useLeadForm();
   const lenis = useLenis();
 
@@ -26,12 +29,44 @@ export function LeadFormModal() {
   }, [isOpen, lenis]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const trigger = document.activeElement;
+    // Focus the dialog, not a field, so phones don't pop up the keyboard.
+    dialogRef.current?.focus({ preventScroll: true });
+    return () => {
+      // Triggers inside a menu are gone by now; fall back to the floating button that is always on the page.
+      const target =
+        trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected
+          ? trigger
+          : document.querySelector<HTMLElement>('[aria-controls="plan-entry-menu"]');
+      target?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLeadForm();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+
+      const items = dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE);
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      // Focus can drop to <body> when the form is replaced by the success message.
+      const outside = active === dialogRef.current || !dialogRef.current.contains(active);
+
+      if (e.shiftKey && (outside || active === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (outside || active === last)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [closeLeadForm]);
+  }, [isOpen, closeLeadForm]);
 
   return (
     <AnimatePresence>
@@ -49,6 +84,8 @@ export function LeadFormModal() {
             aria-hidden="true"
           />
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             data-lenis-prevent
@@ -57,7 +94,7 @@ export function LeadFormModal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-            className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[var(--color-card)] p-6 shadow-2xl sm:p-8"
+            className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[var(--color-card)] p-6 shadow-2xl outline-none sm:p-8"
           >
             <button
               onClick={closeLeadForm}

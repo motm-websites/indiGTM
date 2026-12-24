@@ -4,7 +4,6 @@ import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { DriftingOrbs } from "@/components/effects/DriftingOrbs";
 import { LeadForm } from "@/components/lead-form/LeadForm";
 import { MapEmbed } from "@/components/contact/MapEmbed";
-import { LinkedInIcon, XIcon, FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { contactInfo, socialLinks } from "@/content/site";
 import { contactMeta, contactHero } from "@/content/contact";
 
@@ -12,13 +11,6 @@ export const metadata: Metadata = {
   title: { absolute: contactMeta.title },
   description: contactMeta.description,
   alternates: { canonical: "/contact" },
-};
-
-const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  LinkedIn: LinkedInIcon,
-  X: XIcon,
-  Facebook: FacebookIcon,
-  Instagram: InstagramIcon,
 };
 
 const contactPageSchema = {
@@ -83,24 +75,6 @@ export default function ContactPage() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-accent-solid)]" />
                 <span>{contactInfo.address}</span>
               </p>
-            </div>
-
-            <div className="mb-10 flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = socialIcons[social.label];
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-[var(--color-body)] transition-colors hover:border-[var(--color-accent-solid)] hover:text-[var(--color-accent-solid)]"
-                  >
-                    {Icon ? <Icon className="h-4 w-4" /> : null}
-                  </a>
-                );
-              })}
             </div>
 
             <MapEmbed />

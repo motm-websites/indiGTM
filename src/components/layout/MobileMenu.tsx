@@ -53,7 +53,11 @@ export function MobileMenu() {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col justify-center gap-1 px-6">
+            {/* data-lenis-prevent: smooth scroll would otherwise swallow wheel events here. */}
+            <nav
+              data-lenis-prevent
+              className="flex flex-1 flex-col justify-center-safe gap-1 overflow-y-auto overscroll-contain px-6"
+            >
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
