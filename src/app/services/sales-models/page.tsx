@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { servicePages } from "@/content/services";
-import { ServiceHero } from "@/components/services/ServiceHero";
+import { MarketEntryHero } from "@/components/services/MarketEntryHero";
+import { ModelSettles } from "@/components/services/ModelSettles";
 import { ModelsGrid } from "@/components/services/ModelsGrid";
-import { DecisionBlock } from "@/components/services/DecisionBlock";
+import { ModelDecision } from "@/components/services/ModelDecision";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { FaqSection } from "@/components/services/FaqSection";
 import { ServiceClosingCta } from "@/components/services/ServiceClosingCta";
@@ -41,16 +42,21 @@ export default function SalesModelsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <ServiceHero
+      <MarketEntryHero
         eyebrow={page.eyebrow}
         h1={page.h1}
         gradientWords={page.gradientWords}
         intro={page.intro}
         ctaLabel={page.cta.label}
         image={page.heroImage}
+        trustPoints={["All four models scored", "No default answer", "Reasoning you can defend"]}
+        badge={{ title: "A model with a rationale", sub: "not just a default" }}
+        stagesLabel="How we help you decide"
+        stages={["Constraints", "Score", "Recommend", "Sequence"]}
       />
+      <ModelSettles />
       {page.models && <ModelsGrid {...page.models} />}
-      {page.decision && <DecisionBlock {...page.decision} />}
+      <ModelDecision />
       <FaqSection faqs={page.faqs} intro={page.faqIntro} />
       {page.related && <RelatedLinks links={page.related} />}
       <ServiceClosingCta {...page.cta} />

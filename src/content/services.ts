@@ -415,9 +415,6 @@ export const servicePages: Record<string, ServicePage> = {
     intro: [
       "The sales model you pick for India shapes everything downstream — cost structure, speed to revenue, and how much control you keep over pricing and customer relationships. This service helps you evaluate the real trade-offs for your category and commit to a model with a clear rationale, not a default.",
       "It's easy to reach for “find a distributor” as the obvious first move, and for many categories it's the right one — but not always, and not without a structure behind it. A foreign brand entering through the wrong model tends to discover the mismatch 12–18 months in, after capital and relationships are already committed. This service is built to surface that decision earlier, with the trade-offs made explicit before you choose.",
-      "None of the four models below is inherently correct — each is a genuine trade-off between speed, control, and capital, and the right answer depends on facts specific to your category: how price-sensitive your buyers are, how technical your sales process needs to be, and how much margin you can afford to give up to move faster. We work through those specifics with you rather than starting from a preferred answer.",
-      "This service assumes you've already done the harder diagnostic work of confirming that India is worth entering — if you haven't, Market Entry Strategy is the earlier step. What happens here is narrower and more concrete: turning “we're entering India” into “we're entering India through this specific structure, for these specific reasons.”",
-      "The output isn't a slide with four boxes and a recommended one circled. It's a working document that names the model, the reasoning, the regions or account types each part of the model covers if you're running a hybrid structure, and the specific conditions under which you'd revisit the decision later.",
     ],
     models: {
       heading: "The Models We Help You Evaluate",
@@ -444,16 +441,6 @@ export const servicePages: Record<string, ServicePage> = {
           description:
             "Using established Indian or pan-Asian marketplaces to test demand and build initial sales velocity before committing to a distributor or direct build-out — lower commitment, but limited brand and pricing control. A reasonable way to validate demand before a bigger structural decision, particularly for categories with strong online purchase behaviour.",
         },
-      ],
-    },
-    decision: {
-      heading: "How We Help You Decide",
-      body: [
-        "We score each model against your specific constraints — capital available, category complexity, margin sensitivity, and how much control you need to protect brand positioning — rather than defaulting to “distributor-led” because it's the most common starting point.",
-        "In practice that means a working session against your actual numbers: what capital you're willing to deploy before revenue, how sensitive your category is to service quality and pricing consistency, and how much of the customer relationship you need to own directly versus can hand to a channel partner. The output is a recommended model with the reasoning attached — including which of the other three models we ruled out, and why — so the decision holds up when someone on your side asks how it was made.",
-        "That reasoning matters more than the recommendation itself. A model choice that can't be explained to a board, an investor, or a new country manager six months later is a model choice that will get relitigated at the worst possible time — usually right when the market is starting to respond. We build the rationale to survive that scrutiny.",
-        "Where relevant, the recommendation also comes with a sequencing view: many brands don't pick one model forever, they pick a starting model and a deliberate path to the next one — marketplace-first to validate demand, then distributor-led for regional coverage, then hybrid once key accounts justify direct attention. Naming that path up front avoids re-litigating the whole decision at each stage.",
-        "We also flag the operational commitments each model quietly implies — a direct sales model implies local hiring and management overhead most foreign teams underestimate; a distributor model implies a sourcing and performance-management process most foreign teams haven't built yet. Neither commitment shows up on the model comparison itself, so we make sure it's part of the conversation before you commit.",
       ],
     },
     faqIntro: "The four questions below are the ones foreign teams ask most often once they see the model comparison.",

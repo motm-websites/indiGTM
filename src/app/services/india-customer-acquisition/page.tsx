@@ -14,7 +14,9 @@ const page = servicePages["india-customer-acquisition"];
 
 export const metadata: Metadata = {
   title: { absolute: page.meta.title },
-  description: page.meta.description,
+  // Search-snippet length; page.meta.description also feeds the Service schema and service cards.
+  description:
+    "Identify, reach, and convert target accounts in India with ICP-based selection, decision-maker research, outbound, qualified meetings, and pipeline development.",
   alternates: { canonical: "/services/india-customer-acquisition" },
 };
 

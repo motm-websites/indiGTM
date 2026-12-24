@@ -35,7 +35,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   name: servicesHubMeta.title,
   description: servicesHubMeta.description,
-  url: "https://www.indigtm.com/services",
+  url: "https://indigtm.com/services",
 };
 
 export default function ServicesPage() {

@@ -18,7 +18,7 @@ const contactPageSchema = {
   "@type": "ContactPage",
   name: contactMeta.title,
   description: contactMeta.description,
-  url: "https://www.indigtm.com/contact",
+  url: "https://indigtm.com/contact",
   mainEntity: {
     "@type": "Organization",
     name: "IndiGTM",
