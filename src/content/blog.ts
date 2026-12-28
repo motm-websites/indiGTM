@@ -46,7 +46,7 @@ export type BlogPost = {
   excerpt: string;
   readTime: string;
   date: string;
-  reviewer: string;
+  reviewer?: string;
   /** Full <title> tag; defaults to "<title> | IndiGTM Blog". */
   metaTitle?: string;
   metaDescription: string;
@@ -79,7 +79,6 @@ export const blogPosts: BlogPost[] = [
       "The single most expensive mistake foreign brands make in India is treating one distributor relationship as national coverage.",
     readTime: "6 min read",
     date: "2026-08-08",
-    reviewer: "[Reviewer name/title — pending]",
     metaTitle: "Region-by-Region India Distributor Strategy | IndiGTM",
     metaDescription:
       "How to build an India distributor strategy region by region: coverage, partner types and where to start.",
@@ -169,7 +168,6 @@ export const blogPosts: BlogPost[] = [
       "A practical vetting checklist for foreign brands — because a signed agreement is not the same thing as a working sales channel.",
     readTime: "6 min read",
     date: "2026-08-14",
-    reviewer: "[Reviewer name/title — pending]",
     metaDescription:
       "Five practical questions foreign brands should ask before signing any India distributor agreement, covering reach, financial standing, conflicts, logistics, and performance.",
     thumbnail: "checklist",
@@ -254,7 +252,6 @@ export const blogPosts: BlogPost[] = [
       "How a first-time entrant should reason through the four common India sales models — and why most brands don't start with direct.",
     readTime: "7 min read",
     date: "2026-08-20",
-    reviewer: "[Reviewer name/title — pending]",
     metaTitle: "Distributor, Direct or Hybrid: India Sales Models | IndiGTM",
     metaDescription:
       "Compare distributor-led, direct and hybrid sales models for India, with the trade-offs, costs and control involved.",
@@ -344,7 +341,6 @@ export const blogPosts: BlogPost[] = [
       "India's manufacturing PMI rose to 55.7 in November, a 9-month high. Here is how foreign equipment and component suppliers should read that demand signal.",
     readTime: "4 min read",
     date: "2026-12-01",
-    reviewer: "[Reviewer name/title — pending]",
     metaTitle: "India Factory Activity at 9-Month High | IndiGTM",
     metaDescription:
       "India's manufacturing PMI hit 55.7 in November, a 9-month high. Here is what foreign industrial suppliers should do with that demand signal.",
@@ -448,7 +444,6 @@ export const blogPosts: BlogPost[] = [
       "Good calls with a purchase manager often go quiet because they were only one voice. Here is who really decides in an Indian industrial purchase, and how to reach them in the right order.",
     readTime: "7 min read",
     date: "2026-12-05",
-    reviewer: "[Reviewer name/title — pending]",
     metaTitle: "India B2B Buying Process: Who Really Decides? | IndiGTM",
     metaDescription:
       "Selling technical products in India? Learn who influences each purchase, how to map the buying committee and how to reach the right people.",
@@ -667,7 +662,6 @@ export const blogPosts: BlogPost[] = [
       "Indian industrial buyers now research online but still decide on local trust. Here is what gets a foreign supplier shortlisted: proof, lead times, support and clear terms.",
     readTime: "7 min read",
     date: "2026-12-05",
-    reviewer: "[Reviewer name/title — pending]",
     metaTitle: "How Indian Buyers Shortlist Foreign Suppliers | IndiGTM",
     metaDescription:
       "Indian industrial buyers research online but decide on local trust. See what gets a foreign supplier shortlisted: proof, lead times, support and clear terms.",
