@@ -8,6 +8,8 @@ import {
   Users,
   Handshake,
   MapPinned,
+  Building2,
+  Route,
   type LucideIcon,
 } from "lucide-react";
 import { servicePageList, servicesHubMeta, servicesHubIntro } from "@/content/services";
@@ -28,6 +30,8 @@ const iconMap: Record<string, LucideIcon> = {
   "india-customer-acquisition": Users,
   "distributor-development": Handshake,
   "india-sales-representation": MapPinned,
+  "entity-setup": Building2,
+  "sales-models": Route,
 };
 
 const collectionSchema = {
@@ -57,7 +61,7 @@ export default function ServicesPage() {
             <p className="text-lg text-[var(--color-body)]">{servicesHubIntro}</p>
           </div>
 
-          <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerReveal className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" amount={0.1}>
             {servicePageList.map((service, i) => {
               const Icon = iconMap[service.slug] ?? Compass;
               return (

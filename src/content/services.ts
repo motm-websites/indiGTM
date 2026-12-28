@@ -385,7 +385,6 @@ export const servicePages: Record<string, ServicePage> = {
       label: "Book a Market Entry Consultation",
     },
     serviceType: "Entity Setup and Incorporation",
-    hidden: true,
   },
 
   "sales-models": {
@@ -465,7 +464,6 @@ export const servicePages: Record<string, ServicePage> = {
       label: "Talk to Our Team",
     },
     serviceType: "Go-to-Market Sales Model Design",
-    hidden: true,
   },
 
   "distributor-development": {

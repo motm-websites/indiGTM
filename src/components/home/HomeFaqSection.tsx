@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, MessageCircleQuestion, Minus, Plus } from "lucide-react";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
 import { useLeadForm } from "@/components/lead-form/LeadFormContext";
@@ -100,22 +100,18 @@ export function HomeFaqSection() {
                     </span>
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-6 pl-14 pr-6 leading-relaxed text-[var(--color-body)] sm:pl-20 sm:pr-16">{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  initial={false}
+                  animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  inert={!isOpen}
+                  transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-6 pl-14 pr-6 leading-relaxed text-[var(--color-body)] sm:pl-20 sm:pr-16">{faq.a}</p>
+                </motion.div>
               </div>
             );
           })}

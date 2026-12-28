@@ -7,15 +7,17 @@ import { fadeRiseVariants, viewportOnce } from "@/lib/motion";
 type StaggerRevealProps = {
   children: ReactNode;
   className?: string;
+  /** Share of the block that must be on screen to reveal it. Lower it for blocks taller than a phone screen. */
+  amount?: number;
 };
 
-export function StaggerReveal({ children, className = "" }: StaggerRevealProps) {
+export function StaggerReveal({ children, className = "", amount = viewportOnce.amount }: StaggerRevealProps) {
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={viewportOnce}
+      viewport={{ ...viewportOnce, amount }}
     >
       {children}
     </motion.div>

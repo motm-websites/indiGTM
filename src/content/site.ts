@@ -33,6 +33,8 @@ export const navLinks: NavLink[] = [
   { label: "India Customer Acquisition", href: "/services/india-customer-acquisition" },
   { label: "India Distributor & Partner Search", href: "/services/distributor-development" },
   { label: "India Sales Representation", href: "/services/india-sales-representation" },
+  { label: "Entity Setup & Incorporation", href: "/services/entity-setup" },
+  { label: "Sales Models", href: "/services/sales-models" },
 ];
 
 export const secondaryNavLinks: NavLink[] = [

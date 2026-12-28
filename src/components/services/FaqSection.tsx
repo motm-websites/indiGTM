@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, MessageCircleQuestion, Plus } from "lucide-react";
 import { useLeadForm } from "@/components/lead-form/LeadFormContext";
 import { MaskedHeading } from "@/components/ui/MaskedHeading";
@@ -76,20 +76,16 @@ export function FaqSection({
                       <Plus className={`h-4 w-4 text-white transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />
                     </span>
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pb-8 pl-[3.25rem] pr-14 leading-relaxed text-white/65 sm:pl-16 sm:pr-20">{faq.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <motion.div
+                    id={panelId}
+                    initial={false}
+                    animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                    inert={!isOpen}
+                    transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                    className="overflow-hidden"
+                  >
+                    <p className="pb-8 pl-[3.25rem] pr-14 leading-relaxed text-white/65 sm:pl-16 sm:pr-20">{faq.a}</p>
+                  </motion.div>
                 </div>
               );
             })}
@@ -126,11 +122,13 @@ export function FaqSection({
         <div className="flex flex-col gap-3">
           {faqs.map((faq, i) => {
             const isOpen = openIndex === i;
+            const panelId = `faq-panel-${i}`;
             return (
               <div key={faq.q} className="premium-card overflow-hidden">
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   className="flex w-full items-center justify-between gap-4 p-6 text-left"
                 >
                   <span className="text-base font-semibold text-[var(--color-heading)]">{faq.q}</span>
@@ -140,19 +138,16 @@ export function FaqSection({
                     />
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-6 pb-6 text-sm leading-relaxed text-[var(--color-body)]">{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  id={panelId}
+                  initial={false}
+                  animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  inert={!isOpen}
+                  transition={{ duration: 0.35, ease: EASE_PREMIUM }}
+                  className="overflow-hidden"
+                >
+                  <p className="px-6 pb-6 text-sm leading-relaxed text-[var(--color-body)]">{faq.a}</p>
+                </motion.div>
               </div>
             );
           })}
