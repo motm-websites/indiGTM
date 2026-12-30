@@ -34,11 +34,11 @@ export function LeadFormModal() {
     // Focus the dialog, not a field, so phones don't pop up the keyboard.
     dialogRef.current?.focus({ preventScroll: true });
     return () => {
-      // Triggers inside a menu are gone by now; fall back to the floating button that is always on the page.
+      // Triggers inside a menu are gone by now; fall back to the floating icons that are always on the page.
       const target =
         trigger instanceof HTMLElement && trigger !== document.body && trigger.isConnected
           ? trigger
-          : document.querySelector<HTMLElement>('[aria-controls="plan-entry-menu"]');
+          : document.querySelector<HTMLElement>('#floating-contact a');
       target?.focus({ preventScroll: true });
     };
   }, [isOpen]);
