@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +17,9 @@ export function MobileMenu() {
   const [regionsOpen, setRegionsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { openLeadForm } = useLeadForm();
+  const menuId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Portal target (document.body) only exists client-side; flips once after mount.
@@ -24,12 +27,48 @@ export function MobileMenu() {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const trigger = triggerRef.current;
+    const getItems = () => dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [];
+    getItems()[0]?.focus({ preventScroll: true });
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+
+      const items = getItems();
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const outside = !dialogRef.current?.contains(active);
+
+      if (e.shiftKey && (outside || active === first)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && (outside || active === last)) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
   const close = () => setOpen(false);
 
   const overlay = (
     <AnimatePresence>
       {open && (
           <motion.div
+            ref={dialogRef}
+            id={menuId}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -65,6 +104,8 @@ export function MobileMenu() {
               >
                 <button
                   onClick={() => setServicesOpen((v) => !v)}
+                  aria-expanded={servicesOpen}
+                  aria-controls={`${menuId}-services`}
                   className="flex w-full items-center justify-between py-3 text-2xl font-medium text-[var(--color-heading)]"
                 >
                   Services
@@ -73,6 +114,7 @@ export function MobileMenu() {
                 <AnimatePresence>
                   {servicesOpen && (
                     <motion.div
+                      id={`${menuId}-services`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -108,6 +150,8 @@ export function MobileMenu() {
               >
                 <button
                   onClick={() => setIndustriesOpen((v) => !v)}
+                  aria-expanded={industriesOpen}
+                  aria-controls={`${menuId}-industries`}
                   className="flex w-full items-center justify-between py-3 text-2xl font-medium text-[var(--color-heading)]"
                 >
                   Industries
@@ -116,6 +160,7 @@ export function MobileMenu() {
                 <AnimatePresence>
                   {industriesOpen && (
                     <motion.div
+                      id={`${menuId}-industries`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -151,6 +196,8 @@ export function MobileMenu() {
               >
                 <button
                   onClick={() => setRegionsOpen((v) => !v)}
+                  aria-expanded={regionsOpen}
+                  aria-controls={`${menuId}-regions`}
                   className="flex w-full items-center justify-between py-3 text-2xl font-medium text-[var(--color-heading)]"
                 >
                   Regions
@@ -159,6 +206,7 @@ export function MobileMenu() {
                 <AnimatePresence>
                   {regionsOpen && (
                     <motion.div
+                      id={`${menuId}-regions`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -224,8 +272,12 @@ export function MobileMenu() {
   return (
     <div className="lg:hidden">
       <button
+        ref={triggerRef}
         onClick={() => setOpen(true)}
         aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={menuId}
         className="flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white/70"
       >
         <Menu className="h-5 w-5 text-[var(--color-heading)]" />

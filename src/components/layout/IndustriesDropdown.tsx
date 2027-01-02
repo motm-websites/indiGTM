@@ -1,24 +1,20 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight } from "lucide-react";
 import { featuredIndustries } from "@/content/site";
 import { EASE_PREMIUM } from "@/lib/motion";
+import { useDropdown } from "@/lib/useDropdown";
 
 export function IndustriesDropdown() {
-  const [open, setOpen] = useState(false);
+  const { open, wrapperProps, buttonProps, panelProps } = useDropdown();
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <div className="relative" {...wrapperProps}>
       <button
+        {...buttonProps}
         className="flex items-center gap-1 text-[13px] text-[var(--color-heading)]/80 transition-colors hover:text-[var(--color-accent-solid)]"
-        aria-expanded={open}
       >
         Industries
         <ChevronDown className={`h-3 w-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -26,6 +22,7 @@ export function IndustriesDropdown() {
       <AnimatePresence>
         {open && (
           <motion.div
+            {...panelProps}
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}

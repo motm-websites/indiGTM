@@ -34,7 +34,7 @@ export type IndustryPageContent = {
 export const hubMeta = {
   title: "Industries We Serve — India Market Entry by Category | IndiGTM",
   description:
-    "Category-specific India market entry guidance for B2B, engineering, industrial, and manufacturing companies — buyer behavior, competition, route to market, and how IndiGTM helps.",
+    "India market entry guidance for B2B, engineering, industrial and manufacturing companies: buyer behavior, competition, routes to market and our support.",
 };
 
 export const hubIntro =
@@ -52,7 +52,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
     meta: {
       title: "B2B Market Entry in India | IndiGTM",
       description:
-        "Enter India's B2B market with a clearer path to enterprise and SME customers. IndiGTM helps global B2B companies understand buyers, procurement, competition, channels, and sales opportunities in India.",
+        "Enter India's B2B market with a clearer path to enterprise and SME customers. IndiGTM helps with buyers, procurement, competition, channels and sales.",
     },
     h1: "India Market Entry for B2B Companies",
     gradientWords: ["B2B", "Companies"],
@@ -203,7 +203,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
     faqs: [
       {
         q: "How long does a typical B2B sales cycle take in India?",
-        a: "For mid-to-large B2B deals, the source content indicates that 3–6 months is common, driven by multi-stakeholder evaluation, budget approval, and negotiation. Smaller SME deals can close faster. Actual timing depends on industry, deal size, procurement structure, and customer readiness.",
+        a: "For mid-to-large B2B deals, a sales cycle of 3–6 months is common, driven by multi-stakeholder evaluation, budget approval, and negotiation. Smaller SME deals can close faster. Actual timing depends on industry, deal size, procurement structure, and customer readiness.",
       },
       {
         q: "Do I need a local partner to sell B2B products or services in India?",
@@ -257,7 +257,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
     meta: {
       title: "Engineering Market Entry in India | IndiGTM",
       description:
-        "Enter India's engineering market with a clearer view of demand, buyers, competition, regulatory considerations and the right route to market for engineering firms and technical service providers.",
+        "Enter India's engineering market with a clearer view of demand, buyers, competition, regulation and routes to market for engineering and technical firms.",
     },
     h1: "India Market Entry for Engineering Companies",
     gradientWords: ["Engineering", "Companies"],
@@ -271,7 +271,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
         type: "prose",
         heading: "Where Engineering Companies Can Find Opportunity in India",
         body: [
-          "The source identifies infrastructure, energy including renewables, industrial plant construction and manufacturing capacity expansion as major sources of engineering demand. For foreign firms, the strongest openings are described as specialized, higher-complexity work — including structural, process and precision engineering — rather than commoditized work where local price competition is intense.",
+          "Infrastructure, energy including renewables, industrial plant construction and manufacturing capacity expansion are major sources of engineering demand. For foreign firms, the strongest openings are in specialized, higher-complexity work — including structural, process and precision engineering — rather than commoditized work where local price competition is intense.",
           "The practical question is not simply whether engineering demand exists. It is whether your discipline, credentials and delivery model solve a capability gap for a buyer that is willing and able to work with a foreign firm.",
         ],
       },
@@ -310,7 +310,7 @@ export const industryPages: Record<string, IndustryPageContent> = {
         type: "prose",
         heading: "Choose the Right Route to Market for Engineering Projects",
         body: [
-          "The source identifies three main approaches: partnership or joint venture with a local engineering/EPC firm, direct bidding for larger projects, and technical licensing for specialized intellectual property. The right model depends on project scale, regulatory requirements and the local execution capability needed.",
+          "There are three main approaches: partnership or joint venture with a local engineering/EPC firm, direct bidding for larger projects, and technical licensing for specialized intellectual property. The right model depends on project scale, regulatory requirements and the local execution capability needed.",
         ],
       },
       {
@@ -344,11 +344,11 @@ export const industryPages: Record<string, IndustryPageContent> = {
     faqs: [
       {
         q: "What type of engineering work has the strongest opportunity in India?",
-        a: "The source identifies specialized, high-complexity engineering — including structural, process and precision work — as having stronger potential for foreign expertise than commoditized design or construction work.",
+        a: "Specialized, high-complexity engineering — including structural, process and precision work — has stronger potential for foreign expertise than commoditized design or construction work.",
       },
       {
         q: "Do foreign engineering firms need a local partner?",
-        a: "The source states that a local partner or joint venture is often important for large infrastructure and industrial projects, particularly where tender eligibility and on-ground delivery require local capability. The exact requirement should be checked for the specific project and procurement process.",
+        a: "A local partner or joint venture is often important for large infrastructure and industrial projects, particularly where tender eligibility and on-ground delivery require local capability. The exact requirement should be checked for the specific project and procurement process.",
       },
       {
         q: "Are there licensing requirements?",

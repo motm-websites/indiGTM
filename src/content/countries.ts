@@ -37,7 +37,7 @@ export type RegionPageContent = {
 export const hubMeta = {
   title: "India Market Entry by Region | IndiGTM",
   description:
-    "India market entry guidance by region — North America, Europe, Asia Pacific, and the Middle East. Understand what changes when your company enters India from your part of the world.",
+    "India market entry guidance for North America, Europe, Asia Pacific and the Middle East. See what changes when you enter India from your region.",
 };
 
 export const hubIntro =
@@ -60,7 +60,7 @@ export const regionPages: Record<string, RegionPageContent> = {
     meta: {
       title: "North America to India Market Entry | IndiGTM",
       description:
-        "Enter India from the US or Canada with a market-specific GTM plan. Understand Indian B2B buyers, industry opportunities, competition, pricing, channels, and local execution.",
+        "Enter India from the US or Canada with a market-specific GTM plan covering B2B buyers, opportunities, competition, pricing, channels and local execution.",
     },
     h1: "India Market Entry for North American Companies",
     gradientWords: ["North", "American"],
@@ -229,7 +229,7 @@ export const regionPages: Record<string, RegionPageContent> = {
     meta: {
       title: "Europe to India Market Entry | IndiGTM",
       description:
-        "Enter India from Europe with an India-specific GTM plan. Understand German, UK, French and Italian market opportunities, Indian buyers, competition, pricing, channels, and local support.",
+        "Enter India from Europe with an India-specific GTM plan covering German, UK, French and Italian opportunities, buyers, pricing, channels and local support.",
     },
     h1: "India Market Entry for European Companies",
     gradientWords: ["European", "Companies"],
@@ -420,7 +420,7 @@ export const regionPages: Record<string, RegionPageContent> = {
     meta: {
       title: "Asia Pacific to India Market Entry | IndiGTM",
       description:
-        "Enter India from Asia Pacific with a market-specific GTM plan. Understand industry opportunities, Indian B2B buyers, competition, partner models, and the right path to customers.",
+        "Enter India from Asia Pacific with a market-specific GTM plan covering industry opportunities, B2B buyers, competition, partner models and routes to customers.",
     },
     h1: "India Market Entry for Asia Pacific Companies",
     gradientWords: ["Asia", "Pacific"],

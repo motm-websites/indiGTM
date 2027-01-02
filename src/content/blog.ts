@@ -168,8 +168,9 @@ export const blogPosts: BlogPost[] = [
       "A practical vetting checklist for foreign brands — because a signed agreement is not the same thing as a working sales channel.",
     readTime: "6 min read",
     date: "2026-08-14",
+    metaTitle: "India Distributor Agreement: 5 Questions to Ask | IndiGTM",
     metaDescription:
-      "Five practical questions foreign brands should ask before signing any India distributor agreement, covering reach, financial standing, conflicts, logistics, and performance.",
+      "Five questions foreign brands should ask before signing an India distributor agreement: reach, financial standing, conflicts, logistics and performance.",
     thumbnail: "checklist",
     image: {
       src: "/images/blog/distributor-agreement-signing.jpg",

@@ -395,7 +395,7 @@ export const servicePages: Record<string, ServicePage> = {
     },
     eyebrow: "Sales Models",
     meta: {
-      title: "Choosing a Sales Model for India: Distributor vs Direct vs Hybrid | IndiGTM",
+      title: "Choosing a Sales Model for India | IndiGTM",
       description:
         "IndiGTM helps foreign companies choose and design the right go-to-market model for India — distributor-led, direct sales, hybrid, or marketplace-first.",
     },
